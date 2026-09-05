@@ -2324,8 +2324,310 @@
       "number": 15,
       "champion": null,
       "guyKilneTrophy": null,
-      "standings": [],
-      "matchResults": [],
+      "standings": [
+        {
+          "team": "O Torn",
+          "played": 5,
+          "won": 4,
+          "drawn": 1,
+          "lost": 0,
+          "gf": 25,
+          "ga": 15,
+          "points": 13
+        },
+        {
+          "team": "Concinia Girr",
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "gf": 24,
+          "ga": 18,
+          "points": 10
+        },
+        {
+          "team": "Puzi Rann",
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "gf": 23,
+          "ga": 17,
+          "points": 10
+        },
+        {
+          "team": "O Girr",
+          "played": 5,
+          "won": 2,
+          "drawn": 3,
+          "lost": 0,
+          "gf": 25,
+          "ga": 19,
+          "points": 9
+        },
+        {
+          "team": "Red Digg",
+          "played": 5,
+          "won": 1,
+          "drawn": 3,
+          "lost": 1,
+          "gf": 23,
+          "ga": 21,
+          "points": 6
+        },
+        {
+          "team": "A C Π Labornis City",
+          "played": 5,
+          "won": 1,
+          "drawn": 3,
+          "lost": 1,
+          "gf": 23,
+          "ga": 22,
+          "points": 6
+        },
+        {
+          "team": "Puzi Rell",
+          "played": 5,
+          "won": 1,
+          "drawn": 2,
+          "lost": 2,
+          "gf": 22,
+          "ga": 23,
+          "points": 5
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "gf": 11,
+          "ga": 23,
+          "points": 3
+        },
+        {
+          "team": "O Rell",
+          "played": 5,
+          "won": 0,
+          "drawn": 2,
+          "lost": 3,
+          "gf": 17,
+          "ga": 25,
+          "points": 2
+        },
+        {
+          "team": "O Labornis City",
+          "played": 5,
+          "won": 0,
+          "drawn": 2,
+          "lost": 3,
+          "gf": 15,
+          "ga": 25,
+          "points": 2
+        }
+      ],
+      "matchResults": [
+        {
+          "home": "Concinia Girr",
+          "away": "Kvarianus Bogues",
+          "score": [
+            5,
+            1
+          ]
+        },
+        {
+          "home": "Puzi Rell",
+          "away": "Puzi Rann",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "O Girr",
+          "away": "O Rell",
+          "score": [
+            5,
+            3
+          ]
+        },
+        {
+          "home": "O Torn",
+          "away": "Red Digg",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "A C Π Labornis City",
+          "away": "O Labornis City",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "Concinia Girr",
+          "away": "Puzi Rell",
+          "score": [
+            6,
+            4
+          ]
+        },
+        {
+          "home": "Kvarianus Bogues",
+          "away": "O Girr",
+          "score": [
+            1,
+            5
+          ]
+        },
+        {
+          "home": "Puzi Rann",
+          "away": "O Torn",
+          "score": [
+            3,
+            5
+          ]
+        },
+        {
+          "home": "O Rell",
+          "away": "A C Π Labornis City",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "O Labornis City",
+          "away": "Red Digg",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "O Girr",
+          "away": "Concinia Girr",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "O Torn",
+          "away": "Puzi Rell",
+          "score": [
+            5,
+            3
+          ]
+        },
+        {
+          "home": "A C Π Labornis City",
+          "away": "Kvarianus Bogues",
+          "score": [
+            5,
+            2
+          ]
+        },
+        {
+          "home": "O Labornis City",
+          "away": "Puzi Rann",
+          "score": [
+            2,
+            5
+          ]
+        },
+        {
+          "home": "Red Digg",
+          "away": "O Rell",
+          "score": [
+            5,
+            1
+          ]
+        },
+        {
+          "home": "Concinia Girr",
+          "away": "O Torn",
+          "score": [
+            3,
+            5
+          ]
+        },
+        {
+          "home": "A C Π Labornis City",
+          "away": "O Girr",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "Puzi Rell",
+          "away": "O Labornis City",
+          "score": [
+            5,
+            2
+          ]
+        },
+        {
+          "home": "Red Digg",
+          "away": "Kvarianus Bogues",
+          "score": [
+            3,
+            5
+          ]
+        },
+        {
+          "home": "O Rell",
+          "away": "Puzi Rann",
+          "score": [
+            3,
+            5
+          ]
+        },
+        {
+          "home": "Concinia Girr",
+          "away": "A C Π Labornis City",
+          "score": [
+            5,
+            3
+          ]
+        },
+        {
+          "home": "O Labornis City",
+          "away": "O Torn",
+          "score": [
+            1,
+            5
+          ]
+        },
+        {
+          "home": "Red Digg",
+          "away": "O Girr",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "O Rell",
+          "away": "Puzi Rell",
+          "score": [
+            5,
+            5
+          ]
+        },
+        {
+          "home": "Puzi Rann",
+          "away": "Kvarianus Bogues",
+          "score": [
+            5,
+            2
+          ]
+        }
+      ],
       "playoffs": {
         "quarterFinals": [
           {
@@ -2491,7 +2793,1521 @@
           "venue": "neutral"
         }
       },
-      "playerSeasonStats": [],
+      "playerSeasonStats": [
+        {
+          "team": "Concinia Girr",
+          "name": "Input",
+          "position": "GK",
+          "rating": "66",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 2,
+            "on": 1,
+            "off": 1
+          },
+          "passes": {
+            "total": 141,
+            "on": 98,
+            "off": 43
+          },
+          "tackles": {
+            "total": 6,
+            "on": 3,
+            "off": 3,
+            "fouls": 4
+          },
+          "saves": 34
+        },
+        {
+          "team": "Concinia Girr",
+          "name": "Gregory",
+          "position": "CM",
+          "rating": "84",
+          "appearances": 5,
+          "goals": 4,
+          "assists": 10,
+          "shots": {
+            "total": 17,
+            "on": 8,
+            "off": 9
+          },
+          "passes": {
+            "total": 171,
+            "on": 126,
+            "off": 45
+          },
+          "tackles": {
+            "total": 39,
+            "on": 25,
+            "off": 14,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "Concinia Girr",
+          "name": "Ape",
+          "position": "CM",
+          "rating": "71",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 1,
+          "shots": {
+            "total": 18,
+            "on": 10,
+            "off": 8
+          },
+          "passes": {
+            "total": 189,
+            "on": 130,
+            "off": 59
+          },
+          "tackles": {
+            "total": 37,
+            "on": 22,
+            "off": 15,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "Concinia Girr",
+          "name": "Tom",
+          "position": "ST",
+          "rating": "76",
+          "appearances": 5,
+          "goals": 9,
+          "assists": 4,
+          "shots": {
+            "total": 36,
+            "on": 21,
+            "off": 15
+          },
+          "passes": {
+            "total": 160,
+            "on": 110,
+            "off": 50
+          },
+          "tackles": {
+            "total": 42,
+            "on": 24,
+            "off": 18,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "Concinia Girr",
+          "name": "Yert",
+          "position": "ST",
+          "rating": "85",
+          "appearances": 5,
+          "goals": 9,
+          "assists": 1,
+          "shots": {
+            "total": 33,
+            "on": 20,
+            "off": 13
+          },
+          "passes": {
+            "total": 196,
+            "on": 153,
+            "off": 43
+          },
+          "tackles": {
+            "total": 26,
+            "on": 15,
+            "off": 11,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "Concinia Girr",
+          "name": "Threat",
+          "position": "GK",
+          "rating": "69",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 3,
+            "on": 3,
+            "off": 0
+          },
+          "passes": {
+            "total": 100,
+            "on": 75,
+            "off": 25
+          },
+          "tackles": {
+            "total": 6,
+            "on": 3,
+            "off": 3,
+            "fouls": 7
+          },
+          "saves": 25
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Stevens",
+          "position": "GK",
+          "rating": "67",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 1,
+            "on": 0,
+            "off": 1
+          },
+          "passes": {
+            "total": 143,
+            "on": 100,
+            "off": 43
+          },
+          "tackles": {
+            "total": 5,
+            "on": 3,
+            "off": 2,
+            "fouls": 3
+          },
+          "saves": 28
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Kamb",
+          "position": "ST",
+          "rating": "73",
+          "appearances": 5,
+          "goals": 6,
+          "assists": 1,
+          "shots": {
+            "total": 39,
+            "on": 16,
+            "off": 23
+          },
+          "passes": {
+            "total": 136,
+            "on": 79,
+            "off": 57
+          },
+          "tackles": {
+            "total": 37,
+            "on": 18,
+            "off": 19,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Crown",
+          "position": "CB",
+          "rating": "68",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 2,
+          "shots": {
+            "total": 19,
+            "on": 9,
+            "off": 10
+          },
+          "passes": {
+            "total": 165,
+            "on": 102,
+            "off": 63
+          },
+          "tackles": {
+            "total": 48,
+            "on": 28,
+            "off": 20,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Loas",
+          "position": "GK",
+          "rating": "69",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 3,
+            "on": 1,
+            "off": 2
+          },
+          "passes": {
+            "total": 164,
+            "on": 115,
+            "off": 49
+          },
+          "tackles": {
+            "total": 4,
+            "on": 1,
+            "off": 3,
+            "fouls": 5
+          },
+          "saves": 31
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Lesh",
+          "position": "ST",
+          "rating": "89",
+          "appearances": 5,
+          "goals": 3,
+          "assists": 3,
+          "shots": {
+            "total": 36,
+            "on": 19,
+            "off": 17
+          },
+          "passes": {
+            "total": 162,
+            "on": 116,
+            "off": 46
+          },
+          "tackles": {
+            "total": 36,
+            "on": 19,
+            "off": 17,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "name": "Astronile",
+          "position": "ST",
+          "rating": "77",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 0,
+          "shots": {
+            "total": 40,
+            "on": 19,
+            "off": 21
+          },
+          "passes": {
+            "total": 168,
+            "on": 120,
+            "off": 48
+          },
+          "tackles": {
+            "total": 26,
+            "on": 17,
+            "off": 9,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Gray",
+          "position": "CB",
+          "rating": "65",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 1,
+          "shots": {
+            "total": 20,
+            "on": 11,
+            "off": 9
+          },
+          "passes": {
+            "total": 133,
+            "on": 102,
+            "off": 31
+          },
+          "tackles": {
+            "total": 45,
+            "on": 27,
+            "off": 18,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Benj",
+          "position": "CM",
+          "rating": "72",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 4,
+          "shots": {
+            "total": 16,
+            "on": 10,
+            "off": 6
+          },
+          "passes": {
+            "total": 153,
+            "on": 112,
+            "off": 41
+          },
+          "tackles": {
+            "total": 28,
+            "on": 16,
+            "off": 12,
+            "fouls": 7
+          }
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Glayst",
+          "position": "CM",
+          "rating": "71",
+          "appearances": 5,
+          "goals": 11,
+          "assists": 4,
+          "shots": {
+            "total": 10,
+            "on": 3,
+            "off": 7
+          },
+          "passes": {
+            "total": 154,
+            "on": 112,
+            "off": 42
+          },
+          "tackles": {
+            "total": 34,
+            "on": 20,
+            "off": 14,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Tamb",
+          "position": "GK",
+          "rating": "63",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 2,
+            "on": 2,
+            "off": 0
+          },
+          "passes": {
+            "total": 126,
+            "on": 85,
+            "off": 41
+          },
+          "tackles": {
+            "total": 5,
+            "on": 4,
+            "off": 1,
+            "fouls": 4
+          },
+          "saves": 26
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Gamb",
+          "position": "CB",
+          "rating": "66",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 18,
+            "on": 8,
+            "off": 10
+          },
+          "passes": {
+            "total": 157,
+            "on": 112,
+            "off": 45
+          },
+          "tackles": {
+            "total": 36,
+            "on": 23,
+            "off": 13,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "Puzi Rell",
+          "name": "Amb",
+          "position": "CM",
+          "rating": "74",
+          "appearances": 5,
+          "goals": 7,
+          "assists": 0,
+          "shots": {
+            "total": 21,
+            "on": 12,
+            "off": 9
+          },
+          "passes": {
+            "total": 128,
+            "on": 95,
+            "off": 33
+          },
+          "tackles": {
+            "total": 32,
+            "on": 21,
+            "off": 11,
+            "fouls": 8
+          }
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Hemkelly",
+          "position": "GK",
+          "rating": "94",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 4,
+            "on": 2,
+            "off": 2
+          },
+          "passes": {
+            "total": 164,
+            "on": 108,
+            "off": 56
+          },
+          "tackles": {
+            "total": 4,
+            "on": 2,
+            "off": 2,
+            "fouls": 3
+          },
+          "saves": 25
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Tennesseer",
+          "position": "CB",
+          "rating": "69",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 2,
+          "shots": {
+            "total": 18,
+            "on": 11,
+            "off": 7
+          },
+          "passes": {
+            "total": 135,
+            "on": 94,
+            "off": 41
+          },
+          "tackles": {
+            "total": 50,
+            "on": 29,
+            "off": 21,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Blockshot",
+          "position": "CM",
+          "rating": "80",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 2,
+          "shots": {
+            "total": 8,
+            "on": 5,
+            "off": 3
+          },
+          "passes": {
+            "total": 126,
+            "on": 84,
+            "off": 42
+          },
+          "tackles": {
+            "total": 40,
+            "on": 26,
+            "off": 14,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Homni",
+          "position": "CM",
+          "rating": "79",
+          "appearances": 5,
+          "goals": 3,
+          "assists": 4,
+          "shots": {
+            "total": 17,
+            "on": 11,
+            "off": 6
+          },
+          "passes": {
+            "total": 129,
+            "on": 73,
+            "off": 56
+          },
+          "tackles": {
+            "total": 41,
+            "on": 24,
+            "off": 17,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Kerpshville",
+          "position": "ST",
+          "rating": "79",
+          "appearances": 5,
+          "goals": 12,
+          "assists": 4,
+          "shots": {
+            "total": 37,
+            "on": 19,
+            "off": 18
+          },
+          "passes": {
+            "total": 169,
+            "on": 124,
+            "off": 45
+          },
+          "tackles": {
+            "total": 44,
+            "on": 23,
+            "off": 21,
+            "fouls": 9
+          }
+        },
+        {
+          "team": "Puzi Rann",
+          "name": "Likgill",
+          "position": "ST",
+          "rating": "92",
+          "appearances": 5,
+          "goals": 7,
+          "assists": 4,
+          "shots": {
+            "total": 34,
+            "on": 17,
+            "off": 17
+          },
+          "passes": {
+            "total": 146,
+            "on": 87,
+            "off": 59
+          },
+          "tackles": {
+            "total": 41,
+            "on": 24,
+            "off": 17,
+            "fouls": 7
+          }
+        },
+        {
+          "team": "O Girr",
+          "name": "Bomer",
+          "position": "ST",
+          "rating": "88",
+          "appearances": 5,
+          "goals": 14,
+          "assists": 2,
+          "shots": {
+            "total": 30,
+            "on": 17,
+            "off": 13
+          },
+          "passes": {
+            "total": 151,
+            "on": 94,
+            "off": 57
+          },
+          "tackles": {
+            "total": 31,
+            "on": 16,
+            "off": 15,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Girr",
+          "name": "Kreamelder",
+          "position": "CM",
+          "rating": "91",
+          "appearances": 5,
+          "goals": 9,
+          "assists": 3,
+          "shots": {
+            "total": 19,
+            "on": 9,
+            "off": 10
+          },
+          "passes": {
+            "total": 148,
+            "on": 101,
+            "off": 47
+          },
+          "tackles": {
+            "total": 43,
+            "on": 25,
+            "off": 18,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "O Girr",
+          "name": "Reso",
+          "position": "GK",
+          "rating": "96",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 2,
+            "on": 2,
+            "off": 0
+          },
+          "passes": {
+            "total": 143,
+            "on": 99,
+            "off": 44
+          },
+          "tackles": {
+            "total": 4,
+            "on": 2,
+            "off": 2,
+            "fouls": 1
+          },
+          "saves": 21
+        },
+        {
+          "team": "O Girr",
+          "name": "Oot",
+          "position": "GK",
+          "rating": "60",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 2,
+            "on": 0,
+            "off": 2
+          },
+          "passes": {
+            "total": 153,
+            "on": 104,
+            "off": 49
+          },
+          "tackles": {
+            "total": 7,
+            "on": 4,
+            "off": 3,
+            "fouls": 7
+          },
+          "saves": 28
+        },
+        {
+          "team": "O Girr",
+          "name": "Geilizer",
+          "position": "CB",
+          "rating": "73",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 2,
+          "shots": {
+            "total": 23,
+            "on": 12,
+            "off": 11
+          },
+          "passes": {
+            "total": 181,
+            "on": 140,
+            "off": 41
+          },
+          "tackles": {
+            "total": 26,
+            "on": 18,
+            "off": 8,
+            "fouls": 7
+          }
+        },
+        {
+          "team": "O Girr",
+          "name": "Sard",
+          "position": "CB",
+          "rating": "74",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 3,
+          "shots": {
+            "total": 14,
+            "on": 7,
+            "off": 7
+          },
+          "passes": {
+            "total": 179,
+            "on": 111,
+            "off": 68
+          },
+          "tackles": {
+            "total": 38,
+            "on": 20,
+            "off": 18,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "O Rell",
+          "name": "Goto",
+          "position": "GK",
+          "rating": "79",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 1,
+            "on": 1,
+            "off": 0
+          },
+          "passes": {
+            "total": 168,
+            "on": 127,
+            "off": 41
+          },
+          "tackles": {
+            "total": 6,
+            "on": 4,
+            "off": 2,
+            "fouls": 4
+          },
+          "saves": 34
+        },
+        {
+          "team": "O Rell",
+          "name": "Term",
+          "position": "CB",
+          "rating": "65",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 23,
+            "on": 15,
+            "off": 8
+          },
+          "passes": {
+            "total": 144,
+            "on": 94,
+            "off": 50
+          },
+          "tackles": {
+            "total": 39,
+            "on": 23,
+            "off": 16,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "O Rell",
+          "name": "Kloo",
+          "position": "CM",
+          "rating": "67",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 5,
+          "shots": {
+            "total": 28,
+            "on": 12,
+            "off": 16
+          },
+          "passes": {
+            "total": 119,
+            "on": 84,
+            "off": 35
+          },
+          "tackles": {
+            "total": 42,
+            "on": 26,
+            "off": 16,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Rell",
+          "name": "Gui",
+          "position": "ST",
+          "rating": "85",
+          "appearances": 5,
+          "goals": 11,
+          "assists": 2,
+          "shots": {
+            "total": 35,
+            "on": 20,
+            "off": 15
+          },
+          "passes": {
+            "total": 129,
+            "on": 74,
+            "off": 55
+          },
+          "tackles": {
+            "total": 40,
+            "on": 20,
+            "off": 20,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Rell",
+          "name": "Lagen",
+          "position": "ST",
+          "rating": "91",
+          "appearances": 5,
+          "goals": 6,
+          "assists": 1,
+          "shots": {
+            "total": 32,
+            "on": 18,
+            "off": 14
+          },
+          "passes": {
+            "total": 148,
+            "on": 92,
+            "off": 56
+          },
+          "tackles": {
+            "total": 42,
+            "on": 23,
+            "off": 19,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "O Rell",
+          "name": "Paddik",
+          "position": "GK",
+          "rating": "49",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 3,
+            "on": 1,
+            "off": 2
+          },
+          "passes": {
+            "total": 155,
+            "on": 107,
+            "off": 48
+          },
+          "tackles": {
+            "total": 5,
+            "on": 4,
+            "off": 1,
+            "fouls": 10
+          },
+          "saves": 27
+        },
+        {
+          "team": "O Torn",
+          "name": "Tree",
+          "position": "CB",
+          "rating": "74",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 5,
+          "shots": {
+            "total": 12,
+            "on": 7,
+            "off": 5
+          },
+          "passes": {
+            "total": 127,
+            "on": 78,
+            "off": 49
+          },
+          "tackles": {
+            "total": 39,
+            "on": 25,
+            "off": 14,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Torn",
+          "name": "Kalmanoider",
+          "position": "CM",
+          "rating": "75",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 5,
+          "shots": {
+            "total": 20,
+            "on": 9,
+            "off": 11
+          },
+          "passes": {
+            "total": 196,
+            "on": 134,
+            "off": 62
+          },
+          "tackles": {
+            "total": 38,
+            "on": 23,
+            "off": 15,
+            "fouls": 8
+          }
+        },
+        {
+          "team": "O Torn",
+          "name": "Dreed",
+          "position": "ST",
+          "rating": "82",
+          "appearances": 5,
+          "goals": 5,
+          "assists": 3,
+          "shots": {
+            "total": 28,
+            "on": 17,
+            "off": 11
+          },
+          "passes": {
+            "total": 148,
+            "on": 95,
+            "off": 53
+          },
+          "tackles": {
+            "total": 44,
+            "on": 25,
+            "off": 19,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Torn",
+          "name": "Boop",
+          "position": "ST",
+          "rating": "69",
+          "appearances": 5,
+          "goals": 7,
+          "assists": 1,
+          "shots": {
+            "total": 32,
+            "on": 19,
+            "off": 13
+          },
+          "passes": {
+            "total": 187,
+            "on": 136,
+            "off": 51
+          },
+          "tackles": {
+            "total": 39,
+            "on": 23,
+            "off": 16,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "O Torn",
+          "name": "Klayde",
+          "position": "CM",
+          "rating": "75",
+          "appearances": 5,
+          "goals": 4,
+          "assists": 1,
+          "shots": {
+            "total": 14,
+            "on": 6,
+            "off": 8
+          },
+          "passes": {
+            "total": 145,
+            "on": 96,
+            "off": 49
+          },
+          "tackles": {
+            "total": 46,
+            "on": 23,
+            "off": 23,
+            "fouls": 8
+          }
+        },
+        {
+          "team": "O Torn",
+          "name": "Loop",
+          "position": "ST",
+          "rating": "81",
+          "appearances": 5,
+          "goals": 7,
+          "assists": 2,
+          "shots": {
+            "total": 30,
+            "on": 18,
+            "off": 12
+          },
+          "passes": {
+            "total": 152,
+            "on": 107,
+            "off": 45
+          },
+          "tackles": {
+            "total": 31,
+            "on": 18,
+            "off": 13,
+            "fouls": 3
+          }
+        },
+        {
+          "team": "Red Digg",
+          "name": "Boot",
+          "position": "GK",
+          "rating": "59",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 3,
+            "on": 2,
+            "off": 1
+          },
+          "passes": {
+            "total": 149,
+            "on": 99,
+            "off": 50
+          },
+          "tackles": {
+            "total": 8,
+            "on": 4,
+            "off": 4,
+            "fouls": 2
+          },
+          "saves": 42
+        },
+        {
+          "team": "Red Digg",
+          "name": "Bunch",
+          "position": "CB",
+          "rating": "72",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 1,
+          "shots": {
+            "total": 14,
+            "on": 9,
+            "off": 5
+          },
+          "passes": {
+            "total": 140,
+            "on": 100,
+            "off": 40
+          },
+          "tackles": {
+            "total": 40,
+            "on": 22,
+            "off": 18,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "Red Digg",
+          "name": "Hodero",
+          "position": "CM",
+          "rating": "67",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 5,
+          "shots": {
+            "total": 17,
+            "on": 11,
+            "off": 6
+          },
+          "passes": {
+            "total": 182,
+            "on": 113,
+            "off": 69
+          },
+          "tackles": {
+            "total": 28,
+            "on": 16,
+            "off": 12,
+            "fouls": 2
+          }
+        },
+        {
+          "team": "Red Digg",
+          "name": "Nelo",
+          "position": "ST",
+          "rating": "72",
+          "appearances": 5,
+          "goals": 8,
+          "assists": 2,
+          "shots": {
+            "total": 32,
+            "on": 15,
+            "off": 17
+          },
+          "passes": {
+            "total": 163,
+            "on": 107,
+            "off": 56
+          },
+          "tackles": {
+            "total": 42,
+            "on": 25,
+            "off": 17,
+            "fouls": 8
+          }
+        },
+        {
+          "team": "Red Digg",
+          "name": "Shleit",
+          "position": "ST",
+          "rating": "87",
+          "appearances": 5,
+          "goals": 9,
+          "assists": 1,
+          "shots": {
+            "total": 30,
+            "on": 15,
+            "off": 15
+          },
+          "passes": {
+            "total": 135,
+            "on": 87,
+            "off": 48
+          },
+          "tackles": {
+            "total": 35,
+            "on": 22,
+            "off": 13,
+            "fouls": 7
+          }
+        },
+        {
+          "team": "Red Digg",
+          "name": "Gavitt",
+          "position": "CM",
+          "rating": "72",
+          "appearances": 5,
+          "goals": 4,
+          "assists": 2,
+          "shots": {
+            "total": 12,
+            "on": 6,
+            "off": 6
+          },
+          "passes": {
+            "total": 173,
+            "on": 112,
+            "off": 61
+          },
+          "tackles": {
+            "total": 43,
+            "on": 26,
+            "off": 17,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Geath",
+          "position": "GK",
+          "rating": "83",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 0,
+            "on": 0,
+            "off": 0
+          },
+          "passes": {
+            "total": 181,
+            "on": 115,
+            "off": 66
+          },
+          "tackles": {
+            "total": 4,
+            "on": 3,
+            "off": 1,
+            "fouls": 4
+          },
+          "saves": 32
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Will",
+          "position": "CB",
+          "rating": "83",
+          "appearances": 5,
+          "goals": 4,
+          "assists": 0,
+          "shots": {
+            "total": 19,
+            "on": 11,
+            "off": 8
+          },
+          "passes": {
+            "total": 131,
+            "on": 71,
+            "off": 60
+          },
+          "tackles": {
+            "total": 40,
+            "on": 24,
+            "off": 16,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Stan",
+          "position": "CM",
+          "rating": "74",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 2,
+          "shots": {
+            "total": 17,
+            "on": 10,
+            "off": 7
+          },
+          "passes": {
+            "total": 166,
+            "on": 125,
+            "off": 41
+          },
+          "tackles": {
+            "total": 30,
+            "on": 17,
+            "off": 13,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Loren",
+          "position": "CM",
+          "rating": "83",
+          "appearances": 5,
+          "goals": 4,
+          "assists": 6,
+          "shots": {
+            "total": 16,
+            "on": 9,
+            "off": 7
+          },
+          "passes": {
+            "total": 140,
+            "on": 84,
+            "off": 56
+          },
+          "tackles": {
+            "total": 48,
+            "on": 32,
+            "off": 16,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Poob",
+          "position": "ST",
+          "rating": "70",
+          "appearances": 5,
+          "goals": 10,
+          "assists": 2,
+          "shots": {
+            "total": 36,
+            "on": 17,
+            "off": 19
+          },
+          "passes": {
+            "total": 186,
+            "on": 137,
+            "off": 49
+          },
+          "tackles": {
+            "total": 28,
+            "on": 16,
+            "off": 12,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "A C Π Labornis City",
+          "name": "Crawler-Pipe",
+          "position": "ST",
+          "rating": "70",
+          "appearances": 5,
+          "goals": 3,
+          "assists": 4,
+          "shots": {
+            "total": 46,
+            "on": 26,
+            "off": 20
+          },
+          "passes": {
+            "total": 193,
+            "on": 143,
+            "off": 50
+          },
+          "tackles": {
+            "total": 34,
+            "on": 17,
+            "off": 17,
+            "fouls": 6
+          }
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Gibb",
+          "position": "GK",
+          "rating": "67",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 0,
+          "shots": {
+            "total": 2,
+            "on": 2,
+            "off": 0
+          },
+          "passes": {
+            "total": 137,
+            "on": 89,
+            "off": 48
+          },
+          "tackles": {
+            "total": 4,
+            "on": 3,
+            "off": 1,
+            "fouls": 5
+          },
+          "saves": 38
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Kirk",
+          "position": "CB",
+          "rating": "67",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 1,
+          "shots": {
+            "total": 13,
+            "on": 8,
+            "off": 5
+          },
+          "passes": {
+            "total": 136,
+            "on": 97,
+            "off": 39
+          },
+          "tackles": {
+            "total": 44,
+            "on": 27,
+            "off": 17,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Miguel",
+          "position": "CM",
+          "rating": "77",
+          "appearances": 5,
+          "goals": 1,
+          "assists": 1,
+          "shots": {
+            "total": 22,
+            "on": 11,
+            "off": 11
+          },
+          "passes": {
+            "total": 152,
+            "on": 108,
+            "off": 44
+          },
+          "tackles": {
+            "total": 44,
+            "on": 26,
+            "off": 18,
+            "fouls": 5
+          }
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Yope",
+          "position": "CM",
+          "rating": "81",
+          "appearances": 5,
+          "goals": 0,
+          "assists": 3,
+          "shots": {
+            "total": 18,
+            "on": 11,
+            "off": 7
+          },
+          "passes": {
+            "total": 163,
+            "on": 103,
+            "off": 60
+          },
+          "tackles": {
+            "total": 36,
+            "on": 21,
+            "off": 15,
+            "fouls": 4
+          }
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Nico",
+          "position": "ST",
+          "rating": "64",
+          "appearances": 5,
+          "goals": 12,
+          "assists": 0,
+          "shots": {
+            "total": 36,
+            "on": 20,
+            "off": 16
+          },
+          "passes": {
+            "total": 131,
+            "on": 91,
+            "off": 40
+          },
+          "tackles": {
+            "total": 41,
+            "on": 22,
+            "off": 19,
+            "fouls": 8
+          }
+        },
+        {
+          "team": "O Labornis City",
+          "name": "Peppel",
+          "position": "ST",
+          "rating": "69",
+          "appearances": 5,
+          "goals": 2,
+          "assists": 1,
+          "shots": {
+            "total": 36,
+            "on": 24,
+            "off": 12
+          },
+          "passes": {
+            "total": 168,
+            "on": 116,
+            "off": 52
+          },
+          "tackles": {
+            "total": 36,
+            "on": 23,
+            "off": 13,
+            "fouls": 3
+          }
+        }
+      ],
       "coachSeasonStats": [],
       "awards": null
     },

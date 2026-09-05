@@ -22,7 +22,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.80.0",
+    "@anthropic-ai/sdk": "^0.123.0",
+    "@napi-rs/canvas": "^1.0.8",
     "dotenv": "^17.3.1"
   }
 }

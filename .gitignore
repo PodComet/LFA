@@ -2,3 +2,8 @@ node_modules/
 npm-debug.log*
 .DS_Store
 .env
+
+site/media/
+~*.DDF
+test-output.txt
+data.bak-*/

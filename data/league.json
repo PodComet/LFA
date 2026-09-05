@@ -219,62 +219,94 @@
           "captain": false
         },
         {
-          "name": "Nigtem",
-          "position": "CM",
-          "rating": "76",
+          "name": "Delarose",
+          "position": "CB",
+          "rating": "68",
           "starter": false,
           "skill": {
-            "passing": "83",
-            "shooting": "68",
-            "tackling": "64",
-            "saving": "19",
-            "agility": "70",
-            "strength": "63",
-            "penalty_taking": "65",
-            "jumping": "60",
-            "speed": "71",
-            "marking": "63",
-            "head_game": "67",
-            "set_piece_taking": "75"
+            "passing": "62",
+            "shooting": "57",
+            "tackling": "57",
+            "saving": "33",
+            "agility": "59",
+            "strength": "50",
+            "penalty_taking": "49",
+            "jumping": "52",
+            "speed": "55",
+            "marking": "60",
+            "head_game": "58",
+            "set_piece_taking": "51"
           },
           "currentPOS": [
             200,
             0
           ],
           "fitness": 100,
-          "height": 190,
+          "height": 171,
           "injured": false,
-          "age": 26,
-          "captain": false
+          "age": 20,
+          "captain": false,
+          "international": false
         },
         {
-          "name": "Bomer",
-          "position": "ST",
-          "rating": "88",
+          "name": "Birdlin",
+          "position": "CM",
+          "rating": "67",
           "starter": false,
           "skill": {
-            "passing": "77",
-            "shooting": "95",
-            "tackling": "60",
-            "saving": "42",
-            "agility": "89",
-            "strength": "81",
-            "penalty_taking": "86",
-            "jumping": "85",
-            "speed": "90",
-            "marking": "52",
-            "head_game": "85",
-            "set_piece_taking": "82"
+            "passing": "55",
+            "shooting": "63",
+            "tackling": "63",
+            "saving": "35",
+            "agility": "68",
+            "strength": "57",
+            "penalty_taking": "48",
+            "jumping": "60",
+            "speed": "60",
+            "marking": "68",
+            "head_game": "67",
+            "set_piece_taking": "43"
           },
           "currentPOS": [
             200,
             0
           ],
           "fitness": 100,
-          "height": 175,
+          "height": 174,
           "injured": false,
-          "age": 32,
-          "captain": false
+          "age": 24,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Polt",
+          "position": "ST",
+          "rating": "58",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "76",
+            "tackling": "37",
+            "saving": "13",
+            "agility": "64",
+            "strength": "62",
+            "penalty_taking": "73",
+            "jumping": "59",
+            "speed": "59",
+            "marking": "37",
+            "head_game": "67",
+            "set_piece_taking": "62"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 36,
+          "international": false
         }
       ],
       "coach": {
@@ -297,37 +329,8 @@
         "home": "Red body with black sleeves and collar",
         "away": "Black body with red chest stripe"
       },
-      "rating": "70",
+      "rating": "69",
       "players": [
-        {
-          "name": "Stevens",
-          "position": "GK",
-          "rating": "67",
-          "starter": true,
-          "skill": {
-            "passing": "51",
-            "shooting": "27",
-            "tackling": "47",
-            "saving": "73",
-            "agility": "50",
-            "strength": "54",
-            "penalty_taking": "20",
-            "jumping": "63",
-            "speed": "43",
-            "marking": "39",
-            "head_game": "59",
-            "set_piece_taking": "30"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 188,
-          "injured": false,
-          "age": 38,
-          "captain": false
-        },
         {
           "name": "Gray",
           "position": "CB",
@@ -417,64 +420,6 @@
           "international": false
         },
         {
-          "name": "Biln",
-          "position": "ST",
-          "rating": "72",
-          "starter": true,
-          "skill": {
-            "passing": "60",
-            "shooting": "75",
-            "tackling": "41",
-            "saving": "21",
-            "agility": "73",
-            "strength": "67",
-            "penalty_taking": "76",
-            "jumping": "66",
-            "speed": "72",
-            "marking": "37",
-            "head_game": "71",
-            "set_piece_taking": "64"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 175,
-          "injured": false,
-          "age": 38,
-          "captain": false
-        },
-        {
-          "name": "Kamb",
-          "position": "ST",
-          "rating": "73",
-          "starter": true,
-          "skill": {
-            "passing": "58",
-            "shooting": "79",
-            "tackling": "45",
-            "saving": "21",
-            "agility": "74",
-            "strength": "64",
-            "penalty_taking": "74",
-            "jumping": "70",
-            "speed": "73",
-            "marking": "41",
-            "head_game": "69",
-            "set_piece_taking": "62"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 186,
-          "injured": false,
-          "age": 32,
-          "captain": false
-        },
-        {
           "name": "Tamb",
           "position": "GK",
           "rating": "63",
@@ -562,23 +507,54 @@
           "captain": false
         },
         {
-          "name": "Hoop",
+          "name": "Shaor",
           "position": "ST",
-          "rating": "73",
-          "starter": false,
+          "rating": "72",
+          "starter": true,
+          "captain": true,
           "skill": {
-            "passing": "63",
-            "shooting": "78",
-            "tackling": "47",
-            "saving": "22",
-            "agility": "75",
-            "strength": "68",
-            "penalty_taking": "69",
-            "jumping": "71",
-            "speed": "78",
-            "marking": "35",
-            "head_game": "68",
-            "set_piece_taking": "62"
+            "passing": "74",
+            "shooting": "91",
+            "tackling": "57",
+            "saving": "29",
+            "agility": "86",
+            "strength": "78",
+            "penalty_taking": "82",
+            "jumping": "79",
+            "speed": "83",
+            "marking": "52",
+            "head_game": "79",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 29,
+          "international": false
+        },
+        {
+          "name": "La",
+          "position": "ST",
+          "rating": "93",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "99",
+            "tackling": "69",
+            "saving": "39",
+            "agility": "95",
+            "strength": "87",
+            "penalty_taking": "94",
+            "jumping": "90",
+            "speed": "93",
+            "marking": "57",
+            "head_game": "90",
+            "set_piece_taking": "83"
           },
           "currentPOS": [
             200,
@@ -587,8 +563,67 @@
           "fitness": 100,
           "height": 179,
           "injured": false,
-          "age": 26,
-          "captain": false
+          "age": 32
+        },
+        {
+          "name": "Demb",
+          "position": "GK",
+          "rating": "72",
+          "starter": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "51",
+            "tackling": "61",
+            "saving": "75",
+            "agility": "61",
+            "strength": "56",
+            "penalty_taking": "49",
+            "jumping": "50",
+            "speed": "61",
+            "marking": "65",
+            "head_game": "56",
+            "set_piece_taking": "49"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 22,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Kamiro",
+          "position": "CM",
+          "rating": "71",
+          "starter": false,
+          "skill": {
+            "passing": "52",
+            "shooting": "54",
+            "tackling": "55",
+            "saving": "41",
+            "agility": "65",
+            "strength": "65",
+            "penalty_taking": "52",
+            "jumping": "51",
+            "speed": "56",
+            "marking": "53",
+            "head_game": "58",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 19,
+          "captain": false,
+          "international": false
         }
       ],
       "coach": {
@@ -610,27 +645,56 @@
         "home": "Royal blue body with white sleeves",
         "away": "White body with blue sash"
       },
-      "rating": "65",
+      "rating": "80",
       "players": [
         {
-          "name": "Jolm",
-          "position": "GK",
-          "rating": "64",
-          "starter": true,
-          "captain": true,
+          "name": "Bomer",
+          "position": "ST",
+          "rating": "88",
+          "starter": false,
           "skill": {
-            "passing": "45",
-            "shooting": "26",
-            "tackling": "43",
-            "saving": "67",
-            "agility": "60",
-            "strength": "50",
-            "penalty_taking": "20",
-            "jumping": "62",
-            "speed": "40",
-            "marking": "29",
-            "head_game": "54",
-            "set_piece_taking": "25"
+            "passing": "77",
+            "shooting": "95",
+            "tackling": "60",
+            "saving": "42",
+            "agility": "89",
+            "strength": "81",
+            "penalty_taking": "86",
+            "jumping": "85",
+            "speed": "90",
+            "marking": "52",
+            "head_game": "85",
+            "set_piece_taking": "82"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 32,
+          "captain": false
+        },
+        {
+          "name": "Kreamelder",
+          "position": "CM",
+          "rating": "91",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "93",
+            "shooting": "87",
+            "tackling": "78",
+            "saving": "39",
+            "agility": "88",
+            "strength": "81",
+            "penalty_taking": "79",
+            "jumping": "79",
+            "speed": "80",
+            "marking": "78",
+            "head_game": "83",
+            "set_piece_taking": "84"
           },
           "currentPOS": [
             200,
@@ -639,258 +703,27 @@
           "fitness": 100,
           "height": 188,
           "injured": false,
-          "age": 28
+          "age": 30
         },
         {
-          "name": "Geteb",
-          "position": "CB",
-          "rating": "67",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "56",
-            "shooting": "40",
-            "tackling": "73",
-            "saving": "18",
-            "agility": "58",
-            "strength": "66",
-            "penalty_taking": "38",
-            "jumping": "70",
-            "speed": "52",
-            "marking": "74",
-            "head_game": "70",
-            "set_piece_taking": "34"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 180,
-          "injured": false,
-          "age": 32
-        },
-        {
-          "name": "Mayfert",
-          "position": "CM",
-          "rating": "76",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "82",
-            "shooting": "72",
-            "tackling": "65",
-            "saving": "25",
-            "agility": "70",
-            "strength": "62",
-            "penalty_taking": "70",
-            "jumping": "59",
-            "speed": "67",
-            "marking": "65",
-            "head_game": "68",
-            "set_piece_taking": "73"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 194,
-          "injured": false,
-          "age": 26
-        },
-        {
-          "name": "Barkor",
-          "position": "CM",
-          "rating": "56",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "63",
-            "shooting": "50",
-            "tackling": "49",
-            "saving": "2",
-            "agility": "53",
-            "strength": "48",
-            "penalty_taking": "44",
-            "jumping": "38",
-            "speed": "49",
-            "marking": "40",
-            "head_game": "47",
-            "set_piece_taking": "47"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 186,
-          "injured": false,
-          "age": 36
-        },
-        {
-          "name": "Tesh",
-          "position": "ST",
-          "rating": "66",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "57",
-            "shooting": "70",
-            "tackling": "35",
-            "saving": "18",
-            "agility": "72",
-            "strength": "58",
-            "penalty_taking": "62",
-            "jumping": "62",
-            "speed": "73",
-            "marking": "30",
-            "head_game": "63",
-            "set_piece_taking": "54"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 176,
-          "injured": false,
-          "age": 32
-        },
-        {
-          "name": "Case",
-          "position": "ST",
-          "rating": "61",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "50",
-            "shooting": "69",
-            "tackling": "29",
-            "saving": "6",
-            "agility": "59",
-            "strength": "59",
-            "penalty_taking": "59",
-            "jumping": "54",
-            "speed": "58",
-            "marking": "23",
-            "head_game": "55",
-            "set_piece_taking": "53"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 187,
-          "injured": false,
-          "age": 36
-        },
-        {
-          "name": "Bersot",
+          "name": "Reso",
           "position": "GK",
-          "rating": "57",
-          "starter": false,
+          "rating": "96",
+          "starter": true,
           "captain": false,
           "skill": {
-            "passing": "44",
-            "shooting": "20",
-            "tackling": "35",
-            "saving": "62",
-            "agility": "40",
-            "strength": "46",
-            "penalty_taking": "16",
-            "jumping": "52",
-            "speed": "27",
-            "marking": "24",
-            "head_game": "54",
-            "set_piece_taking": "25"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 185,
-          "injured": false,
-          "age": 40
-        },
-        {
-          "name": "Crown",
-          "position": "CB",
-          "rating": "48",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "35",
-            "shooting": "30",
-            "tackling": "53",
-            "saving": "1",
-            "agility": "29",
-            "strength": "57",
-            "penalty_taking": "19",
-            "jumping": "43",
-            "speed": "21",
-            "marking": "60",
-            "head_game": "54",
-            "set_piece_taking": "21"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 183,
-          "injured": false,
-          "age": 40
-        },
-        {
-          "name": "Belsak",
-          "position": "ST",
-          "rating": "50",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "38",
-            "shooting": "56",
-            "tackling": "21",
-            "saving": "3",
-            "agility": "50",
-            "strength": "43",
-            "penalty_taking": "51",
-            "jumping": "42",
-            "speed": "47",
-            "marking": "16",
-            "head_game": "51",
-            "set_piece_taking": "45"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 187,
-          "injured": false,
-          "age": 40
-        },
-        {
-          "name": "Deloro",
-          "position": "CM",
-          "rating": "55",
-          "starter": false,
-          "skill": {
-            "passing": "58",
+            "passing": "79",
             "shooting": "52",
-            "tackling": "54",
-            "saving": "35",
-            "agility": "56",
-            "strength": "53",
-            "penalty_taking": "45",
-            "jumping": "52",
-            "speed": "57",
+            "tackling": "79",
+            "saving": "98",
+            "agility": "88",
+            "strength": "75",
+            "penalty_taking": "47",
+            "jumping": "94",
+            "speed": "76",
             "marking": "55",
-            "head_game": "50",
-            "set_piece_taking": "43"
+            "head_game": "95",
+            "set_piece_taking": "56"
           },
           "currentPOS": [
             200,
@@ -899,16 +732,223 @@
           "fitness": 100,
           "height": 178,
           "injured": false,
-          "age": 22,
+          "age": 24
+        },
+        {
+          "name": "Oot",
+          "position": "GK",
+          "rating": "60",
+          "starter": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "55",
+            "tackling": "57",
+            "saving": "68",
+            "agility": "58",
+            "strength": "68",
+            "penalty_taking": "50",
+            "jumping": "52",
+            "speed": "61",
+            "marking": "62",
+            "head_game": "62",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 27,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Geilizer",
+          "position": "CB",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "56",
+            "tackling": "69",
+            "saving": "30",
+            "agility": "66",
+            "strength": "54",
+            "penalty_taking": "51",
+            "jumping": "62",
+            "speed": "66",
+            "marking": "62",
+            "head_game": "68",
+            "set_piece_taking": "54"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Sard",
+          "position": "CB",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "62",
+            "shooting": "64",
+            "tackling": "63",
+            "saving": "39",
+            "agility": "69",
+            "strength": "54",
+            "penalty_taking": "47",
+            "jumping": "54",
+            "speed": "68",
+            "marking": "50",
+            "head_game": "52",
+            "set_piece_taking": "51"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Manc",
+          "position": "CM",
+          "rating": "68",
+          "starter": false,
+          "skill": {
+            "passing": "57",
+            "shooting": "69",
+            "tackling": "62",
+            "saving": "34",
+            "agility": "68",
+            "strength": "63",
+            "penalty_taking": "58",
+            "jumping": "51",
+            "speed": "60",
+            "marking": "52",
+            "head_game": "51",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 26,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Tersot",
+          "position": "CM",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "65",
+            "shooting": "56",
+            "tackling": "55",
+            "saving": "37",
+            "agility": "52",
+            "strength": "60",
+            "penalty_taking": "59",
+            "jumping": "66",
+            "speed": "66",
+            "marking": "52",
+            "head_game": "56",
+            "set_piece_taking": "47"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Stickleson",
+          "position": "ST",
+          "rating": "85",
+          "starter": false,
+          "skill": {
+            "passing": "50",
+            "shooting": "55",
+            "tackling": "53",
+            "saving": "48",
+            "agility": "54",
+            "strength": "63",
+            "penalty_taking": "47",
+            "jumping": "66",
+            "speed": "56",
+            "marking": "68",
+            "head_game": "54",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 189,
+          "injured": false,
+          "age": 29,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Nejoburn",
+          "position": "ST",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "55",
+            "tackling": "65",
+            "saving": "44",
+            "agility": "62",
+            "strength": "60",
+            "penalty_taking": "43",
+            "jumping": "60",
+            "speed": "64",
+            "marking": "60",
+            "head_game": "55",
+            "set_piece_taking": "54"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 171,
+          "injured": false,
+          "age": 19,
           "captain": false,
           "international": false
         }
       ],
       "coach": {
-        "name": "Ferrini",
-        "rating": "65",
-        "style": "balanced",
-        "age": 52
+        "name": "Philipe",
+        "rating": "98",
+        "style": "counter-attack"
       },
       "captain": "Amaral",
       "abbreviation": "OG",
@@ -924,7 +964,7 @@
         "home": "Sky blue body with navy sleeves and collar",
         "away": "Navy body with sky blue trim"
       },
-      "rating": "80",
+      "rating": "75",
       "players": [
         {
           "name": "Noget",
@@ -985,35 +1025,6 @@
           "age": 30
         },
         {
-          "name": "Sean",
-          "position": "CM",
-          "rating": "77",
-          "starter": true,
-          "captain": true,
-          "skill": {
-            "passing": "84",
-            "shooting": "70",
-            "tackling": "66",
-            "saving": "32",
-            "agility": "73",
-            "strength": "65",
-            "penalty_taking": "65",
-            "jumping": "62",
-            "speed": "67",
-            "marking": "63",
-            "head_game": "70",
-            "set_piece_taking": "73"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 190,
-          "injured": false,
-          "age": 34
-        },
-        {
           "name": "Jomoren",
           "position": "CM",
           "rating": "81",
@@ -1072,24 +1083,23 @@
           "age": 29
         },
         {
-          "name": "La",
+          "name": "Hoop",
           "position": "ST",
-          "rating": "93",
-          "starter": true,
-          "captain": false,
+          "rating": "73",
+          "starter": false,
           "skill": {
-            "passing": "82",
-            "shooting": "99",
-            "tackling": "69",
-            "saving": "39",
-            "agility": "95",
-            "strength": "87",
-            "penalty_taking": "94",
-            "jumping": "90",
-            "speed": "93",
-            "marking": "57",
-            "head_game": "90",
-            "set_piece_taking": "83"
+            "passing": "63",
+            "shooting": "78",
+            "tackling": "47",
+            "saving": "22",
+            "agility": "75",
+            "strength": "68",
+            "penalty_taking": "69",
+            "jumping": "71",
+            "speed": "78",
+            "marking": "35",
+            "head_game": "68",
+            "set_piece_taking": "62"
           },
           "currentPOS": [
             200,
@@ -1097,6 +1107,94 @@
           ],
           "fitness": 100,
           "height": 179,
+          "injured": false,
+          "age": 26,
+          "captain": false
+        },
+        {
+          "name": "Page",
+          "position": "CB",
+          "rating": "67",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "59",
+            "shooting": "45",
+            "tackling": "70",
+            "saving": "14",
+            "agility": "56",
+            "strength": "67",
+            "penalty_taking": "40",
+            "jumping": "74",
+            "speed": "52",
+            "marking": "71",
+            "head_game": "67",
+            "set_piece_taking": "37"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 34
+        },
+        {
+          "name": "Mayfert",
+          "position": "CM",
+          "rating": "76",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "72",
+            "tackling": "65",
+            "saving": "25",
+            "agility": "70",
+            "strength": "62",
+            "penalty_taking": "70",
+            "jumping": "59",
+            "speed": "67",
+            "marking": "65",
+            "head_game": "68",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 26
+        },
+        {
+          "name": "Noot",
+          "position": "GK",
+          "rating": "60",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "39",
+            "shooting": "18",
+            "tackling": "37",
+            "saving": "65",
+            "agility": "49",
+            "strength": "46",
+            "penalty_taking": "18",
+            "jumping": "60",
+            "speed": "40",
+            "marking": "25",
+            "head_game": "55",
+            "set_piece_taking": "17"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
           "injured": false,
           "age": 32
         }
@@ -1120,37 +1218,8 @@
         "home": "White body with orange sleeves and collar",
         "away": "Orange body with white trim"
       },
-      "rating": "74",
+      "rating": "76",
       "players": [
-        {
-          "name": "Gling",
-          "position": "GK",
-          "rating": "53",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "35",
-            "shooting": "18",
-            "tackling": "36",
-            "saving": "59",
-            "agility": "34",
-            "strength": "41",
-            "penalty_taking": "17",
-            "jumping": "45",
-            "speed": "25",
-            "marking": "18",
-            "head_game": "51",
-            "set_piece_taking": "21"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 182,
-          "injured": false,
-          "age": 39
-        },
         {
           "name": "Tree",
           "position": "CB",
@@ -1208,35 +1277,6 @@
           "height": 184,
           "injured": false,
           "age": 38
-        },
-        {
-          "name": "Kreamelder",
-          "position": "CM",
-          "rating": "91",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "93",
-            "shooting": "87",
-            "tackling": "78",
-            "saving": "39",
-            "agility": "88",
-            "strength": "81",
-            "penalty_taking": "79",
-            "jumping": "79",
-            "speed": "80",
-            "marking": "78",
-            "head_game": "83",
-            "set_piece_taking": "84"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 188,
-          "injured": false,
-          "age": 30
         },
         {
           "name": "Dreed",
@@ -1298,64 +1338,6 @@
           "age": 34
         },
         {
-          "name": "Noot",
-          "position": "GK",
-          "rating": "60",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "39",
-            "shooting": "18",
-            "tackling": "37",
-            "saving": "65",
-            "agility": "49",
-            "strength": "46",
-            "penalty_taking": "18",
-            "jumping": "60",
-            "speed": "40",
-            "marking": "25",
-            "head_game": "55",
-            "set_piece_taking": "17"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 178,
-          "injured": false,
-          "age": 32
-        },
-        {
-          "name": "Gotuman",
-          "position": "CB",
-          "rating": "63",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "55",
-            "shooting": "40",
-            "tackling": "68",
-            "saving": "15",
-            "agility": "57",
-            "strength": "59",
-            "penalty_taking": "36",
-            "jumping": "67",
-            "speed": "51",
-            "marking": "66",
-            "head_game": "63",
-            "set_piece_taking": "34"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 178,
-          "injured": false,
-          "age": 28
-        },
-        {
           "name": "Klayde",
           "position": "CM",
           "rating": "75",
@@ -1413,12 +1395,130 @@
           "height": 182,
           "injured": false,
           "age": 29
+        },
+        {
+          "name": "Deg",
+          "position": "GK",
+          "rating": "86",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "48",
+            "tackling": "65",
+            "saving": "89",
+            "agility": "81",
+            "strength": "74",
+            "penalty_taking": "41",
+            "jumping": "85",
+            "speed": "64",
+            "marking": "54",
+            "head_game": "75",
+            "set_piece_taking": "44"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 32
+        },
+        {
+          "name": "Haytledge",
+          "position": "GK",
+          "rating": "72",
+          "starter": false,
+          "skill": {
+            "passing": "52",
+            "shooting": "50",
+            "tackling": "63",
+            "saving": "75",
+            "agility": "53",
+            "strength": "54",
+            "penalty_taking": "43",
+            "jumping": "63",
+            "speed": "51",
+            "marking": "54",
+            "head_game": "52",
+            "set_piece_taking": "51"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Padzer",
+          "position": "CB",
+          "rating": "65",
+          "starter": false,
+          "skill": {
+            "passing": "67",
+            "shooting": "55",
+            "tackling": "53",
+            "saving": "30",
+            "agility": "66",
+            "strength": "62",
+            "penalty_taking": "57",
+            "jumping": "60",
+            "speed": "56",
+            "marking": "53",
+            "head_game": "56",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 23,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Sean",
+          "position": "CM",
+          "rating": "77",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "84",
+            "shooting": "70",
+            "tackling": "66",
+            "saving": "32",
+            "agility": "73",
+            "strength": "65",
+            "penalty_taking": "65",
+            "jumping": "62",
+            "speed": "67",
+            "marking": "63",
+            "head_game": "70",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 34
         }
       ],
       "coach": {
-        "name": "Banner",
-        "rating": "91",
-        "style": "attacking"
+        "name": "Rod",
+        "rating": "80",
+        "style": "possession"
       },
       "captain": "Coutinho",
       "abbreviation": "OT",
@@ -1670,35 +1770,6 @@
           "age": 25
         },
         {
-          "name": "Bradsea",
-          "position": "CM",
-          "rating": "75",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "81",
-            "shooting": "68",
-            "tackling": "65",
-            "saving": "19",
-            "agility": "72",
-            "strength": "60",
-            "penalty_taking": "65",
-            "jumping": "56",
-            "speed": "68",
-            "marking": "60",
-            "head_game": "64",
-            "set_piece_taking": "71"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 194,
-          "injured": false,
-          "age": 27
-        },
-        {
           "name": "Bipsio",
           "position": "ST",
           "rating": "70",
@@ -1726,12 +1797,42 @@
           "height": 188,
           "injured": false,
           "age": 27
+        },
+        {
+          "name": "Iklesomic",
+          "position": "CM",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "67",
+            "tackling": "68",
+            "saving": "45",
+            "agility": "54",
+            "strength": "69",
+            "penalty_taking": "53",
+            "jumping": "65",
+            "speed": "57",
+            "marking": "56",
+            "head_game": "61",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 28,
+          "captain": false,
+          "international": false
         }
       ],
       "coach": {
-        "name": "Don",
+        "name": "Banner",
         "rating": "91",
-        "style": "defensive"
+        "style": "attacking"
       },
       "captain": "Ricardinho",
       "abbreviation": "ALC",
@@ -1928,35 +2029,6 @@
           "age": 33
         },
         {
-          "name": "Deg",
-          "position": "GK",
-          "rating": "86",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "63",
-            "shooting": "48",
-            "tackling": "65",
-            "saving": "89",
-            "agility": "81",
-            "strength": "74",
-            "penalty_taking": "41",
-            "jumping": "85",
-            "speed": "64",
-            "marking": "54",
-            "head_game": "75",
-            "set_piece_taking": "44"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 193,
-          "injured": false,
-          "age": 32
-        },
-        {
           "name": "Beteb",
           "position": "CB",
           "rating": "69",
@@ -2045,9 +2117,10 @@
         }
       ],
       "coach": {
-        "name": "Philipe",
-        "rating": "98",
-        "style": "counter-attack"
+        "name": "Jorn",
+        "rating": "74",
+        "style": "defensive",
+        "age": 47
       },
       "captain": "Careca",
       "abbreviation": "OLC",
@@ -2063,7 +2136,7 @@
         "home": "Claret body with black sleeves and collar",
         "away": "Black body with claret chest band"
       },
-      "rating": "73",
+      "rating": "72",
       "players": [
         {
           "name": "Boot",
@@ -2153,38 +2226,9 @@
           "age": 35
         },
         {
-          "name": "Birdlin",
-          "position": "CM",
-          "rating": "73",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "77",
-            "shooting": "73",
-            "tackling": "66",
-            "saving": "23",
-            "agility": "73",
-            "strength": "57",
-            "penalty_taking": "63",
-            "jumping": "58",
-            "speed": "64",
-            "marking": "62",
-            "head_game": "68",
-            "set_piece_taking": "69"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 187,
-          "injured": false,
-          "age": 34
-        },
-        {
           "name": "Nelo",
           "position": "ST",
-          "rating": "75",
+          "rating": "72",
           "starter": true,
           "captain": true,
           "skill": {
@@ -2213,7 +2257,7 @@
         {
           "name": "Shleit",
           "position": "ST",
-          "rating": "89",
+          "rating": "87",
           "starter": true,
           "captain": false,
           "skill": {
@@ -2238,6 +2282,261 @@
           "height": 185,
           "injured": false,
           "age": 32
+        },
+        {
+          "name": "Gavitt",
+          "position": "CM",
+          "rating": "72",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "80",
+            "shooting": "70",
+            "tackling": "65",
+            "saving": "29",
+            "agility": "68",
+            "strength": "64",
+            "penalty_taking": "66",
+            "jumping": "60",
+            "speed": "70",
+            "marking": "62",
+            "head_game": "67",
+            "set_piece_taking": "69"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 27
+        },
+        {
+          "name": "Gling",
+          "position": "GK",
+          "rating": "53",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "35",
+            "shooting": "18",
+            "tackling": "36",
+            "saving": "59",
+            "agility": "34",
+            "strength": "41",
+            "penalty_taking": "17",
+            "jumping": "45",
+            "speed": "25",
+            "marking": "18",
+            "head_game": "51",
+            "set_piece_taking": "21"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 39
+        },
+        {
+          "name": "Amand",
+          "position": "CB",
+          "rating": "57",
+          "starter": false,
+          "skill": {
+            "passing": "64",
+            "shooting": "59",
+            "tackling": "69",
+            "saving": "31",
+            "agility": "66",
+            "strength": "54",
+            "penalty_taking": "42",
+            "jumping": "60",
+            "speed": "54",
+            "marking": "51",
+            "head_game": "62",
+            "set_piece_taking": "56"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 26,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Ilin",
+          "position": "CM",
+          "rating": "78",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "74",
+            "tackling": "69",
+            "saving": "28",
+            "agility": "75",
+            "strength": "72",
+            "penalty_taking": "71",
+            "jumping": "66",
+            "speed": "72",
+            "marking": "70",
+            "head_game": "71",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 191,
+          "injured": false,
+          "age": 34
+        },
+        {
+          "name": "Keld",
+          "position": "ST",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "62",
+            "shooting": "66",
+            "tackling": "63",
+            "saving": "33",
+            "agility": "53",
+            "strength": "68",
+            "penalty_taking": "49",
+            "jumping": "55",
+            "speed": "62",
+            "marking": "69",
+            "head_game": "54",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 29,
+          "captain": false,
+          "international": false
+        }
+      ],
+      "coach": {
+        "name": "Bloshk",
+        "rating": "66",
+        "style": "balanced"
+      },
+      "captain": "Betinho",
+      "abbreviation": "RD",
+      "stadium": "Digg Field"
+    },
+    {
+      "name": "A C Π Rell",
+      "colors": {
+        "primary": "#000000",
+        "secondary": "#000080"
+      },
+      "jersey": {
+        "home": "Black body with navy sleeves",
+        "away": "Navy body with black pinstripes"
+      },
+      "rating": "75",
+      "players": [
+        {
+          "name": "Bradsea",
+          "position": "CM",
+          "rating": "75",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "81",
+            "shooting": "68",
+            "tackling": "65",
+            "saving": "19",
+            "agility": "72",
+            "strength": "60",
+            "penalty_taking": "65",
+            "jumping": "56",
+            "speed": "68",
+            "marking": "60",
+            "head_game": "64",
+            "set_piece_taking": "71"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 27
+        }
+      ],
+      "coach": {
+        "name": "",
+        "rating": "50",
+        "style": "counter-attack",
+        "career": {
+          "matches": 10,
+          "points": 13
+        },
+        "age": 43
+      },
+      "captain": "Nenê",
+      "abbreviation": "AR",
+      "stadium": "Rell Coliseum"
+    },
+    {
+      "name": "Verayet Olympus",
+      "colors": {
+        "primary": "#C0C0C0",
+        "secondary": "#005F6B"
+      },
+      "jersey": {
+        "home": "Silver body with dark teal sleeves",
+        "away": "Dark teal body with silver trim"
+      },
+      "rating": "64",
+      "players": [
+        {
+          "name": "Nigtem",
+          "position": "CM",
+          "rating": "74",
+          "starter": true,
+          "skill": {
+            "passing": "62",
+            "shooting": "52",
+            "tackling": "51",
+            "saving": "40",
+            "agility": "54",
+            "strength": "53",
+            "penalty_taking": "54",
+            "jumping": "65",
+            "speed": "55",
+            "marking": "62",
+            "head_game": "58",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false
         },
         {
           "name": "Print",
@@ -2267,147 +2566,12 @@
           "height": 190,
           "injured": false,
           "age": 41
-        },
-        {
-          "name": "Braiget",
-          "position": "CB",
-          "rating": "67",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "56",
-            "shooting": "41",
-            "tackling": "72",
-            "saving": "13",
-            "agility": "58",
-            "strength": "66",
-            "penalty_taking": "31",
-            "jumping": "73",
-            "speed": "49",
-            "marking": "72",
-            "head_game": "74",
-            "set_piece_taking": "32"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 177,
-          "injured": false,
-          "age": 26
-        },
-        {
-          "name": "Gavitt",
-          "position": "CM",
-          "rating": "75",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "80",
-            "shooting": "70",
-            "tackling": "65",
-            "saving": "29",
-            "agility": "68",
-            "strength": "64",
-            "penalty_taking": "66",
-            "jumping": "60",
-            "speed": "70",
-            "marking": "62",
-            "head_game": "67",
-            "set_piece_taking": "69"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 176,
-          "injured": false,
-          "age": 27
-        },
-        {
-          "name": "Polt",
-          "position": "ST",
-          "rating": "56",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "58",
-            "shooting": "76",
-            "tackling": "37",
-            "saving": "13",
-            "agility": "64",
-            "strength": "62",
-            "penalty_taking": "73",
-            "jumping": "59",
-            "speed": "59",
-            "marking": "37",
-            "head_game": "67",
-            "set_piece_taking": "62"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 176,
-          "injured": false,
-          "age": 39,
-          "international": false
         }
       ],
       "coach": {
-        "name": "Bloshk",
-        "rating": "66",
-        "style": "balanced"
-      },
-      "captain": "Betinho",
-      "abbreviation": "RD",
-      "stadium": "Digg Field"
-    },
-    {
-      "name": "A C Π Rell",
-      "colors": {
-        "primary": "#000000",
-        "secondary": "#000080"
-      },
-      "jersey": {
-        "home": "Black body with navy sleeves",
-        "away": "Navy body with black pinstripes"
-      },
-      "rating": "NaN",
-      "players": [],
-      "coach": {
-        "name": "",
-        "rating": "50",
-        "style": "possession",
-        "career": {
-          "matches": 10,
-          "points": 13
-        },
-        "age": 43
-      },
-      "captain": "Nenê",
-      "abbreviation": "AR",
-      "stadium": "Rell Coliseum"
-    },
-    {
-      "name": "Verayet Olympus",
-      "colors": {
-        "primary": "#C0C0C0",
-        "secondary": "#005F6B"
-      },
-      "jersey": {
-        "home": "Silver body with dark teal sleeves",
-        "away": "Dark teal body with silver trim"
-      },
-      "rating": "NaN",
-      "players": [],
-      "coach": {
-        "name": "",
-        "rating": "50",
-        "style": "counter-attack",
+        "name": "Keener",
+        "rating": "62",
+        "style": "defensive",
         "career": {
           "matches": 11,
           "points": 19
@@ -2454,37 +2618,8 @@
         "home": "Kelly green body with white sleeves",
         "away": "White body with green collar and trim"
       },
-      "rating": "80",
+      "rating": "70",
       "players": [
-        {
-          "name": "Reso",
-          "position": "GK",
-          "rating": "96",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "79",
-            "shooting": "52",
-            "tackling": "79",
-            "saving": "98",
-            "agility": "88",
-            "strength": "75",
-            "penalty_taking": "47",
-            "jumping": "94",
-            "speed": "76",
-            "marking": "55",
-            "head_game": "95",
-            "set_piece_taking": "56"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 178,
-          "injured": false,
-          "age": 24
-        },
         {
           "name": "Biar",
           "position": "CB",
@@ -2544,63 +2679,62 @@
           "age": 36
         },
         {
-          "name": "Ilin",
-          "position": "CM",
-          "rating": "80",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "82",
-            "shooting": "74",
-            "tackling": "69",
-            "saving": "28",
-            "agility": "75",
-            "strength": "72",
-            "penalty_taking": "71",
-            "jumping": "66",
-            "speed": "72",
-            "marking": "70",
-            "head_game": "71",
-            "set_piece_taking": "73"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 191,
-          "injured": false,
-          "age": 34
-        },
-        {
-          "name": "Shaor",
+          "name": "Biln",
           "position": "ST",
           "rating": "72",
           "starter": true,
-          "captain": true,
           "skill": {
-            "passing": "74",
-            "shooting": "91",
-            "tackling": "57",
-            "saving": "29",
-            "agility": "86",
-            "strength": "78",
-            "penalty_taking": "82",
-            "jumping": "79",
-            "speed": "83",
-            "marking": "52",
-            "head_game": "79",
-            "set_piece_taking": "73"
+            "passing": "60",
+            "shooting": "75",
+            "tackling": "41",
+            "saving": "21",
+            "agility": "73",
+            "strength": "67",
+            "penalty_taking": "76",
+            "jumping": "66",
+            "speed": "72",
+            "marking": "37",
+            "head_game": "71",
+            "set_piece_taking": "64"
           },
           "currentPOS": [
             200,
             0
           ],
           "fitness": 100,
-          "height": 187,
+          "height": 175,
           "injured": false,
-          "age": 29,
-          "international": false
+          "age": 38,
+          "captain": false
+        },
+        {
+          "name": "Bersot",
+          "position": "GK",
+          "rating": "57",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "44",
+            "shooting": "20",
+            "tackling": "35",
+            "saving": "62",
+            "agility": "40",
+            "strength": "46",
+            "penalty_taking": "16",
+            "jumping": "52",
+            "speed": "27",
+            "marking": "24",
+            "head_game": "54",
+            "set_piece_taking": "25"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 40
         }
       ],
       "coach": {
@@ -2623,11 +2757,12 @@
         "away": "Gold body with royal blue trim"
       },
       "abbreviation": "OR",
-      "rating": "75",
+      "rating": "73",
       "coach": {
-        "name": "Rod",
-        "rating": "80",
-        "style": "possession"
+        "name": "Bonn",
+        "rating": "68",
+        "style": "defensive",
+        "age": 46
       },
       "players": [
         {
@@ -2718,35 +2853,6 @@
           "age": 34
         },
         {
-          "name": "Agnez",
-          "position": "CM",
-          "rating": "65",
-          "starter": true,
-          "captain": false,
-          "skill": {
-            "passing": "70",
-            "shooting": "60",
-            "tackling": "56",
-            "saving": "18",
-            "agility": "60",
-            "strength": "52",
-            "penalty_taking": "55",
-            "jumping": "50",
-            "speed": "57",
-            "marking": "54",
-            "head_game": "56",
-            "set_piece_taking": "57"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 187,
-          "injured": false,
-          "age": 33
-        },
-        {
           "name": "Gui",
           "position": "ST",
           "rating": "85",
@@ -2835,35 +2941,6 @@
           "age": 38
         },
         {
-          "name": "Bloot",
-          "position": "CB",
-          "rating": "55",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "51",
-            "shooting": "33",
-            "tackling": "57",
-            "saving": "7",
-            "agility": "38",
-            "strength": "53",
-            "penalty_taking": "30",
-            "jumping": "57",
-            "speed": "38",
-            "marking": "59",
-            "head_game": "58",
-            "set_piece_taking": "27"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 193,
-          "injured": false,
-          "age": 36
-        },
-        {
           "name": "Tequi",
           "position": "CM",
           "rating": "67",
@@ -2948,6 +3025,36 @@
           "height": 184,
           "injured": false,
           "age": 32,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Genchi",
+          "position": "CM",
+          "rating": "65",
+          "starter": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "67",
+            "tackling": "51",
+            "saving": "34",
+            "agility": "51",
+            "strength": "54",
+            "penalty_taking": "52",
+            "jumping": "60",
+            "speed": "63",
+            "marking": "68",
+            "head_game": "63",
+            "set_piece_taking": "41"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 177,
+          "injured": false,
+          "age": 22,
           "captain": false,
           "international": false
         }
@@ -3177,91 +3284,33 @@
           "age": 40
         },
         {
-          "name": "Page",
-          "position": "CB",
-          "rating": "67",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "59",
-            "shooting": "45",
-            "tackling": "70",
-            "saving": "14",
-            "agility": "56",
-            "strength": "67",
-            "penalty_taking": "40",
-            "jumping": "74",
-            "speed": "52",
-            "marking": "71",
-            "head_game": "67",
-            "set_piece_taking": "37"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 192,
-          "injured": false,
-          "age": 34
-        },
-        {
-          "name": "Briden",
+          "name": "Agnez",
           "position": "CM",
-          "rating": "76",
-          "starter": false,
+          "rating": "65",
+          "starter": true,
           "captain": false,
           "skill": {
-            "passing": "84",
-            "shooting": "70",
-            "tackling": "66",
-            "saving": "16",
-            "agility": "66",
-            "strength": "63",
-            "penalty_taking": "64",
-            "jumping": "58",
-            "speed": "69",
-            "marking": "58",
-            "head_game": "67",
-            "set_piece_taking": "68"
+            "passing": "70",
+            "shooting": "60",
+            "tackling": "56",
+            "saving": "18",
+            "agility": "60",
+            "strength": "52",
+            "penalty_taking": "55",
+            "jumping": "50",
+            "speed": "57",
+            "marking": "54",
+            "head_game": "56",
+            "set_piece_taking": "57"
           },
           "currentPOS": [
             200,
             0
           ],
           "fitness": 100,
-          "height": 183,
+          "height": 187,
           "injured": false,
-          "age": 25
-        },
-        {
-          "name": "Sleg",
-          "position": "ST",
-          "rating": "60",
-          "starter": false,
-          "captain": false,
-          "skill": {
-            "passing": "46",
-            "shooting": "69",
-            "tackling": "29",
-            "saving": "10",
-            "agility": "62",
-            "strength": "51",
-            "penalty_taking": "62",
-            "jumping": "54",
-            "speed": "54",
-            "marking": "27",
-            "head_game": "55",
-            "set_piece_taking": "51"
-          },
-          "currentPOS": [
-            200,
-            0
-          ],
-          "fitness": 100,
-          "height": 175,
-          "injured": false,
-          "age": 36
+          "age": 33
         }
       ],
       "stadium": "Puzi Rann Oval"
@@ -3277,310 +3326,994 @@
         "home": "Custom home kit",
         "away": "Custom away kit"
       },
-      "rating": "69",
+      "rating": "74",
       "coach": {
-        "name": "Lindgren",
-        "rating": "78",
-        "style": "counter-attack"
+        "name": "Ton",
+        "rating": "73",
+        "style": "attacking",
+        "age": 52
       },
       "captain": "Sam Storm",
       "players": [
         {
-          "name": "Sam Storm",
+          "name": "Stevens",
           "position": "GK",
-          "rating": "73",
+          "rating": "67",
           "starter": true,
           "skill": {
-            "passing": "71",
-            "shooting": "71",
-            "tackling": "71",
-            "saving": "77",
-            "agility": "76",
-            "strength": "71",
-            "penalty_taking": "79",
-            "jumping": "76",
-            "speed": "77",
-            "marking": "66",
-            "head_game": "73",
-            "set_piece_taking": "66"
+            "passing": "51",
+            "shooting": "27",
+            "tackling": "47",
+            "saving": "73",
+            "agility": "50",
+            "strength": "54",
+            "penalty_taking": "20",
+            "jumping": "63",
+            "speed": "43",
+            "marking": "39",
+            "head_game": "59",
+            "set_piece_taking": "30"
           },
           "currentPOS": [
-            0,
+            200,
             0
           ],
           "fitness": 100,
-          "height": 180,
+          "height": 188,
           "injured": false,
-          "age": 29,
-          "captain": true
-        },
-        {
-          "name": "Max Shaw",
-          "position": "CB",
-          "rating": "71",
-          "starter": true,
-          "skill": {
-            "passing": "70",
-            "shooting": "74",
-            "tackling": "74",
-            "saving": "71",
-            "agility": "73",
-            "strength": "69",
-            "penalty_taking": "67",
-            "jumping": "68",
-            "speed": "76",
-            "marking": "78",
-            "head_game": "65",
-            "set_piece_taking": "69"
-          },
-          "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 194,
-          "injured": false,
-          "age": 27,
+          "age": 38,
           "captain": false
         },
         {
-          "name": "Teo Hart",
-          "position": "CB",
-          "rating": "71",
+          "name": "Kamb",
+          "position": "ST",
+          "rating": "73",
           "starter": true,
           "skill": {
-            "passing": "68",
-            "shooting": "70",
-            "tackling": "73",
-            "saving": "74",
-            "agility": "72",
-            "strength": "66",
-            "penalty_taking": "69",
-            "jumping": "66",
-            "speed": "74",
-            "marking": "69",
-            "head_game": "77",
-            "set_piece_taking": "77"
+            "passing": "58",
+            "shooting": "79",
+            "tackling": "45",
+            "saving": "21",
+            "agility": "74",
+            "strength": "64",
+            "penalty_taking": "74",
+            "jumping": "70",
+            "speed": "73",
+            "marking": "41",
+            "head_game": "69",
+            "set_piece_taking": "62"
           },
           "currentPOS": [
-            0,
+            200,
             0
           ],
           "fitness": 100,
-          "height": 179,
+          "height": 186,
           "injured": false,
           "age": 32,
           "captain": false
         },
         {
-          "name": "Erik Kent",
-          "position": "LB",
-          "rating": "69",
+          "name": "Crown",
+          "position": "CB",
+          "rating": "68",
           "starter": true,
           "skill": {
-            "passing": "64",
-            "shooting": "65",
-            "tackling": "74",
-            "saving": "66",
-            "agility": "64",
-            "strength": "75",
-            "penalty_taking": "74",
-            "jumping": "64",
-            "speed": "70",
-            "marking": "75",
-            "head_game": "72",
-            "set_piece_taking": "67"
+            "passing": "67",
+            "shooting": "51",
+            "tackling": "63",
+            "saving": "43",
+            "agility": "58",
+            "strength": "52",
+            "penalty_taking": "47",
+            "jumping": "60",
+            "speed": "53",
+            "marking": "52",
+            "head_game": "69",
+            "set_piece_taking": "58"
           },
           "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 184,
-          "injured": false,
-          "age": 21,
-          "captain": false
-        },
-        {
-          "name": "Teo Park",
-          "position": "RB",
-          "rating": "72",
-          "starter": true,
-          "skill": {
-            "passing": "70",
-            "shooting": "74",
-            "tackling": "80",
-            "saving": "81",
-            "agility": "67",
-            "strength": "70",
-            "penalty_taking": "69",
-            "jumping": "75",
-            "speed": "67",
-            "marking": "68",
-            "head_game": "74",
-            "set_piece_taking": "74"
-          },
-          "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 180,
-          "injured": false,
-          "age": 20,
-          "captain": false
-        },
-        {
-          "name": "Pablo Storm",
-          "position": "CM",
-          "rating": "60",
-          "starter": true,
-          "skill": {
-            "passing": "57",
-            "shooting": "61",
-            "tackling": "61",
-            "saving": "62",
-            "agility": "55",
-            "strength": "65",
-            "penalty_taking": "55",
-            "jumping": "66",
-            "speed": "61",
-            "marking": "64",
-            "head_game": "58",
-            "set_piece_taking": "60"
-          },
-          "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 176,
-          "injured": false,
-          "age": 28,
-          "captain": false
-        },
-        {
-          "name": "Hugo Cole",
-          "position": "CM",
-          "rating": "75",
-          "starter": true,
-          "skill": {
-            "passing": "78",
-            "shooting": "78",
-            "tackling": "76",
-            "saving": "73",
-            "agility": "73",
-            "strength": "75",
-            "penalty_taking": "78",
-            "jumping": "75",
-            "speed": "67",
-            "marking": "76",
-            "head_game": "77",
-            "set_piece_taking": "74"
-          },
-          "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 182,
-          "injured": false,
-          "age": 22,
-          "captain": false
-        },
-        {
-          "name": "Ben Vega",
-          "position": "AM",
-          "rating": "75",
-          "starter": true,
-          "skill": {
-            "passing": "68",
-            "shooting": "74",
-            "tackling": "74",
-            "saving": "76",
-            "agility": "72",
-            "strength": "81",
-            "penalty_taking": "79",
-            "jumping": "81",
-            "speed": "75",
-            "marking": "77",
-            "head_game": "68",
-            "set_piece_taking": "72"
-          },
-          "currentPOS": [
-            0,
-            0
-          ],
-          "fitness": 100,
-          "height": 182,
-          "injured": false,
-          "age": 29,
-          "captain": false
-        },
-        {
-          "name": "Ben Cruz",
-          "position": "LW",
-          "rating": "60",
-          "starter": true,
-          "skill": {
-            "passing": "61",
-            "shooting": "60",
-            "tackling": "56",
-            "saving": "62",
-            "agility": "60",
-            "strength": "61",
-            "penalty_taking": "57",
-            "jumping": "64",
-            "speed": "64",
-            "marking": "57",
-            "head_game": "54",
-            "set_piece_taking": "64"
-          },
-          "currentPOS": [
-            0,
+            200,
             0
           ],
           "fitness": 100,
           "height": 183,
           "injured": false,
-          "age": 23,
-          "captain": false
+          "age": 34,
+          "captain": false,
+          "international": false
         },
         {
-          "name": "Finn Storm",
-          "position": "ST",
-          "rating": "67",
+          "name": "Loas",
+          "position": "GK",
+          "rating": "69",
           "starter": true,
           "skill": {
-            "passing": "71",
-            "shooting": "70",
-            "tackling": "64",
-            "saving": "69",
+            "passing": "68",
+            "shooting": "67",
+            "tackling": "61",
+            "saving": "61",
             "agility": "63",
-            "strength": "60",
-            "penalty_taking": "68",
-            "jumping": "67",
-            "speed": "70",
-            "marking": "72",
-            "head_game": "61",
-            "set_piece_taking": "73"
+            "strength": "55",
+            "penalty_taking": "42",
+            "jumping": "50",
+            "speed": "64",
+            "marking": "57",
+            "head_game": "66",
+            "set_piece_taking": "46"
           },
           "currentPOS": [
-            0,
+            200,
             0
           ],
           "fitness": 100,
-          "height": 174,
+          "height": 182,
           "injured": false,
-          "age": 33,
-          "captain": false
+          "age": 21,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Lesh",
+          "position": "ST",
+          "rating": "89",
+          "starter": true,
+          "skill": {
+            "passing": "65",
+            "shooting": "60",
+            "tackling": "64",
+            "saving": "32",
+            "agility": "63",
+            "strength": "66",
+            "penalty_taking": "45",
+            "jumping": "64",
+            "speed": "59",
+            "marking": "53",
+            "head_game": "62",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 27,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Astronile",
+          "position": "ST",
+          "rating": "77",
+          "starter": true,
+          "skill": {
+            "passing": "60",
+            "shooting": "65",
+            "tackling": "60",
+            "saving": "48",
+            "agility": "58",
+            "strength": "55",
+            "penalty_taking": "40",
+            "jumping": "57",
+            "speed": "62",
+            "marking": "68",
+            "head_game": "65",
+            "set_piece_taking": "55"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 25,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Beb",
+          "position": "CB",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "56",
+            "shooting": "51",
+            "tackling": "59",
+            "saving": "40",
+            "agility": "66",
+            "strength": "58",
+            "penalty_taking": "41",
+            "jumping": "53",
+            "speed": "64",
+            "marking": "69",
+            "head_game": "54",
+            "set_piece_taking": "58"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 177,
+          "injured": false,
+          "age": 28,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Leimetz",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "69",
+            "shooting": "59",
+            "tackling": "58",
+            "saving": "42",
+            "agility": "67",
+            "strength": "55",
+            "penalty_taking": "57",
+            "jumping": "60",
+            "speed": "69",
+            "marking": "59",
+            "head_game": "66",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 173,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "Sholan",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "56",
+            "tackling": "67",
+            "saving": "45",
+            "agility": "52",
+            "strength": "54",
+            "penalty_taking": "56",
+            "jumping": "60",
+            "speed": "67",
+            "marking": "64",
+            "head_game": "67",
+            "set_piece_taking": "50"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 171,
+          "injured": false,
+          "age": 23,
+          "captain": false,
+          "international": false
+        },
+        {
+          "name": "kekho",
+          "position": "CM",
+          "rating": "62",
+          "starter": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "58",
+            "tackling": "50",
+            "saving": "47",
+            "agility": "69",
+            "strength": "60",
+            "penalty_taking": "53",
+            "jumping": "53",
+            "speed": "55",
+            "marking": "51",
+            "head_game": "59",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 30,
+          "captain": false,
+          "international": false
         }
       ],
       "stadium": "The Kvarianus"
     }
   ],
   "hallOfFame": {
-    "players": [],
-    "coaches": []
-  }
+    "players": [
+      {
+        "name": "Sleg",
+        "position": "ST",
+        "lastTeam": "Puzi Rann",
+        "rating": "60",
+        "age": 36,
+        "skill": {
+          "passing": "46",
+          "shooting": "69",
+          "tackling": "29",
+          "saving": "10",
+          "agility": "62",
+          "strength": "51",
+          "penalty_taking": "62",
+          "jumping": "54",
+          "speed": "54",
+          "marking": "27",
+          "head_game": "55",
+          "set_piece_taking": "51"
+        },
+        "height": 175,
+        "international": false,
+        "status": "retired",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Briden",
+        "position": "CM",
+        "lastTeam": "Puzi Rann",
+        "rating": "76",
+        "age": 25,
+        "skill": {
+          "passing": "84",
+          "shooting": "70",
+          "tackling": "66",
+          "saving": "16",
+          "agility": "66",
+          "strength": "63",
+          "penalty_taking": "64",
+          "jumping": "58",
+          "speed": "69",
+          "marking": "58",
+          "head_game": "67",
+          "set_piece_taking": "68"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Sam Storm",
+        "position": "GK",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "73",
+        "age": 29,
+        "skill": {
+          "passing": "71",
+          "shooting": "71",
+          "tackling": "71",
+          "saving": "77",
+          "agility": "76",
+          "strength": "71",
+          "penalty_taking": "79",
+          "jumping": "76",
+          "speed": "77",
+          "marking": "66",
+          "head_game": "73",
+          "set_piece_taking": "66"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Max Shaw",
+        "position": "CB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "71",
+        "age": 27,
+        "skill": {
+          "passing": "70",
+          "shooting": "74",
+          "tackling": "74",
+          "saving": "71",
+          "agility": "73",
+          "strength": "69",
+          "penalty_taking": "67",
+          "jumping": "68",
+          "speed": "76",
+          "marking": "78",
+          "head_game": "65",
+          "set_piece_taking": "69"
+        },
+        "height": 194,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Teo Hart",
+        "position": "CB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "71",
+        "age": 32,
+        "skill": {
+          "passing": "68",
+          "shooting": "70",
+          "tackling": "73",
+          "saving": "74",
+          "agility": "72",
+          "strength": "66",
+          "penalty_taking": "69",
+          "jumping": "66",
+          "speed": "74",
+          "marking": "69",
+          "head_game": "77",
+          "set_piece_taking": "77"
+        },
+        "height": 179,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Erik Kent",
+        "position": "LB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "69",
+        "age": 21,
+        "skill": {
+          "passing": "64",
+          "shooting": "65",
+          "tackling": "74",
+          "saving": "66",
+          "agility": "64",
+          "strength": "75",
+          "penalty_taking": "74",
+          "jumping": "64",
+          "speed": "70",
+          "marking": "75",
+          "head_game": "72",
+          "set_piece_taking": "67"
+        },
+        "height": 184,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Teo Park",
+        "position": "RB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "72",
+        "age": 20,
+        "skill": {
+          "passing": "70",
+          "shooting": "74",
+          "tackling": "80",
+          "saving": "81",
+          "agility": "67",
+          "strength": "70",
+          "penalty_taking": "69",
+          "jumping": "75",
+          "speed": "67",
+          "marking": "68",
+          "head_game": "74",
+          "set_piece_taking": "74"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Pablo Storm",
+        "position": "CM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "60",
+        "age": 28,
+        "skill": {
+          "passing": "57",
+          "shooting": "61",
+          "tackling": "61",
+          "saving": "62",
+          "agility": "55",
+          "strength": "65",
+          "penalty_taking": "55",
+          "jumping": "66",
+          "speed": "61",
+          "marking": "64",
+          "head_game": "58",
+          "set_piece_taking": "60"
+        },
+        "height": 176,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Hugo Cole",
+        "position": "CM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "75",
+        "age": 22,
+        "skill": {
+          "passing": "78",
+          "shooting": "78",
+          "tackling": "76",
+          "saving": "73",
+          "agility": "73",
+          "strength": "75",
+          "penalty_taking": "78",
+          "jumping": "75",
+          "speed": "67",
+          "marking": "76",
+          "head_game": "77",
+          "set_piece_taking": "74"
+        },
+        "height": 182,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Finn Storm",
+        "position": "ST",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "67",
+        "age": 33,
+        "skill": {
+          "passing": "71",
+          "shooting": "70",
+          "tackling": "64",
+          "saving": "69",
+          "agility": "63",
+          "strength": "60",
+          "penalty_taking": "68",
+          "jumping": "67",
+          "speed": "70",
+          "marking": "72",
+          "head_game": "61",
+          "set_piece_taking": "73"
+        },
+        "height": 174,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Ben Vega",
+        "position": "AM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "75",
+        "age": 29,
+        "skill": {
+          "passing": "68",
+          "shooting": "74",
+          "tackling": "74",
+          "saving": "76",
+          "agility": "72",
+          "strength": "81",
+          "penalty_taking": "79",
+          "jumping": "81",
+          "speed": "75",
+          "marking": "77",
+          "head_game": "68",
+          "set_piece_taking": "72"
+        },
+        "height": 182,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Ben Cruz",
+        "position": "LW",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "60",
+        "age": 23,
+        "skill": {
+          "passing": "61",
+          "shooting": "60",
+          "tackling": "56",
+          "saving": "62",
+          "agility": "60",
+          "strength": "61",
+          "penalty_taking": "57",
+          "jumping": "64",
+          "speed": "64",
+          "marking": "57",
+          "head_game": "54",
+          "set_piece_taking": "64"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Braiget",
+        "position": "CB",
+        "lastTeam": "Red Digg",
+        "rating": "67",
+        "age": 26,
+        "skill": {
+          "passing": "56",
+          "shooting": "41",
+          "tackling": "72",
+          "saving": "13",
+          "agility": "58",
+          "strength": "66",
+          "penalty_taking": "31",
+          "jumping": "73",
+          "speed": "49",
+          "marking": "72",
+          "head_game": "74",
+          "set_piece_taking": "32"
+        },
+        "height": 177,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Jolm",
+        "position": "GK",
+        "lastTeam": "O Girr",
+        "rating": "64",
+        "age": 28,
+        "skill": {
+          "passing": "45",
+          "shooting": "26",
+          "tackling": "43",
+          "saving": "67",
+          "agility": "60",
+          "strength": "50",
+          "penalty_taking": "20",
+          "jumping": "62",
+          "speed": "40",
+          "marking": "29",
+          "head_game": "54",
+          "set_piece_taking": "25"
+        },
+        "height": 188,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Tesh",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "66",
+        "age": 32,
+        "skill": {
+          "passing": "57",
+          "shooting": "70",
+          "tackling": "35",
+          "saving": "18",
+          "agility": "72",
+          "strength": "58",
+          "penalty_taking": "62",
+          "jumping": "62",
+          "speed": "73",
+          "marking": "30",
+          "head_game": "63",
+          "set_piece_taking": "54"
+        },
+        "height": 176,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Geteb",
+        "position": "CB",
+        "lastTeam": "Puzi Rell",
+        "rating": "67",
+        "age": 32,
+        "skill": {
+          "passing": "56",
+          "shooting": "40",
+          "tackling": "73",
+          "saving": "18",
+          "agility": "58",
+          "strength": "66",
+          "penalty_taking": "38",
+          "jumping": "70",
+          "speed": "52",
+          "marking": "74",
+          "head_game": "70",
+          "set_piece_taking": "34"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Barkor",
+        "position": "CM",
+        "lastTeam": "O Girr",
+        "rating": "56",
+        "age": 36,
+        "skill": {
+          "passing": "63",
+          "shooting": "50",
+          "tackling": "49",
+          "saving": "2",
+          "agility": "53",
+          "strength": "48",
+          "penalty_taking": "44",
+          "jumping": "38",
+          "speed": "49",
+          "marking": "40",
+          "head_game": "47",
+          "set_piece_taking": "47"
+        },
+        "height": 186,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Case",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "61",
+        "age": 36,
+        "skill": {
+          "passing": "50",
+          "shooting": "69",
+          "tackling": "29",
+          "saving": "6",
+          "agility": "59",
+          "strength": "59",
+          "penalty_taking": "59",
+          "jumping": "54",
+          "speed": "58",
+          "marking": "23",
+          "head_game": "55",
+          "set_piece_taking": "53"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Crown",
+        "position": "CB",
+        "lastTeam": "O Girr",
+        "rating": "48",
+        "age": 40,
+        "skill": {
+          "passing": "35",
+          "shooting": "30",
+          "tackling": "53",
+          "saving": "1",
+          "agility": "29",
+          "strength": "57",
+          "penalty_taking": "19",
+          "jumping": "43",
+          "speed": "21",
+          "marking": "60",
+          "head_game": "54",
+          "set_piece_taking": "21"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Belsak",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "50",
+        "age": 40,
+        "skill": {
+          "passing": "38",
+          "shooting": "56",
+          "tackling": "21",
+          "saving": "3",
+          "agility": "50",
+          "strength": "43",
+          "penalty_taking": "51",
+          "jumping": "42",
+          "speed": "47",
+          "marking": "16",
+          "head_game": "51",
+          "set_piece_taking": "45"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Deloro",
+        "position": "CM",
+        "lastTeam": "O Girr",
+        "rating": "55",
+        "age": 22,
+        "skill": {
+          "passing": "58",
+          "shooting": "52",
+          "tackling": "54",
+          "saving": "35",
+          "agility": "56",
+          "strength": "53",
+          "penalty_taking": "45",
+          "jumping": "52",
+          "speed": "57",
+          "marking": "55",
+          "head_game": "50",
+          "set_piece_taking": "43"
+        },
+        "height": 178,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Birdlin",
+        "position": "CM",
+        "lastTeam": "Red Digg",
+        "rating": "73",
+        "age": 34,
+        "skill": {
+          "passing": "77",
+          "shooting": "73",
+          "tackling": "66",
+          "saving": "23",
+          "agility": "73",
+          "strength": "57",
+          "penalty_taking": "63",
+          "jumping": "58",
+          "speed": "64",
+          "marking": "62",
+          "head_game": "68",
+          "set_piece_taking": "69"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": []
+      }
+    ],
+    "coaches": [
+      {
+        "name": "Ferrini",
+        "lastTeam": "O Girr",
+        "rating": "65",
+        "style": "balanced",
+        "age": 52,
+        "status": "retired",
+        "seasonLeft": 15,
+        "achievements": []
+      },
+      {
+        "name": "Don",
+        "lastTeam": "A C Π Labornis City",
+        "rating": "91",
+        "style": "defensive",
+        "age": null,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [
+          {
+            "type": "champion",
+            "season": 14
+          }
+        ]
+      }
+    ]
+  },
+  "nonLfaTeams": [
+    {
+      "name": "Extania Labornis City",
+      "createdSeason": 15,
+      "players": [
+        {
+          "name": "Bloot",
+          "position": "CB",
+          "rating": "55",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "33",
+            "tackling": "57",
+            "saving": "7",
+            "agility": "38",
+            "strength": "53",
+            "penalty_taking": "30",
+            "jumping": "57",
+            "speed": "38",
+            "marking": "59",
+            "head_game": "58",
+            "set_piece_taking": "27"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 36,
+          "previousLfaTeam": "O Rell",
+          "leftLfaSeason": 15
+        }
+      ]
+    },
+    {
+      "name": "Benzo Girr",
+      "createdSeason": 15,
+      "players": [
+        {
+          "name": "Gotuman",
+          "position": "CB",
+          "rating": "63",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "40",
+            "tackling": "68",
+            "saving": "15",
+            "agility": "57",
+            "strength": "59",
+            "penalty_taking": "36",
+            "jumping": "67",
+            "speed": "51",
+            "marking": "66",
+            "head_game": "63",
+            "set_piece_taking": "34"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 28,
+          "previousLfaTeam": "O Torn",
+          "leftLfaSeason": 15
+        }
+      ]
+    }
+  ]
 }
