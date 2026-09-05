@@ -6,6 +6,7 @@ const fs = require('fs')
 const path = require('path')
 const { execSync } = require('child_process')
 const { developPlayer, playerPotential } = require('./player-development')
+const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
 
 // Load .env file for API keys
@@ -2239,15 +2240,13 @@ function genPlayerStats(team, goalEvents, goalsFor, goalsAgainst) {
   return stats
 }
 
-function simulateMatchWithEngine(homeTeam, awayTeam, leagueData) {
+function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false) {
   const league = leagueData || readJSON('league.json')
   const home = league.teams.find(t => t.name === homeTeam)
   const away = league.teams.find(t => t.name === awayTeam)
   if (!home || !away) return null
   if (!home.players.length || !away.players.length) return null
 
-  // Race-to-5 simulation: alternate scoring chances until a team reaches 5
-  // At 4-4 extended play: first to 6 wins, or 5-5 draw
   const r1 = parseInt(home.rating, 10), r2 = parseInt(away.rating, 10)
   const cb1 = coachBoosts(home.coach), cb2 = coachBoosts(away.coach)
 
@@ -2257,49 +2256,14 @@ function simulateMatchWithEngine(homeTeam, awayTeam, leagueData) {
     return Math.max(0.15, Math.min(0.70, base))
   }
 
-  const p1 = scoreProb(r1, r2, 0.3, cb1.off, cb2.def)
-  const p2 = scoreProb(r2, r1, -0.15, cb2.off, cb1.def)
+  // neutral venue (playoff SF/Final): no home bonus either way
+  const p1 = scoreProb(r1, r2, neutral ? 0 : 0.3, cb1.off, cb2.def)
+  const p2 = scoreProb(r2, r1, neutral ? 0 : -0.15, cb2.off, cb1.def)
 
-  // Valid scores: 5-0..5-3 (first-to-5), 5-4/4-5 NOT valid,
-  // extended after 4-4: 6-4 (2-goal lead wins) or 5-5 (draw)
-  let g1 = 0, g2 = 0
-  const MAX_ROUNDS = 50
-
-  for (let round = 0; round < MAX_ROUNDS; round++) {
-    if (Math.random() < p1) g1++
-    if (Math.random() < p2) g2++
-
-    const extended = (g1 >= 4 && g2 >= 4) // 4-4 triggers extended play
-
-    if (!extended) {
-      // Normal: first to 5 wins (opponent must be <=3)
-      if (g1 >= 5 && g2 <= 3) break
-      if (g2 >= 5 && g1 <= 3) break
-    } else {
-      // Extended: 5-5 draw, or 6-4 (need 2-goal lead to win)
-      if (g1 === 5 && g2 === 5) break         // 5-5 draw
-      if (g1 === 6 && g2 === 4) break         // 6-4 win
-      if (g2 === 6 && g1 === 4) break         // 4-6 win
-    }
-  }
-
-  // Safety: enforce valid final score
-  if (g1 < 5 && g2 < 5) { if (g1 >= g2) g1 = 5; else g2 = 5 }
-  if (g1 >= 4 && g2 >= 4) {
-    // Cap at valid extended scores: 5-5, 6-4, 4-6
-    if (g1 > 6) g1 = 6; if (g2 > 6) g2 = 6
-    // 5-4 / 4-5 not valid — push to 5-5
-    if ((g1 === 5 && g2 === 4) || (g1 === 4 && g2 === 5)) {
-      if (g1 < g2) g1 = 5; else g2 = 5 // make it 5-5
-    }
-    // 6-5 / 5-6 not valid — push to 5-5
-    if ((g1 === 6 && g2 === 5) || (g1 === 5 && g2 === 6)) {
-      g1 = 5; g2 = 5
-    }
-    // 6-6 not valid — push to 5-5
-    if (g1 === 6 && g2 === 6) { g1 = 5; g2 = 5 }
-  }
-  if (g1 > 6) g1 = 6; if (g2 > 6) g2 = 6
+  // Goal-by-goal race under the shared rule set (rules.js): first to 5, 6-4 after 4-4,
+  // 5-5 draw, or clock-ended with both <= 4. Legal by construction — no clamp needed.
+  const r = raceScore(p1 / (p1 + p2))
+  const [g1, g2] = r.score
 
   const homeGoalEvents = generateGoalEvents(home, g1)
   const awayGoalEvents = generateGoalEvents(away, g2)
@@ -2307,7 +2271,9 @@ function simulateMatchWithEngine(homeTeam, awayTeam, leagueData) {
   const awayStats = genPlayerStats(away, awayGoalEvents, g2, g1)
 
   return {
-    score: [g1, g2],
+    score: r.score,
+    clockEnded: r.clockEnded,
+    extended: r.extended,
     homePlayerStats: homeStats,
     awayPlayerStats: awayStats,
     goalEvents: { home: homeGoalEvents, away: awayGoalEvents }
@@ -2428,9 +2394,12 @@ http.createServer(async (req, res) => {
 
     const result = simulateMatchWithEngine(match.home, match.away)
     if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
+    if (!isLegalFinal(result.score[0], result.score[1])) throw new Error(LEGAL_SCORE_TEXT + ' (got ' + result.score.join('-') + ')')
 
     match.status = 'completed'
     match.score = result.score
+    match.clockEnded = result.clockEnded
+    match.extended = result.extended
     match.method = 'simulated'
     match.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
     match.playerGrades = {
