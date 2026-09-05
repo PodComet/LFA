@@ -23,9 +23,9 @@ try {
   Anthropic = require('@anthropic-ai/sdk').default || require('@anthropic-ai/sdk')
 } catch (e) { /* SDK not installed — AI reports unavailable */ }
 
-const PORT = 3456
-const siteDir = path.join(__dirname, 'site')
-const dataDir = path.join(__dirname, 'data')
+const PORT = parseInt(process.env.LFA_PORT || '3456', 10)
+const siteDir = process.env.LFA_SITE_DIR || path.join(__dirname, 'site')
+const dataDir = process.env.LFA_DATA_DIR || path.join(__dirname, 'data')
 
 function readJSON(file) { return JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')) }
 function writeJSON(file, data) { fs.writeFileSync(path.join(dataDir, file), JSON.stringify(data, null, 2)) }
