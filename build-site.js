@@ -2710,18 +2710,20 @@ async function simulateMatch(mdNum, idx) {
 function showScoreInput(mdNum, idx) {
   const pending = document.getElementById('pending-' + mdNum + '-' + idx)
   if (!pending) return
-  pending.innerHTML = '<div class="score-input"><input type="number" id="sh-' + mdNum + '-' + idx + '" min="0" max="10" value="0"><span class="vs">-</span><input type="number" id="sa-' + mdNum + '-' + idx + '" min="0" max="10" value="0"></div><div style="display:flex;gap:8px;justify-content:center;margin-top:4px"><button class="score-submit" onclick="submitScore(' + mdNum + ',' + idx + ')">Save</button><button class="score-cancel" onclick="go(\\u0027season/' + mdNum + '\\u0027)">Cancel</button></div>'
+  pending.innerHTML = '<div class="score-input"><input type="number" id="sh-' + mdNum + '-' + idx + '" min="0" max="6" value="0"><span class="vs">-</span><input type="number" id="sa-' + mdNum + '-' + idx + '" min="0" max="6" value="0"></div><div style="display:flex;gap:8px;justify-content:center;margin-top:4px"><button class="score-submit" onclick="submitScore(' + mdNum + ',' + idx + ')">Save</button><button class="score-cancel" onclick="go(\\u0027season/' + mdNum + '\\u0027)">Cancel</button></div>'
 }
 
 async function submitScore(mdNum, idx) {
   const hVal = parseInt(document.getElementById('sh-' + mdNum + '-' + idx).value, 10) || 0
   const aVal = parseInt(document.getElementById('sa-' + mdNum + '-' + idx).value, 10) || 0
   try {
-    await fetch('/api/enter-score/' + mdNum + '/' + idx, {
+    const res = await fetch('/api/enter-score/' + mdNum + '/' + idx, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ score: [hVal, aVal] })
     })
+    const json = await res.json()
+    if (!res.ok || json.error) throw new Error(json.error || ('HTTP ' + res.status))
     scheduleCache = null
     go('season/' + mdNum)
   } catch (e) {

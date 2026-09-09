@@ -2420,6 +2420,8 @@ http.createServer(async (req, res) => {
     const body = await parseBody(req)
 
     if (!body.score || !Array.isArray(body.score)) return jsonRes(res, { error: 'Missing score array' }, 400)
+    const g1 = Number(body.score[0]), g2 = Number(body.score[1])
+    if (!isLegalFinal(g1, g2)) return jsonRes(res, { error: LEGAL_SCORE_TEXT }, 400)
 
     const schedule = readJSON('schedule.json')
     const md = schedule.matchdays.find(m => m.number === mdNum)
@@ -2431,7 +2433,6 @@ http.createServer(async (req, res) => {
     const league = readJSON('league.json')
     const home = league.teams.find(t => t.name === match.home)
     const away = league.teams.find(t => t.name === match.away)
-    const g1 = body.score[0], g2 = body.score[1]
 
     // Generate goal events and player stats even for manual scores
     const homeGoalEvents = home ? generateGoalEvents(home, g1) : []
@@ -2442,6 +2443,8 @@ http.createServer(async (req, res) => {
     match.status = 'completed'
     match.score = [g1, g2]
     match.method = 'manual'
+    match.clockEnded = Math.max(g1, g2) < 5
+    match.extended = g1 >= 4 && g2 >= 4
     match.playerStats = homeStats && awayStats ? { home: homeStats, away: awayStats } : null
     match.playerGrades = homeStats && awayStats ? {
       home: homeStats.map(p => ({ name: p.name, grade: p.grade })),
@@ -2780,6 +2783,7 @@ http.createServer(async (req, res) => {
     // Recalculate score from goals + penalties made
     const newHomeGoals = body.home.reduce((s, p) => s + (p.goals || 0) + (p.penaltiesMade || 0), 0)
     const newAwayGoals = body.away.reduce((s, p) => s + (p.goals || 0) + (p.penaltiesMade || 0), 0)
+    if (!isLegalFinal(newHomeGoals, newAwayGoals)) return jsonRes(res, { error: LEGAL_SCORE_TEXT }, 400)
 
     const oldScore = match.score ? [...match.score] : [0, 0]
 
@@ -2790,6 +2794,8 @@ http.createServer(async (req, res) => {
     }
     match.goalEvents = { home: newHomeGoalEvents, away: newAwayGoalEvents }
     match.score = [newHomeGoals, newAwayGoals]
+    match.clockEnded = Math.max(newHomeGoals, newAwayGoals) < 5
+    match.extended = newHomeGoals >= 4 && newAwayGoals >= 4
 
     writeJSON('schedule.json', schedule)
 
