@@ -2507,22 +2507,20 @@ http.createServer(async (req, res) => {
     if (!schedule.playoffs) return jsonRes(res, { error: 'Playoffs not initialized' }, 400)
     const po = schedule.playoffs
 
-    // Helper: simulate a playoff match — no draws allowed (penalty shootout tiebreaker)
-    function simPlayoffMatch(homeTeam, awayTeam) {
-      let result = simulateMatchWithEngine(homeTeam, awayTeam)
+    // Helper: simulate a playoff match. Score stays as played (rules.js legal);
+    // any draw (5-5 or clock) is decided by a penalty shoot-out record, never by editing the score.
+    function simPlayoffMatch(homeTeam, awayTeam, neutral) {
+      const result = simulateMatchWithEngine(homeTeam, awayTeam, undefined, neutral)
       if (!result) return null
-      // If draw (5-5), break the tie: re-simulate up to 3 times, then give it to home team
-      let tries = 0
-      while (result.score[0] === result.score[1] && tries < 3) {
-        result = simulateMatchWithEngine(homeTeam, awayTeam)
-        tries++
-      }
       if (result.score[0] === result.score[1]) {
-        // Penalty shootout: randomly give +1 goal to one side
-        if (Math.random() < 0.5) result.score[0]++
-        else result.score[1]++
-        result.penaltyWinner = result.score[0] > result.score[1] ? homeTeam : awayTeam
+        const so = shootout()
+        result.shootout = so.kicks
+        result.winner = so.winner === 0 ? homeTeam : awayTeam
+      } else {
+        result.shootout = null
+        result.winner = result.score[0] > result.score[1] ? homeTeam : awayTeam
       }
+      result.penaltyWinner = result.shootout ? result.winner : null
       return result
     }
 
@@ -2535,18 +2533,14 @@ http.createServer(async (req, res) => {
       if (gameNum >= 3) return jsonRes(res, { error: 'Series already has 3 games' }, 400)
       const home = (gameNum === 1) ? series.lowerSeed : series.higherSeed
       const away = (gameNum === 1) ? series.higherSeed : series.lowerSeed
-      const result = simPlayoffMatch(home, away)
+      const result = simPlayoffMatch(home, away, false)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
-      series.games.push({ home, away, score: result.score, penaltyWinner: result.penaltyWinner || null, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
-      // Check series result
+      series.games.push({ home, away, score: result.score, shootout: result.shootout, winner: result.winner, penaltyWinner: result.penaltyWinner, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
+      // Check series result — every game has a winner (draws were settled on penalties)
       let hWins = 0, lWins = 0
       for (const g of series.games) {
-        const hHome = g.home === series.higherSeed
-        const hScore = hHome ? g.score[0] : g.score[1]
-        const lScore = hHome ? g.score[1] : g.score[0]
-        if (hScore > lScore) hWins++
-        else if (lScore > hScore) lWins++
-        // draws don't count toward series wins
+        if (g.winner === series.higherSeed) hWins++
+        else if (g.winner === series.lowerSeed) lWins++
       }
       if (hWins >= 2) { series.winner = series.higherSeed; series.seriesScore = hWins + '-' + lWins }
       else if (lWins >= 2) { series.winner = series.lowerSeed; series.seriesScore = lWins + '-' + hWins }
@@ -2568,14 +2562,14 @@ http.createServer(async (req, res) => {
       if (!sf) return jsonRes(res, { error: 'Invalid SF index' }, 400)
       if (sf.winner) return jsonRes(res, { error: 'SF already played' }, 400)
       if (!sf.team1 || !sf.team2) return jsonRes(res, { error: 'SF teams not yet determined' }, 400)
-      const result = simPlayoffMatch(sf.team1, sf.team2)
+      const result = simPlayoffMatch(sf.team1, sf.team2, true)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
       sf.score = result.score
-      sf.penaltyWinner = result.penaltyWinner || null
+      sf.shootout = result.shootout
+      sf.penaltyWinner = result.penaltyWinner
       sf.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
       sf.goalEvents = result.goalEvents
-      if (result.score[0] > result.score[1]) sf.winner = sf.team1
-      else sf.winner = sf.team2
+      sf.winner = result.winner
       // Populate final
       if (!po.final.team1) po.final.team1 = sf.winner
       else if (!po.final.team2) po.final.team2 = sf.winner
@@ -2587,14 +2581,14 @@ http.createServer(async (req, res) => {
       const f = po.final
       if (f.winner) return jsonRes(res, { error: 'Final already played' }, 400)
       if (!f.team1 || !f.team2) return jsonRes(res, { error: 'Finalists not yet determined' }, 400)
-      const result = simPlayoffMatch(f.team1, f.team2)
+      const result = simPlayoffMatch(f.team1, f.team2, true)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
       f.score = result.score
-      f.penaltyWinner = result.penaltyWinner || null
+      f.shootout = result.shootout
+      f.penaltyWinner = result.penaltyWinner
       f.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
       f.goalEvents = result.goalEvents
-      if (result.score[0] > result.score[1]) f.winner = f.team1
-      else f.winner = f.team2
+      f.winner = result.winner
       // Find captain of winning team
       const league = readJSON('league.json')
       const champTeam = league.teams.find(t => t.name === f.winner)
@@ -2680,9 +2674,9 @@ http.createServer(async (req, res) => {
       currentSeason.awards = awards
       currentSeason.champion = schedule.playoffs.champion
       currentSeason.playoffs = {
-        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score })), winner: qf.winner, seriesScore: qf.seriesScore })),
-        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, winner: sf.winner, venue: sf.venue })),
-        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
+        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score, shootout: g.shootout || null, winner: g.winner })), winner: qf.winner, seriesScore: qf.seriesScore })),
+        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, shootout: sf.shootout || null, winner: sf.winner, venue: sf.venue })),
+        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, shootout: schedule.playoffs.final.shootout || null, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
       }
       writeJSON('history.json', history)
     }

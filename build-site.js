@@ -197,6 +197,7 @@ table.stats .totals td{font-weight:700;color:var(--white);border-top:2px solid r
 .bracket-series{background:rgba(255,255,255,.03);border-radius:10px;padding:14px 18px;margin-bottom:10px;border-left:3px solid var(--accent)}
 .bracket-teams{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px}
 .bracket-games{font-size:12px;color:var(--text2)}
+.pens{font-size:11px;color:var(--text2);margin-left:6px}
 .bracket-winner{color:var(--green);font-weight:600}
 
 .empty-state{text-align:center;padding:60px 20px;color:var(--text2);font-size:15px}
@@ -538,6 +539,8 @@ function APP_JS() {
 // -------------------------------------------------------------------------
 const $ = s => document.querySelector(s)
 const h = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!==undefined) e.innerHTML = html; return e }
+// Penalty shoot-out suffix for any playoff game/SF/final object carrying shootout:[h,a]
+const pens = g => g && g.shootout ? '<span class="pens">(' + g.shootout[0] + '-' + g.shootout[1] + ' pens)</span>' : ''
 function rCls(r) { const n=parseInt(r,10); return n>=82?'r-high':n>=70?'r-mid':'r-low' }
 function skCls(v) { const n=parseInt(v,10); return n>=75?'sk-h':n>=55?'sk-m':'sk-l' }
 function pct(on,total) { return total>0?Math.round(on/total*100)+'%':'-' }
@@ -1750,7 +1753,7 @@ function renderPlayoffResults(el, s) {
   html += '<div class="section"><div class="section-title">Quarterfinals (Best of 3)</div>'
   for (const qf of po.quarterFinals) {
     html += '<div class="bracket-series"><div class="bracket-teams">#'+qf.seedNums[0]+' '+qf.higherSeed+' vs #'+qf.seedNums[1]+' '+qf.lowerSeed+' \\u2014 <span class="bracket-winner">'+qf.winner+' wins '+qf.seriesScore+'</span></div><div class="bracket-games">'
-    qf.games.forEach((g,i) => { html += 'G'+(i+1)+': '+g.home+' '+g.score[0]+'-'+g.score[1]+' '+g.away+'&nbsp;&nbsp;' })
+    qf.games.forEach((g,i) => { html += 'G'+(i+1)+': '+g.home+' '+g.score[0]+'-'+g.score[1]+' '+g.away+pens(g)+'&nbsp;&nbsp;' })
     html += '</div></div>'
   }
   html += '</div>'
@@ -1758,13 +1761,13 @@ function renderPlayoffResults(el, s) {
   // SF
   html += '<div class="section"><div class="section-title">Semifinals (Neutral Site)</div>'
   for (const sf of po.semiFinals) {
-    html += '<div class="bracket-series" style="border-left-color:var(--orange)"><div class="bracket-teams">'+sf.team1+' vs '+sf.team2+' \\u2014 <span class="bracket-winner">'+sf.winner+' wins</span></div><div class="bracket-games">'+sf.team1+' '+sf.score[0]+'-'+sf.score[1]+' '+sf.team2+'</div></div>'
+    html += '<div class="bracket-series" style="border-left-color:var(--orange)"><div class="bracket-teams">'+sf.team1+' vs '+sf.team2+' \\u2014 <span class="bracket-winner">'+sf.winner+' wins</span></div><div class="bracket-games">'+sf.team1+' '+sf.score[0]+'-'+sf.score[1]+' '+sf.team2+pens(sf)+'</div></div>'
   }
   html += '</div>'
 
   // Final
   const f = po.final
-  html += '<div class="section"><div class="section-title">Final (Neutral Site)</div><div class="bracket-series" style="border-left-color:var(--gold);border-left-width:4px"><div class="bracket-teams" style="font-size:18px">'+f.team1+' vs '+f.team2+'</div><div style="font-size:24px;font-weight:800;color:var(--white);margin:8px 0">'+f.score[0]+' - '+f.score[1]+'</div><div class="bracket-winner" style="font-size:16px">\\u{1F3C6} '+f.winner+'</div>'+(f.captain?'<div style="font-size:13px;color:var(--text2);margin-top:4px">Captain '+f.captain+' lifts the '+CONFIG.trophy.name+'</div>':'')+'</div></div>'
+  html += '<div class="section"><div class="section-title">Final (Neutral Site)</div><div class="bracket-series" style="border-left-color:var(--gold);border-left-width:4px"><div class="bracket-teams" style="font-size:18px">'+f.team1+' vs '+f.team2+'</div><div style="font-size:24px;font-weight:800;color:var(--white);margin:8px 0">'+f.score[0]+' - '+f.score[1]+pens(f)+'</div><div class="bracket-winner" style="font-size:16px">\\u{1F3C6} '+f.winner+'</div>'+(f.captain?'<div style="font-size:13px;color:var(--text2);margin-top:4px">Captain '+f.captain+' lifts the '+CONFIG.trophy.name+'</div>':'')+'</div></div>'
 
   el.innerHTML = html
 }
@@ -2143,8 +2146,8 @@ async function renderPlayoffs(main, schedule) {
     if (qf.games.length > 0) {
       qfHtml += '<div class="bracket-games">'
       qf.games.forEach((g, gi) => {
-        const hw = g.score[0] > g.score[1], aw = g.score[1] > g.score[0]
-        qfHtml += '<span style="margin-right:16px">G' + (gi + 1) + ': ' + (hw ? '<b>' : '') + g.home + ' ' + g.score[0] + (hw ? '</b>' : '') + '-' + (aw ? '<b>' : '') + g.score[1] + ' ' + g.away + (aw ? '</b>' : '') + '</span>'
+        const hw = g.winner === g.home, aw = g.winner === g.away
+        qfHtml += '<span style="margin-right:16px">G' + (gi + 1) + ': ' + (hw ? '<b>' : '') + g.home + ' ' + g.score[0] + (hw ? '</b>' : '') + '-' + (aw ? '<b>' : '') + g.score[1] + ' ' + g.away + (aw ? '</b>' : '') + pens(g) + '</span>'
       })
       qfHtml += '</div>'
     }
@@ -2181,7 +2184,7 @@ async function renderPlayoffs(main, schedule) {
       const c1 = teamColor(t1), c2 = teamColor(t2)
       const statusText = sf.winner ? '<span style="color:var(--green);font-weight:700">' + sf.winner + ' wins</span>' : '<span style="color:var(--orange)">Pending</span>'
       sfHtml += '<div class="bracket-series" style="border-left-color:var(--orange)"><div class="bracket-teams"><span style="color:' + c1 + '">' + sf.team1 + '</span> vs <span style="color:' + c2 + '">' + sf.team2 + '</span> \\u2014 ' + statusText + '</div>'
-      if (sf.score) sfHtml += '<div class="bracket-games">' + sf.team1 + ' ' + sf.score[0] + '-' + sf.score[1] + ' ' + sf.team2 + '</div>'
+      if (sf.score) sfHtml += '<div class="bracket-games">' + sf.team1 + ' ' + sf.score[0] + '-' + sf.score[1] + ' ' + sf.team2 + pens(sf) + '</div>'
       sfHtml += '</div>'
     })
     sfSection.innerHTML = sfHtml
@@ -2212,7 +2215,7 @@ async function renderPlayoffs(main, schedule) {
       let fHtml = '<div class="section-title" style="font-size:18px">\\u{1F3C6} ' + CONFIG.trophy.name + ' Final</div>'
       fHtml += '<div class="bracket-series" style="border-left-color:var(--gold);border-left-width:4px;padding:20px"><div class="bracket-teams" style="font-size:18px"><span style="color:' + c1 + '">' + f.team1 + '</span> vs <span style="color:' + c2 + '">' + f.team2 + '</span></div>'
       if (f.score) {
-        fHtml += '<div style="font-size:28px;font-weight:800;color:var(--white);margin:12px 0">' + f.score[0] + ' - ' + f.score[1] + '</div>'
+        fHtml += '<div style="font-size:28px;font-weight:800;color:var(--white);margin:12px 0">' + f.score[0] + ' - ' + f.score[1] + pens(f) + '</div>'
         fHtml += '<div style="font-size:18px;color:var(--gold);font-weight:700">\\u{1F3C6} ' + f.winner + '</div>'
         if (f.captain) fHtml += '<div style="font-size:13px;color:var(--text2);margin-top:6px">Captain ' + f.captain + ' lifts the ' + CONFIG.trophy.name + '</div>'
       } else {
