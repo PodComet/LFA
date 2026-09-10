@@ -6,7 +6,7 @@ const fs = require('fs')
 const path = require('path')
 const { execSync } = require('child_process')
 const { developPlayer, playerPotential } = require('./player-development')
-const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')
+const { isLegalFinal, raceScore, overtime, LEGAL_SCORE_TEXT } = require('./rules')
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
 
 // Load .env file for API keys
@@ -2240,7 +2240,7 @@ function genPlayerStats(team, goalEvents, goalsFor, goalsAgainst) {
   return stats
 }
 
-function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false) {
+function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false, opts = {}) {
   const league = leagueData || readJSON('league.json')
   const home = league.teams.find(t => t.name === homeTeam)
   const away = league.teams.find(t => t.name === awayTeam)
@@ -2262,11 +2262,21 @@ function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false
 
   // Goal-by-goal race under the shared rule set (rules.js): first to 5, 6-4 after 4-4,
   // 5-5 draw, or clock-ended with both <= 4. Legal by construction — no clamp needed.
-  const r = raceScore(p1 / (p1 + p2))
+  const pHome = p1 / (p1 + p2)
+  const r = raceScore(pHome)
+  // Playoff sudden-death overtime (D3): a level game plays on, the next goal wins.
+  // Applied BEFORE the stats/goal events below so they are generated from the final score.
+  let ot = false
+  if (opts.overtime && r.score[0] === r.score[1]) { r.score[overtime(pHome)] += 1; ot = true }
   const [g1, g2] = r.score
 
   const homeGoalEvents = generateGoalEvents(home, g1)
   const awayGoalEvents = generateGoalEvents(away, g2)
+  if (ot) {
+    // The last scored goal of the side that won is the overtime winner — tag it.
+    const evs = g1 > g2 ? homeGoalEvents : awayGoalEvents
+    for (let i = evs.length - 1; i >= 0; i--) if (!evs[i].missed) { evs[i].overtime = true; break }
+  }
   const homeStats = genPlayerStats(home, homeGoalEvents, g1, g2)
   const awayStats = genPlayerStats(away, awayGoalEvents, g2, g1)
 
@@ -2274,6 +2284,7 @@ function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false
     score: r.score,
     clockEnded: r.clockEnded,
     extended: r.extended,
+    overtime: ot,
     homePlayerStats: homeStats,
     awayPlayerStats: awayStats,
     goalEvents: { home: homeGoalEvents, away: awayGoalEvents }
@@ -2510,20 +2521,16 @@ http.createServer(async (req, res) => {
     if (!schedule.playoffs) return jsonRes(res, { error: 'Playoffs not initialized' }, 400)
     const po = schedule.playoffs
 
-    // Helper: simulate a playoff match. Score stays as played (rules.js legal);
-    // any draw (5-5 or clock) is decided by a penalty shoot-out record, never by editing the score.
+    // Helper: simulate a playoff match. A level game (5-5 or clock draw) goes to sudden-death
+    // overtime inside simulateMatchWithEngine (D3): the next goal wins, result.overtime === true.
     function simPlayoffMatch(homeTeam, awayTeam, neutral) {
-      const result = simulateMatchWithEngine(homeTeam, awayTeam, undefined, neutral)
+      const result = simulateMatchWithEngine(homeTeam, awayTeam, undefined, neutral, { overtime: true })
       if (!result) return null
-      if (result.score[0] === result.score[1]) {
-        const so = shootout()
-        result.shootout = so.kicks
-        result.winner = so.winner === 0 ? homeTeam : awayTeam
-      } else {
-        result.shootout = null
-        result.winner = result.score[0] > result.score[1] ? homeTeam : awayTeam
+      if (result.score[0] === result.score[1]) throw new Error('playoff game ended level')
+      if (!isLegalFinal(result.score[0], result.score[1], { overtime: result.overtime })) {
+        throw new Error('playoff simulation produced an illegal score ' + result.score.join('-') + (result.overtime ? ' (overtime)' : ''))
       }
-      result.penaltyWinner = result.shootout ? result.winner : null
+      result.winner = result.score[0] > result.score[1] ? homeTeam : awayTeam
       return result
     }
 
@@ -2538,8 +2545,8 @@ http.createServer(async (req, res) => {
       const away = (gameNum === 1) ? series.higherSeed : series.lowerSeed
       const result = simPlayoffMatch(home, away, false)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
-      series.games.push({ home, away, score: result.score, shootout: result.shootout, winner: result.winner, penaltyWinner: result.penaltyWinner, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
-      // Check series result — every game has a winner (draws were settled on penalties)
+      series.games.push({ home, away, score: result.score, overtime: result.overtime, winner: result.winner, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
+      // Check series result — every game has a winner (a level game went to overtime)
       let hWins = 0, lWins = 0
       for (const g of series.games) {
         if (g.winner === series.higherSeed) hWins++
@@ -2568,8 +2575,7 @@ http.createServer(async (req, res) => {
       const result = simPlayoffMatch(sf.team1, sf.team2, true)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
       sf.score = result.score
-      sf.shootout = result.shootout
-      sf.penaltyWinner = result.penaltyWinner
+      sf.overtime = result.overtime
       sf.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
       sf.goalEvents = result.goalEvents
       sf.winner = result.winner
@@ -2587,8 +2593,7 @@ http.createServer(async (req, res) => {
       const result = simPlayoffMatch(f.team1, f.team2, true)
       if (!result) return jsonRes(res, { error: 'Simulation failed' }, 500)
       f.score = result.score
-      f.shootout = result.shootout
-      f.penaltyWinner = result.penaltyWinner
+      f.overtime = result.overtime
       f.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
       f.goalEvents = result.goalEvents
       f.winner = result.winner
@@ -2677,9 +2682,9 @@ http.createServer(async (req, res) => {
       currentSeason.awards = awards
       currentSeason.champion = schedule.playoffs.champion
       currentSeason.playoffs = {
-        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score, shootout: g.shootout || null, winner: g.winner })), winner: qf.winner, seriesScore: qf.seriesScore })),
-        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, shootout: sf.shootout || null, winner: sf.winner, venue: sf.venue })),
-        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, shootout: schedule.playoffs.final.shootout || null, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
+        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score, overtime: g.overtime || false, winner: g.winner })), winner: qf.winner, seriesScore: qf.seriesScore })),
+        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, overtime: sf.overtime || false, winner: sf.winner, venue: sf.venue })),
+        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, overtime: schedule.playoffs.final.overtime || false, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
       }
       writeJSON('history.json', history)
     }
