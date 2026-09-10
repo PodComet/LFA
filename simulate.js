@@ -1,6 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const engine = require('./engine/engine')
+const { isLegalFinal, clockStop } = require('./rules')
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
 
 // ---------------------------------------------------------------------------
@@ -11,32 +12,18 @@ const GOALS_TO_WIN = 5          // first to 5 wins
 const EXTENDED_GOALS = 6        // at 4-4, play to 6
 const TIE_SCORE = 5             // 5-5 ends in a draw
 const SUB_CHECK_INTERVAL = 800  // check subs every N iterations
-const MAX_ITERATIONS = 100000   // safety cap
+const MAX_ITERATIONS = 300000   // safety cap; the loop only stops here at a score rules.js accepts
 
-// ---------------------------------------------------------------------------
-// Load league data and select teams
-// ---------------------------------------------------------------------------
-const leaguePath = path.join(__dirname, 'data', 'league.json')
-if (!fs.existsSync(leaguePath)) {
-  console.error(`Error: league.json not found at ${leaguePath}`)
-  console.error('Please create data/league.json with the format: { "teams": [...] }')
-  process.exit(1)
-}
-const league = JSON.parse(fs.readFileSync(leaguePath, 'utf8'))
-
-const team1Index = parseInt(process.argv[2], 10) || 0
-const team2Index = parseInt(process.argv[3], 10) || 1
-
-if (team1Index >= league.teams.length || team2Index >= league.teams.length) {
-  console.error(`Error: Invalid team index. League has ${league.teams.length} teams (0-${league.teams.length - 1}).`)
-  process.exit(1)
-}
-if (team1Index === team2Index) {
-  console.error('Error: A team cannot play against itself.')
-  process.exit(1)
-}
+// 1-1-2-2 starting positions in the kick-off half (the engine mirrors y for the second team).
+// Index order matters to the engine: players[0] is the keeper, players[4]/[5] take kick-off.
+const FORMATION = [[200, 0], [200, 60], [120, 150], [280, 150], [150, 250], [250, 250]]
 
 const pitch = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'pitch.json'), 'utf8'))
+const leaguePath = path.join(__dirname, 'data', 'league.json')
+
+// CLI match state — assigned by main() at the bottom of the file, so that
+// require('./simulate') exposes prepareTeam/applyCoachInfluence without running a match.
+let league, team1Index, team2Index, prep1, prep2, subState, allParticipants
 
 // ---------------------------------------------------------------------------
 // Coach influence (2-star impact)
@@ -74,7 +61,10 @@ function applyCoachInfluence(players, coach) {
 }
 
 // ---------------------------------------------------------------------------
-// Prepare teams: split starters (first 6) from substitutes (last 4)
+// Prepare teams: the first GK in the roster starts in goal, then the next 5
+// players in roster order; the rest (max 4) are substitutes. Starters take
+// FORMATION slots by index (the engine copies currentPOS to originPOS).
+// Substitutes inherit the replaced player's slot in initSubEngineFields().
 // ---------------------------------------------------------------------------
 function prepareTeam(teamData) {
   const team = JSON.parse(JSON.stringify(teamData))
@@ -83,8 +73,12 @@ function prepareTeam(teamData) {
   // Apply coach influence to all players (starters + subs)
   const boostedPlayers = applyCoachInfluence(team.players, coach)
 
-  const starters = boostedPlayers.slice(0, 6).map(p => ({ ...p, starter: true }))
-  const substitutes = boostedPlayers.slice(6, 10).map(p => ({ ...p, starter: false }))
+  const gkIdx = boostedPlayers.findIndex(p => p.position === 'GK')
+  const ordered = gkIdx > 0
+    ? [boostedPlayers[gkIdx], ...boostedPlayers.filter((_, i) => i !== gkIdx)]
+    : boostedPlayers
+  const starters = ordered.slice(0, 6).map((p, i) => ({ ...p, starter: true, currentPOS: FORMATION[i].slice() }))
+  const substitutes = ordered.slice(6, 10).map(p => ({ ...p, starter: false }))
 
   // The engine team only gets the 6 starters
   const engineTeam = {
@@ -94,21 +88,6 @@ function prepareTeam(teamData) {
   }
 
   return { engineTeam, substitutes, teamData: team, coach }
-}
-
-const prep1 = prepareTeam(league.teams[team1Index])
-const prep2 = prepareTeam(league.teams[team2Index])
-
-// Substitution tracking
-const subState = {
-  home: { made: 0, max: MAX_SUBS_PER_TEAM, subs: [...prep1.substitutes], log: [] },
-  away: { made: 0, max: MAX_SUBS_PER_TEAM, subs: [...prep2.substitutes], log: [] }
-}
-
-// Track all players who participated (for end-of-match stats)
-const allParticipants = {
-  home: [...prep1.engineTeam.players.map(p => ({ ...p, subbedOff: false, subbedOn: false }))],
-  away: [...prep2.engineTeam.players.map(p => ({ ...p, subbedOff: false, subbedOn: false }))]
 }
 
 // ---------------------------------------------------------------------------
@@ -249,28 +228,6 @@ function getGoals(matchDetails) {
   }
 }
 
-function isMatchOver(koGoals, stGoals) {
-  // 5-5 → draw
-  if (koGoals === TIE_SCORE && stGoals === TIE_SCORE) return true
-  // Normal win: first to 5 (opponent < 4, or opponent = 4 but winner has 5 which only
-  // happens if they didn't both reach 4 simultaneously — but actually if one reaches 5
-  // and the other has < 5 and they weren't both at 4-4, it's a win)
-  // Extended: if 4-4 was reached, first to 6
-  // Simplification: a team wins at 5 if opponent has <= 3,
-  //   at 4-4 the target becomes 6, so a team wins at 6 if opponent <= 5 (but 5-5 is tie above)
-  if (koGoals >= GOALS_TO_WIN && stGoals <= koGoals - 1 && stGoals < 4) return true
-  if (stGoals >= GOALS_TO_WIN && koGoals <= stGoals - 1 && koGoals < 4) return true
-  // Extended play (was 4-4 at some point)
-  if (koGoals >= EXTENDED_GOALS && stGoals < koGoals) return true
-  if (stGoals >= EXTENDED_GOALS && koGoals < stGoals) return true
-  // Also: 5-4 is a valid win (one team reached 5 before the other got to 4...
-  // but what if it was 4-3 then 5-3? That's first-to-5 win.
-  // What if it was 4-4 then 5-4? User says play to 6. So 5-4 after 4-4 is NOT over.
-  // But 5-4 where 4-4 never happened IS over.)
-  // We need to track if 4-4 was reached. Let's handle this in the main loop.
-  return false
-}
-
 // ---------------------------------------------------------------------------
 // Event extraction
 // ---------------------------------------------------------------------------
@@ -343,7 +300,7 @@ function printLineups(engineTeam, subs, teamData, label) {
   }
 }
 
-function printFinal(matchDetails, team1Name, team2Name) {
+function printFinal(matchDetails, team1Name, team2Name, endedBy) {
   const koStats = matchDetails.kickOffTeamStatistics
   const stStats = matchDetails.secondTeamStatistics
   const koTeam = matchDetails.kickOffTeam
@@ -352,7 +309,7 @@ function printFinal(matchDetails, team1Name, team2Name) {
   const koGoals = koStats.goals
   const stGoals = stStats.goals
   const isDraw = (koGoals === stGoals)
-  const banner = isDraw ? 'DRAW' : 'FINAL'
+  const banner = (isDraw ? 'DRAW' : 'FINAL') + (endedBy === 'goals' ? '' : ` (${endedBy})`)
 
   console.log('')
   console.log('\u2550'.repeat(55))
@@ -488,8 +445,17 @@ async function runMatch() {
   let extended = false   // true once 4-4 is reached
   let iteration = 0
   let lastSubCheck = 0
+  // The whistle (rules.clockStop): Infinity = goal-terminated match; 0..8 = total goals after
+  // which the clock ends it. stopAt 0 becomes a random iteration cap so the match has a trace.
+  const stopAt = clockStop()
+  const iterCap = stopAt === 0 ? 3000 + Math.floor(Math.random() * 12000) : Infinity
+  let endedBy = 'goals'  // 'goals' | 'clock' | 'capped'
 
-  while (iteration < MAX_ITERATIONS) {
+  for (;;) {
+    const before = getGoals(matchDetails)
+    if (iteration >= iterCap || (stopAt > 0 && before.ko + before.st >= stopAt)) { endedBy = 'clock'; break }
+    // Safety cap: only stops at a score the rule accepts (a 5-4 plays on to 5-5 or 6-4)
+    if (iteration >= MAX_ITERATIONS && isLegalFinal(before.ko, before.st)) { endedBy = 'capped'; break }
     updateTouchChain()
     matchDetails = await engine.playIteration(matchDetails)
     iteration++
@@ -546,14 +512,16 @@ async function runMatch() {
   }
 
   // ---- Final ----
+  const koGoals = matchDetails.kickOffTeamStatistics.goals
+  const stGoals = matchDetails.secondTeamStatistics.goals
+  if (!isLegalFinal(koGoals, stGoals)) throw new Error('Engine produced illegal final ' + koGoals + '-' + stGoals)
+
   updateFinalStats(matchDetails.kickOffTeam.players, homeIsKickOff ? allParticipants.home : allParticipants.away)
   updateFinalStats(matchDetails.secondTeam.players, homeIsKickOff ? allParticipants.away : allParticipants.home)
 
-  printFinal(matchDetails, team1Name, team2Name)
+  printFinal(matchDetails, team1Name, team2Name, endedBy)
 
   // ---- Update coach career stats and persist to league.json ----
-  const koGoals = matchDetails.kickOffTeamStatistics.goals
-  const stGoals = matchDetails.secondTeamStatistics.goals
 
   const homeGoals = homeIsKickOff ? koGoals : stGoals
   const awayGoals = homeIsKickOff ? stGoals : koGoals
@@ -684,10 +652,51 @@ function updateFinalStats(currentPlayers, participants) {
 }
 
 // ---------------------------------------------------------------------------
-// Run
+// CLI entry: node simulate.js [team1Index=0] [team2Index=1]
 // ---------------------------------------------------------------------------
-runMatch().catch(err => {
-  console.error('Match simulation error:', err.message)
-  console.error(err.stack)
-  process.exit(1)
-})
+function main() {
+  if (!fs.existsSync(leaguePath)) {
+    console.error(`Error: league.json not found at ${leaguePath}`)
+    console.error('Please create data/league.json with the format: { "teams": [...] }')
+    process.exit(1)
+  }
+  league = JSON.parse(fs.readFileSync(leaguePath, 'utf8'))
+
+  team1Index = process.argv[2] === undefined ? 0 : parseInt(process.argv[2], 10)
+  team2Index = process.argv[3] === undefined ? 1 : parseInt(process.argv[3], 10)
+
+  const valid = i => Number.isInteger(i) && i >= 0 && i < league.teams.length
+  if (!valid(team1Index) || !valid(team2Index)) {
+    console.error(`Error: Invalid team index. League has ${league.teams.length} teams (0-${league.teams.length - 1}).`)
+    process.exit(1)
+  }
+  if (team1Index === team2Index) {
+    console.error('Error: A team cannot play against itself.')
+    process.exit(1)
+  }
+
+  prep1 = prepareTeam(league.teams[team1Index])
+  prep2 = prepareTeam(league.teams[team2Index])
+
+  // Substitution tracking
+  subState = {
+    home: { made: 0, max: MAX_SUBS_PER_TEAM, subs: [...prep1.substitutes], log: [] },
+    away: { made: 0, max: MAX_SUBS_PER_TEAM, subs: [...prep2.substitutes], log: [] }
+  }
+
+  // Track all players who participated (for end-of-match stats)
+  allParticipants = {
+    home: [...prep1.engineTeam.players.map(p => ({ ...p, subbedOff: false, subbedOn: false }))],
+    away: [...prep2.engineTeam.players.map(p => ({ ...p, subbedOff: false, subbedOn: false }))]
+  }
+
+  runMatch().catch(err => {
+    console.error('Match simulation error:', err.message)
+    console.error(err.stack)
+    process.exit(1)
+  })
+}
+
+module.exports = { prepareTeam, applyCoachInfluence, FORMATION, MAX_ITERATIONS, pitch }
+
+if (require.main === module) main()
