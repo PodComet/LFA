@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make every LFA score producer obey the league rule (first to 5; 4-4 → play to 6; 5-5 draw; ~5% clock-ended with nobody on 5), reset seasons 14 and 15 with rosters and coaches intact, persist player appearance and matchday reports, and make the server safe to run — with no new installs.
+**Goal:** Make every LFA score producer obey the league rule (first to 5; 4-4 → play to 6; 5-5 draw; ~5% clock-ended with nobody on 5), send level playoff games to sudden-death overtime (spec D3, Task 5b), reset seasons 14 and 15 with rosters and coaches intact and the S14→S15 double aging rolled back by one year (spec D5, Task 8), persist player appearance and matchday reports, and make the server safe to run — with no new installs.
 
 **Architecture:** One pure `rules.js` is required by the web simulator, the playoffs, manual entry, the stats editor, the CLI engine and the archived seeder. Data stays in `data/*.json` with atomic writes; the server handler gets an error boundary; identity becomes a persisted `appearance` record rendered by one `lib/faces.js`; the procedural SVG illustrations move into `lib/illustrations.js` and become seeded; reports persist under `data/reports/`. A test harness (`node:test` + a temp-data server helper) covers each task.
 
@@ -12,7 +12,7 @@
 
 **Conventions used below:** every edit to an existing file is written as *Replace this* (current code, verbatim) → *With this* (complete new code). Line numbers are as of the checkpoint commit in Task 1 and drift as tasks land — match on the quoted text, not the number. Run all commands from `C:\Users\talay\Labornis\LFA` in Git Bash unless stated. Never run `simulate.js` or the archived seeders against live data by accident: tests use temp copies via `LFA_DATA_DIR`. **Canonical test command is `npm test`** (= `node --test "tests/**/*.test.js"`; bare `node --test` also sweeps the vendored `engine/test/` mocha files and `node --test tests/` is not valid on Node 24). **After Task 8 every match is pending**, so a test or smoke that needs a completed match first POSTs `/api/simulate/<md>/<i>` on its own temp copy (never on the repo's `data/`).
 
-**Deviations from the spec, decided during verification:** the reset and seed scripts stay in the repo (idempotent; `data/.reset-done` marks the reset) instead of being deleted after use; the test script is the scoped glob above rather than bare `node --test`; Task 15 (Claude Code hook + CLAUDE.md invariants) is additional to the spec's 14 steps.
+**Deviations from the spec, decided during verification:** the reset and seed scripts stay in the repo instead of being deleted after use (`scripts/seed-appearance.js` is idempotent; `scripts/reset-s14-s15.js` writes `data/.reset-done` and REFUSES to run again while it exists, because a second D5 rollback would take another year off the same 98 players); Task 5b (playoff overtime, spec row D3) and the D5 age rollback folded into Task 8 were added on 2026-09-08 and replace Task 4's penalty shoot-out; the test script is the scoped glob above rather than bare `node --test`; Task 15 (Claude Code hook + CLAUDE.md invariants) is additional to the spec's 14 steps.
 
 ---
 
@@ -1969,6 +1969,745 @@ Expected: One commit `feat: manual score entry and stats editor enforce the LFA 
 
 ---
 
+
+### Task 5b: Playoff ties go to sudden-death overtime (D3) — replaces Task 4's penalty shoot-out
+
+**Files:**
+- Modify: `C:\Users\talay\Labornis\LFA\rules.js` (lines header comment 1-4; isLegalFinal 9-15; shootout + module.exports 35-42 (line numbers as in ROOT at 61c75a9; anchor on the quoted text))
+- Modify: `C:\Users\talay\Labornis\LFA\tests\rules.test.js` (lines require line 5; shootout test 90-99)
+- Modify: `C:\Users\talay\Labornis\LFA\serve-cards.js` (lines require line 9; simulateMatchWithEngine signature 2243 + body 2265-2277; simPlayoffMatch 2513-2528; QF push 2541-2542; SF 2570-2573; Final 2589-2592; calculate-awards archive 2680-2682)
+- Modify: `C:\Users\talay\Labornis\LFA\build-site.js` (lines .pens CSS 200; pens() helper 542-543; six call sites 1756, 1764, 1770, 2150, 2187, 2218)
+- Modify: `C:\Users\talay\Labornis\LFA\tests\playoffs.test.js` (lines checkGame 32-45 and the test body 47-81 (everything from line 32 to the end is replaced))
+- Regenerate: `C:\Users\talay\Labornis\LFA\site\index.html` (lines output of node build-site.js (embeds the new APP_JS with ot() + .ot))
+
+- [ ] **Step 1: Confirm ROOT is at the Task 5 state and record the test baseline**
+
+Run in Git Bash from the repo root. This task assumes Tasks 2-5 are applied (commit `61c75a9`) and Task 6 is NOT yet applied.
+
+```bash
+cd /c/Users/talay/Labornis/LFA
+git log -1 --oneline
+grep -n "require('./rules')" serve-cards.js
+grep -n "function simulateMatchWithEngine" serve-cards.js
+grep -rn "shootout\|penaltyWinner\|pens(" --include=*.js --include=*.json --exclude-dir=node_modules --exclude-dir=docs . | wc -l
+git ls-files --eol rules.js serve-cards.js build-site.js tests/rules.test.js tests/playoffs.test.js site/index.html
+npm test 2>&1 | grep -E "^ℹ (pass|fail|skipped)"
+```
+
+Line-ending note: the repo has `core.autocrlf=true`, so every blob in the index is LF, but the working-tree files differ: `serve-cards.js` and `build-site.js` are CRLF; `rules.js`, `tests/rules.test.js`, `tests/playoffs.test.js` and `site/index.html` are LF. Apply the "Replace this / With this" blocks with an editor find/replace or an editing tool that preserves each file's EXISTING line endings (do not convert any file); never rewrite a whole file through a shell pipeline. If you apply a block with a script (`indexOf` / `replace`), normalise the snippet to the target file's endings first (`.replace(/\r?\n/g, '\r\n')` for the two CRLF files only). Each quoted "Replace this" block occurs exactly once in its file unless the step says otherwise.
+
+Expected: `61c75a9 feat: manual score entry and stats editor enforce the LFA rule`; line 9 `const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')`; line 2243 `function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false) {`; the grep count is `37` (hits in rules.js, serve-cards.js, build-site.js, tests/rules.test.js, tests/playoffs.test.js, site/index.html — the exact number is not load-bearing, it just must be non-zero now and zero after step 13); `git ls-files --eol` prints `i/lf` for all six files with `w/crlf` for build-site.js and serve-cards.js and `w/lf` for the other four; `ℹ pass 18` / `ℹ fail 0` / `ℹ skipped 1`.
+
+- [ ] **Step 2: tests/rules.test.js: replace the shoot-out test with overtime tests (RED first)**
+
+In `C:\Users\talay\Labornis\LFA\tests\rules.test.js`.
+
+(a) Line 5. Replace this:
+
+```js
+const { isLegalFinal, raceScore, shootout, clockStop, CLOCK_RATE, LEGAL_SCORE_TEXT } = require('../rules')
+```
+
+With this:
+
+```js
+const { isLegalFinal, raceScore, overtime, clockStop, CLOCK_RATE, LEGAL_SCORE_TEXT, OVERTIME_SCORE_TEXT } = require('../rules')
+```
+
+(b) Lines 90-99, the whole `shootout` test. Replace this:
+
+```js
+test('shootout: always a winner, kicks differ, at least 5 rounds', () => {
+  const rnd = mulberry32(99)
+  for (let i = 0; i < 1e4; i++) {
+    const r = shootout(rnd)
+    assert.ok(r.winner === 0 || r.winner === 1)
+    assert.notStrictEqual(r.kicks[0], r.kicks[1])
+    assert.strictEqual(r.winner, r.kicks[0] > r.kicks[1] ? 0 : 1)
+    assert.ok(Math.max(r.kicks[0], r.kicks[1]) <= 5 || r.kicks[0] + r.kicks[1] >= 5)
+  }
+})
+```
+
+With this:
+
+```js
+test('isLegalFinal with { overtime: true }: one-goal margins up to 6-5 only', () => {
+  for (const [a, b] of [[6, 5], [5, 6], [1, 0], [5, 4]]) {
+    assert.strictEqual(isLegalFinal(a, b, { overtime: true }), true, `${a}-${b} overtime`)
+  }
+  for (const [a, b] of [[7, 6], [6, 4], [5, 5], [0, 0], [-1, 0], [1.5, 0.5]]) {
+    assert.strictEqual(isLegalFinal(a, b, { overtime: true }), false, `${a}-${b} overtime`)
+  }
+  assert.strictEqual(isLegalFinal(6, 5), false, '6-5 without options stays illegal (league play)')
+  assert.strictEqual(isLegalFinal(6, 5, {}), false, '6-5 with empty options stays illegal')
+  assert.strictEqual(OVERTIME_SCORE_TEXT, 'Illegal overtime score: a level game ends with the next goal (one-goal margin, at most 6-5)')
+})
+
+test('overtime: returns only 0 or 1; home scores ~pHome of the time', () => {
+  const rnd = mulberry32(99)
+  let home = 0
+  const M = 20000
+  for (let i = 0; i < M; i++) {
+    const side = overtime(0.7, rnd)
+    assert.ok(side === 0 || side === 1, `side ${side}`)
+    if (side === 0) home++
+  }
+  const rate = home / M
+  assert.ok(rate > 0.66 && rate < 0.74, `home overtime rate ${rate}`)
+})
+```
+
+(c) Lines 101-109 and lines 118 / 123 — Task 2's stored-scores audit (skipped until `data/.reset-done` exists, i.e. until Task 8). It calls two-arg `isLegalFinal` over every archived playoff score, so the first real overtime bracket archived after the reset (a 6-5 QF game, a 3-2 final) would make it fail. Make it judge each score by the object's `overtime` flag and also scan the live `schedule.playoffs`. Three replacements.
+
+Replace this:
+
+```js
+// Collect every 2-element `score` array anywhere under a value (matchResults, playoff games, SF, final).
+function collectScores(v, out) {
+  if (Array.isArray(v)) { v.forEach(x => collectScores(x, out)); return out }
+  if (v && typeof v === 'object') {
+    if (Array.isArray(v.score) && v.score.length === 2) out.push(v.score)
+    for (const k of Object.keys(v)) if (k !== 'score') collectScores(v[k], out)
+  }
+  return out
+}
+```
+
+With this:
+
+```js
+// Collect every 2-element `score` array anywhere under a value (matchResults, playoff games, SF, final),
+// paired with the object's overtime flag: a playoff game that went to sudden-death overtime (D3, Task 5b)
+// ends 6-5 / 3-2 etc., which isLegalFinal accepts only with { overtime: true }.
+function collectScores(v, out) {
+  if (Array.isArray(v)) { v.forEach(x => collectScores(x, out)); return out }
+  if (v && typeof v === 'object') {
+    if (Array.isArray(v.score) && v.score.length === 2) out.push({ score: v.score, overtime: v.overtime === true })
+    for (const k of Object.keys(v)) if (k !== 'score') collectScores(v[k], out)
+  }
+  return out
+}
+```
+
+Replace this:
+
+```js
+  for (const md of schedule.matchdays) for (const m of md.matches) if (m.status === 'completed') scores.push(m.score)
+```
+
+With this:
+
+```js
+  for (const md of schedule.matchdays) for (const m of md.matches) if (m.status === 'completed') scores.push({ score: m.score, overtime: false })
+  collectScores(schedule.playoffs || null, scores)
+```
+
+Replace this:
+
+```js
+  const bad = scores.filter(([h, a]) => !isLegalFinal(h, a))
+```
+
+With this:
+
+```js
+  const bad = scores.filter(({ score: [h, a], overtime }) => !isLegalFinal(h, a, { overtime }))
+```
+
+League matches never carry `overtime` (only playoff games do), so a 6-5 in a matchday or in `matchResults` is still flagged; a 6-5 playoff game stored with `overtime: false` is flagged too (the flag, not the score, is what the audit trusts). The test stays skipped until Task 8 writes the marker, so steps 3 and 5 below still report `skipped 1`.
+
+The `mulberry32` helper already exists at the top of the file (Task 2). Nothing else in the file changes — the six untouched tests (legal set, rejects, constants, clockStop, raceScore x2) must keep passing.
+
+Expected: File saved; the word `shootout` no longer appears in tests/rules.test.js (`grep -c shootout tests/rules.test.js` prints 0) and `grep -c 'overtime: v.overtime === true' tests/rules.test.js` prints 1; the file is 143 lines.
+
+- [ ] **Step 3: Run the rules tests and watch the two new tests fail**
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --test tests/rules.test.js 2>&1 | grep -E "^ℹ (pass|fail)|AssertionError|TypeError"
+```
+
+Expected: `ℹ pass 6` / `ℹ fail 2` with `AssertionError [ERR_ASSERTION]: 6-5 overtime` (isLegalFinal ignores the third argument today) and `TypeError: overtime is not a function` (rules.js does not export it yet). Observed exactly this in the sandbox.
+
+- [ ] **Step 4: rules.js: isLegalFinal(a, b, opts), overtime(), OVERTIME_SCORE_TEXT; delete shootout()**
+
+In `C:\Users\talay\Labornis\LFA\rules.js` (42 lines today). Two replacements.
+
+(a) Lines 4-15 — header line 4 through the end of `isLegalFinal`. Replace this:
+
+```js
+// 5-4, 6-5, 6-6 and anything above 6 are never final.
+const CLOCK_RATE = 0.05           // share of matches ended by the clock
+const LEGAL_SCORE_TEXT = 'Illegal LFA score: first to 5 (5-0..5-3), 6-4 after 4-4, 5-5 draw, or clock-ended with both <= 4'
+const randInt = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1))
+
+function isLegalFinal(a, b) {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0) return false
+  const hi = Math.max(a, b), lo = Math.min(a, b)
+  if (hi <= 4) return true                 // clock-ended
+  if (hi === 5) return lo <= 3 || lo === 5 // first-to-5 win, or 5-5 draw
+  return hi === 6 && lo === 4              // extended win
+}
+```
+
+With this:
+
+```js
+// 5-4, 6-5, 6-6 and anything above 6 are never final in league play.
+// Playoff overtime (D3): a level game (0-0..4-4 clock draw, or 5-5) plays on and the next goal
+// wins, so with { overtime: true } the legal finals are exactly the one-goal margins up to 6-5.
+const CLOCK_RATE = 0.05           // share of matches ended by the clock
+const LEGAL_SCORE_TEXT = 'Illegal LFA score: first to 5 (5-0..5-3), 6-4 after 4-4, 5-5 draw, or clock-ended with both <= 4'
+const OVERTIME_SCORE_TEXT = 'Illegal overtime score: a level game ends with the next goal (one-goal margin, at most 6-5)'
+const randInt = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1))
+
+function isLegalFinal(a, b, opts = {}) {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0) return false
+  const hi = Math.max(a, b), lo = Math.min(a, b)
+  if (opts.overtime) return hi - lo === 1 && hi <= 6   // level n-n (n <= 5) + the sudden-death goal
+  if (hi <= 4) return true                 // clock-ended
+  if (hi === 5) return lo <= 3 || lo === 5 // first-to-5 win, or 5-5 draw
+  return hi === 6 && lo === 4              // extended win
+}
+```
+
+(b) Lines 35-42 — the `shootout` function and the exports (end of file). Replace this:
+
+```js
+// Playoff tiebreak: 5 kicks each at 0.75, then sudden death. Score is kept; winner is 0 (home) or 1 (away).
+function shootout(rnd = Math.random) {
+  const k = [0, 0]; let round = 0
+  while (round < 5 || k[0] === k[1]) { for (const s of [0, 1]) if (rnd() < 0.75) k[s]++; round++ }
+  return { kicks: k, winner: k[0] > k[1] ? 0 : 1 }
+}
+
+module.exports = { isLegalFinal, raceScore, shootout, clockStop, CLOCK_RATE, LEGAL_SCORE_TEXT }
+```
+
+With this:
+
+```js
+// Playoff sudden-death overtime: index (0 home, 1 away) of the side that scores the deciding goal.
+function overtime(pHome, rnd = Math.random) { return rnd() < pHome ? 0 : 1 }
+
+module.exports = { isLegalFinal, raceScore, overtime, clockStop, CLOCK_RATE, LEGAL_SCORE_TEXT, OVERTIME_SCORE_TEXT }
+```
+
+`raceScore` and `clockStop` (lines 17-33) are untouched. Existing two-argument callers (`isLegalFinal(h, a)` in serve-cards.js `/api/simulate`, `/api/enter-score`, `/api/edit-match-stats`, and the tests) keep their behaviour because `opts` defaults to `{}`.
+
+Expected: `node --check rules.js` prints nothing (exit 0); `grep -c shootout rules.js` prints 0; the file is 42 lines.
+
+- [ ] **Step 5: Run the rules tests — GREEN**
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --check rules.js && node --test tests/rules.test.js 2>&1 | grep -E "^ℹ (pass|fail|skipped)"
+```
+
+Expected: `ℹ pass 8` / `ℹ fail 0` / `ℹ skipped 1` (the skipped one is Task 2's stored-scores test, gated on data/.reset-done until Task 8). Observed exactly this in the sandbox.
+
+- [ ] **Step 6: tests/playoffs.test.js: rewrite the tie-break assertions for overtime (RED first)**
+
+In `C:\Users\talay\Labornis\LFA\tests\playoffs.test.js`. Lines 1-31 (`require`s, `completeRegularSeason`, `post`) stay exactly as they are. Replace everything from line 32 (`function checkGame(`) to the end of the file (line 81, the closing `})` of the test).
+
+Replace this:
+
+```js
+function checkGame(g, home, away, label) {
+  assert.ok(Array.isArray(g.score) && isLegalFinal(g.score[0], g.score[1]), label + ' illegal score ' + JSON.stringify(g.score))
+  assert.ok([home, away].includes(g.winner), label + ' winner must be a participant, got ' + g.winner)
+  if (g.score[0] === g.score[1]) {
+    assert.ok(Array.isArray(g.shootout) && g.shootout.length === 2, label + ' draw needs a shootout')
+    assert.notEqual(g.shootout[0], g.shootout[1], label + ' shootout cannot tie')
+    assert.equal(g.winner, g.shootout[0] > g.shootout[1] ? home : away, label + ' winner must follow the kicks')
+    assert.equal(g.penaltyWinner, g.winner, label + ' penaltyWinner')
+  } else {
+    assert.equal(g.shootout, null, label + ' non-draw must not have a shootout')
+    assert.equal(g.penaltyWinner, null, label + ' penaltyWinner')
+    assert.equal(g.winner, g.score[0] > g.score[1] ? home : away, label + ' winner must be the higher score')
+  }
+}
+
+test('playoffs: every game is a legal final, decided by winner, draws go to penalties', async () => {
+  const srv = await startServer()
+  try {
+    completeRegularSeason(srv.dataDir)
+    let po = await post(srv.baseUrl, '/api/init-playoffs')
+    let shootouts = 0
+    // Quarterfinals: best of 3, simulate until each series has a winner
+    for (let qi = 0; qi < 4; qi++) {
+      while (!po.quarterFinals[qi].winner) po = await post(srv.baseUrl, '/api/simulate-playoff/qf/' + qi)
+      const s = po.quarterFinals[qi]
+      let hi = 0, lo = 0
+      for (const [gi, g] of s.games.entries()) {
+        checkGame(g, g.home, g.away, 'QF' + qi + ' G' + (gi + 1))
+        if (g.shootout) shootouts++
+        if (g.winner === s.higherSeed) hi++; else lo++
+      }
+      assert.ok(hi === 2 || lo === 2, 'QF' + qi + ' series must be won 2 games')
+      assert.equal(s.winner, hi === 2 ? s.higherSeed : s.lowerSeed, 'QF' + qi + ' series winner')
+      assert.equal(s.seriesScore, hi === 2 ? hi + '-' + lo : lo + '-' + hi)
+    }
+    // Semifinals + final
+    for (let si = 0; si < 2; si++) {
+      po = await post(srv.baseUrl, '/api/simulate-playoff/sf/' + si)
+      const sf = po.semiFinals[si]
+      checkGame(sf, sf.team1, sf.team2, 'SF' + si)
+      if (sf.shootout) shootouts++
+    }
+    po = await post(srv.baseUrl, '/api/simulate-playoff/final/0')
+    checkGame(po.final, po.final.team1, po.final.team2, 'Final')
+    if (po.final.shootout) shootouts++
+    assert.equal(po.champion, po.final.winner)
+    const games = po.quarterFinals.reduce((n, s) => n + s.games.length, 0) + 3
+    console.log('playoff games: ' + games + ', shootouts: ' + shootouts)
+  } finally { srv.stop() }
+})
+```
+
+With this:
+
+```js
+// A fresh bracket on the same temp copy: init-playoffs refuses while schedule.playoffs exists.
+function resetBracket(dataDir) {
+  const file = path.join(dataDir, 'schedule.json')
+  const schedule = JSON.parse(fs.readFileSync(file, 'utf8'))
+  delete schedule.playoffs
+  fs.writeFileSync(file, JSON.stringify(schedule, null, 2))
+}
+
+function checkGame(g, home, away, label) {
+  assert.equal(typeof g.overtime, 'boolean', label + ' overtime must be a boolean, got ' + g.overtime)
+  assert.ok(Array.isArray(g.score) && isLegalFinal(g.score[0], g.score[1], { overtime: g.overtime }), label + ' illegal score ' + JSON.stringify(g.score) + ' overtime=' + g.overtime)
+  const [h, a] = g.score
+  assert.notEqual(h, a, label + ' a playoff game cannot end level')
+  if (g.overtime) {
+    assert.equal(Math.abs(h - a), 1, label + ' overtime is decided by exactly one goal')
+    assert.ok(Math.max(h, a) <= 6, label + ' overtime score cannot exceed 6-5')
+  }
+  assert.ok([home, away].includes(g.winner), label + ' winner must be a participant, got ' + g.winner)
+  assert.equal(g.winner, h > a ? home : away, label + ' winner must be the higher score')
+}
+
+test('playoffs: every game is a legal final, decided by winner, level games go to sudden-death overtime', async () => {
+  const srv = await startServer()
+  try {
+    completeRegularSeason(srv.dataDir)
+    let po = await post(srv.baseUrl, '/api/init-playoffs')
+    let overtimes = 0
+    // Quarterfinals: best of 3, simulate until each series has a winner
+    for (let qi = 0; qi < 4; qi++) {
+      while (!po.quarterFinals[qi].winner) po = await post(srv.baseUrl, '/api/simulate-playoff/qf/' + qi)
+      const s = po.quarterFinals[qi]
+      let hi = 0, lo = 0
+      for (const [gi, g] of s.games.entries()) {
+        checkGame(g, g.home, g.away, 'QF' + qi + ' G' + (gi + 1))
+        if (g.overtime) overtimes++
+        if (g.winner === s.higherSeed) hi++; else lo++
+      }
+      assert.ok(hi === 2 || lo === 2, 'QF' + qi + ' series must be won 2 games')
+      assert.equal(s.winner, hi === 2 ? s.higherSeed : s.lowerSeed, 'QF' + qi + ' series winner')
+      assert.equal(s.seriesScore, hi === 2 ? hi + '-' + lo : lo + '-' + hi)
+    }
+    // Semifinals + final
+    for (let si = 0; si < 2; si++) {
+      po = await post(srv.baseUrl, '/api/simulate-playoff/sf/' + si)
+      const sf = po.semiFinals[si]
+      checkGame(sf, sf.team1, sf.team2, 'SF' + si)
+      if (sf.overtime) overtimes++
+    }
+    po = await post(srv.baseUrl, '/api/simulate-playoff/final/0')
+    checkGame(po.final, po.final.team1, po.final.team2, 'Final')
+    if (po.final.overtime) overtimes++
+    assert.equal(po.champion, po.final.winner)
+    // The shoot-out record is retired (D3). Names are split so the repo-wide grep for them stays empty.
+    const json = JSON.stringify(po)
+    for (const retired of ['shoot' + 'out', 'penalty' + 'Winner']) assert.ok(!json.includes(retired), 'playoffs still carry ' + retired)
+    for (const s of po.quarterFinals) for (const g of s.games) {
+      assert.deepEqual(Object.keys(g).sort(), ['away', 'goalEvents', 'home', 'overtime', 'playerStats', 'score', 'winner'], 'QF game shape')
+    }
+    const games = po.quarterFinals.reduce((n, s) => n + s.games.length, 0) + 3
+    console.log('playoff games: ' + games + ', overtimes: ' + overtimes)
+
+    // Keep playing fresh QF brackets until an overtime game is observed (draw rate ~13%:
+    // P(none in 60 games) < 0.03%) so the overtime branch is exercised on every run.
+    let played = 0, otGame = null
+    while (!otGame && played < 60) {
+      resetBracket(srv.dataDir)
+      po = await post(srv.baseUrl, '/api/init-playoffs')
+      for (let qi = 0; qi < 4 && !otGame && played < 60; qi++) {
+        while (!po.quarterFinals[qi].winner && !otGame && played < 60) {
+          po = await post(srv.baseUrl, '/api/simulate-playoff/qf/' + qi)
+          const s = po.quarterFinals[qi]
+          const g = s.games[s.games.length - 1]
+          played++
+          checkGame(g, g.home, g.away, 'extra QF' + qi + ' G' + s.games.length)
+          if (g.overtime) otGame = g
+        }
+      }
+    }
+    assert.ok(otGame, 'no overtime game in ' + played + ' extra QF games')
+    const [h, a] = otGame.score
+    assert.equal(Math.abs(h - a), 1)
+    assert.ok(Math.max(h, a) <= 6)
+    assert.equal(otGame.winner, h > a ? otGame.home : otGame.away)
+    const winnerGoals = (h > a ? otGame.goalEvents.home : otGame.goalEvents.away).filter(e => !e.missed)
+    assert.equal(winnerGoals.length, Math.max(h, a), 'goal events sum to the final (post-overtime) score')
+    assert.equal(winnerGoals.filter(e => e.overtime).length, 1, 'exactly one goal event is tagged overtime')
+    console.log('overtime game after ' + played + ' extra QF games: ' + JSON.stringify({ home: otGame.home, away: otGame.away, score: otGame.score, overtime: otGame.overtime, winner: otGame.winner }))
+  } finally { srv.stop() }
+})
+```
+
+Why `resetBracket`: one bracket holds only 8-12 QF games, and `/api/init-playoffs` returns 400 while `schedule.playoffs` exists; the server re-reads `schedule.json` on every request, so deleting the key in the temp copy lets the test open fresh brackets on the same server until an overtime game turns up (cap 60 games). The retired names are written as split string literals on purpose — step 13's repo-wide grep must print nothing, and a literal `'shootout'` in this test would be a false hit.
+
+Expected: File saved; `grep -c "shootout\|penaltyWinner" tests/playoffs.test.js` prints 0.
+
+- [ ] **Step 7: Run the playoffs test against the Task-5 server — RED**
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --test tests/playoffs.test.js 2>&1 | grep -E "^ℹ (pass|fail)|AssertionError"
+```
+
+Expected: `ℹ pass 0` / `ℹ fail 1` with `AssertionError [ERR_ASSERTION]: QF0 G1 overtime must be a boolean, got undefined` (Task 4's server stores shootout/penaltyWinner, never overtime). Observed exactly this in the sandbox.
+
+- [ ] **Step 8: serve-cards.js: require overtime; simulateMatchWithEngine gains opts.overtime and applies the sudden-death goal BEFORE stats/goal events**
+
+In `C:\Users\talay\Labornis\LFA\serve-cards.js`. Three replacements.
+
+(a) Line 9. Replace this:
+
+```js
+const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')
+```
+
+With this:
+
+```js
+const { isLegalFinal, raceScore, overtime, LEGAL_SCORE_TEXT } = require('./rules')
+```
+
+(b) Line 2243, the function signature. Replace this:
+
+```js
+function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false) {
+```
+
+With this:
+
+```js
+function simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false, opts = {}) {
+```
+
+(c) Lines 2265-2277, from the `raceScore` call to the start of the returned object. The order matters: the overtime goal is added to `r.score` before `g1`/`g2` are read, so `generateGoalEvents` and `genPlayerStats` run on the FINAL score and sum to it. Replace this:
+
+```js
+  const r = raceScore(p1 / (p1 + p2))
+  const [g1, g2] = r.score
+
+  const homeGoalEvents = generateGoalEvents(home, g1)
+  const awayGoalEvents = generateGoalEvents(away, g2)
+  const homeStats = genPlayerStats(home, homeGoalEvents, g1, g2)
+  const awayStats = genPlayerStats(away, awayGoalEvents, g2, g1)
+
+  return {
+    score: r.score,
+    clockEnded: r.clockEnded,
+    extended: r.extended,
+    homePlayerStats: homeStats,
+```
+
+With this:
+
+```js
+  const pHome = p1 / (p1 + p2)
+  const r = raceScore(pHome)
+  // Playoff sudden-death overtime (D3): a level game plays on, the next goal wins.
+  // Applied BEFORE the stats/goal events below so they are generated from the final score.
+  let ot = false
+  if (opts.overtime && r.score[0] === r.score[1]) { r.score[overtime(pHome)] += 1; ot = true }
+  const [g1, g2] = r.score
+
+  const homeGoalEvents = generateGoalEvents(home, g1)
+  const awayGoalEvents = generateGoalEvents(away, g2)
+  if (ot) {
+    // The last scored goal of the side that won is the overtime winner — tag it.
+    const evs = g1 > g2 ? homeGoalEvents : awayGoalEvents
+    for (let i = evs.length - 1; i >= 0; i--) if (!evs[i].missed) { evs[i].overtime = true; break }
+  }
+  const homeStats = genPlayerStats(home, homeGoalEvents, g1, g2)
+  const awayStats = genPlayerStats(away, awayGoalEvents, g2, g1)
+
+  return {
+    score: r.score,
+    clockEnded: r.clockEnded,
+    extended: r.extended,
+    overtime: ot,
+    homePlayerStats: homeStats,
+```
+
+The two lines after that (`awayPlayerStats: awayStats,` and `goalEvents: { home: homeGoalEvents, away: awayGoalEvents }`) and the closing braces are unchanged. `generateGoalEvents` pushes plain objects `{scorer, assister, penalty, missed}`, so tagging the last non-missed event with `overtime: true` is safe; `genPlayerStats` only reads `scorer`/`assister`/`missed`. The league path (`/api/simulate`) never passes `opts`, so `overtime` is `false` there and the score is untouched — Task 3's `isLegalFinal` tripwire in `/api/simulate` keeps working with two arguments.
+
+Expected: `node --check serve-cards.js` prints nothing (exit 0).
+
+- [ ] **Step 9: serve-cards.js: simPlayoffMatch requests overtime, asserts legality, decides on score; QF game stores overtime**
+
+Same file, inside the `/api/simulate-playoff/` route.
+
+(a) Lines 2513-2528, the whole helper. Replace this:
+
+```js
+    // Helper: simulate a playoff match. Score stays as played (rules.js legal);
+    // any draw (5-5 or clock) is decided by a penalty shoot-out record, never by editing the score.
+    function simPlayoffMatch(homeTeam, awayTeam, neutral) {
+      const result = simulateMatchWithEngine(homeTeam, awayTeam, undefined, neutral)
+      if (!result) return null
+      if (result.score[0] === result.score[1]) {
+        const so = shootout()
+        result.shootout = so.kicks
+        result.winner = so.winner === 0 ? homeTeam : awayTeam
+      } else {
+        result.shootout = null
+        result.winner = result.score[0] > result.score[1] ? homeTeam : awayTeam
+      }
+      result.penaltyWinner = result.shootout ? result.winner : null
+      return result
+    }
+```
+
+With this:
+
+```js
+    // Helper: simulate a playoff match. A level game (5-5 or clock draw) goes to sudden-death
+    // overtime inside simulateMatchWithEngine (D3): the next goal wins, result.overtime === true.
+    function simPlayoffMatch(homeTeam, awayTeam, neutral) {
+      const result = simulateMatchWithEngine(homeTeam, awayTeam, undefined, neutral, { overtime: true })
+      if (!result) return null
+      if (result.score[0] === result.score[1]) throw new Error('playoff game ended level')
+      if (!isLegalFinal(result.score[0], result.score[1], { overtime: result.overtime })) {
+        throw new Error('playoff simulation produced an illegal score ' + result.score.join('-') + (result.overtime ? ' (overtime)' : ''))
+      }
+      result.winner = result.score[0] > result.score[1] ? homeTeam : awayTeam
+      return result
+    }
+```
+
+Every QF/SF/Final game passes through this helper before it is stored, so the `isLegalFinal(..., { overtime })` check is the single tripwire for all three rounds (mirrors Task 3's tripwire in `/api/simulate`).
+
+(b) Lines 2541-2542, the QF game push and the comment under it. Replace this:
+
+```js
+      series.games.push({ home, away, score: result.score, shootout: result.shootout, winner: result.winner, penaltyWinner: result.penaltyWinner, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
+      // Check series result — every game has a winner (draws were settled on penalties)
+```
+
+With this:
+
+```js
+      series.games.push({ home, away, score: result.score, overtime: result.overtime, winner: result.winner, playerStats: { home: result.homePlayerStats, away: result.awayPlayerStats }, goalEvents: result.goalEvents })
+      // Check series result — every game has a winner (a level game went to overtime)
+```
+
+The series tally that follows (`for (const g of series.games) { if (g.winner === series.higherSeed) hWins++ ... }`) is Task 4's and stays exactly as it is — it decides on `g.winner`, never on the score.
+
+Expected: `node --check serve-cards.js` prints nothing (exit 0).
+
+- [ ] **Step 10: serve-cards.js: SF and Final store overtime; calculate-awards archives overtime instead of shootout**
+
+Same file. Three replacements.
+
+(a) Lines 2570-2573, in the `if (round === 'sf')` block. Replace this:
+
+```js
+      sf.score = result.score
+      sf.shootout = result.shootout
+      sf.penaltyWinner = result.penaltyWinner
+      sf.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
+```
+
+With this:
+
+```js
+      sf.score = result.score
+      sf.overtime = result.overtime
+      sf.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
+```
+
+(b) Lines 2589-2592, in the `if (round === 'final')` block. Replace this:
+
+```js
+      f.score = result.score
+      f.shootout = result.shootout
+      f.penaltyWinner = result.penaltyWinner
+      f.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
+```
+
+With this:
+
+```js
+      f.score = result.score
+      f.overtime = result.overtime
+      f.playerStats = { home: result.homePlayerStats, away: result.awayPlayerStats }
+```
+
+`sf.goalEvents = result.goalEvents` / `sf.winner = result.winner` (and the `f.` equivalents, the captain lookup, `po.champion = f.winner`) below each block are unchanged.
+
+(c) Lines 2680-2682, inside `/api/calculate-awards` where the bracket is copied into `history.json`. Replace this:
+
+```js
+        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score, shootout: g.shootout || null, winner: g.winner })), winner: qf.winner, seriesScore: qf.seriesScore })),
+        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, shootout: sf.shootout || null, winner: sf.winner, venue: sf.venue })),
+        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, shootout: schedule.playoffs.final.shootout || null, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
+```
+
+With this:
+
+```js
+        quarterFinals: schedule.playoffs.quarterFinals.map(qf => ({ higherSeed: qf.higherSeed, lowerSeed: qf.lowerSeed, seedNums: qf.seedNums, games: qf.games.map(g => ({ home: g.home, away: g.away, score: g.score, overtime: g.overtime || false, winner: g.winner })), winner: qf.winner, seriesScore: qf.seriesScore })),
+        semiFinals: schedule.playoffs.semiFinals.map(sf => ({ team1: sf.team1, team2: sf.team2, score: sf.score, overtime: sf.overtime || false, winner: sf.winner, venue: sf.venue })),
+        final: { team1: schedule.playoffs.final.team1, team2: schedule.playoffs.final.team2, score: schedule.playoffs.final.score, overtime: schedule.playoffs.final.overtime || false, winner: schedule.playoffs.final.winner, captain: schedule.playoffs.final.captain, venue: 'neutral' }
+```
+
+No other route is touched. Then confirm the retired names are gone from the server:
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --check serve-cards.js && grep -n "shootout\|penaltyWinner" serve-cards.js; echo "exit=$?"
+```
+
+Expected: `node --check` silent; the grep prints nothing and `exit=1` (no matches).
+
+- [ ] **Step 11: Run the playoffs test — GREEN, with an observed overtime game**
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --test tests/playoffs.test.js 2>&1 | grep -E "playoff games|overtime game|^ℹ (pass|fail)|AssertionError"
+```
+
+Expected: `playoff games: N, overtimes: M` (N 11-15, M typically 0-3), then `overtime game after K extra QF games: {"home":"…","away":"…","score":[6,5],"overtime":true,"winner":"…"}` (score is a one-goal margin, max 6 — e.g. [6,5], [5,6], [2,1], [1,0]; K is usually 1-20), then `ℹ pass 1` / `ℹ fail 0`. The test takes ~5-15 s. Observed in the sandbox on 5 consecutive runs: pass 1 / fail 0 every time; overtime games seen after 20 / 3 / 1 / 4 / 6 extra QF games, e.g. `{"home":"Red Digg","away":"Kvarianus Bogues","score":[6,5],"overtime":true,"winner":"Red Digg"}` and a clock-draw case `{"home":"A C Π Labornis City","away":"Concinia Girr","score":[2,1],"overtime":true,"winner":"A C Π Labornis City"}`.
+
+- [ ] **Step 12: build-site.js: pens()/.pens become ot()/.ot; six call sites updated**
+
+In `C:\Users\talay\Labornis\LFA\build-site.js`. Both edited definitions live inside backtick template literals (`CSS()` and `APP_JS()`); the new text contains no backticks or `${`, so no escaping is needed.
+
+(a) Line 200, in `CSS()`. Replace this:
+
+```css
+.pens{font-size:11px;color:var(--text2);margin-left:6px}
+```
+
+With this:
+
+```css
+.ot{font-size:11px;color:var(--text2);margin-left:6px}
+```
+
+(b) Lines 542-543, in `APP_JS()` right under `const h = (tag, cls, html) => …`. Replace this:
+
+```js
+// Penalty shoot-out suffix for any playoff game/SF/final object carrying shootout:[h,a]
+const pens = g => g && g.shootout ? '<span class="pens">(' + g.shootout[0] + '-' + g.shootout[1] + ' pens)</span>' : ''
+```
+
+With this:
+
+```js
+// Overtime suffix for any playoff game/SF/final object carrying overtime:true (sudden-death goal decided it)
+const ot = g => g && g.overtime ? '<span class="ot">(OT)</span>' : ''
+```
+
+(c) The six call sites are substrings inside longer lines — replace only the fragment, EVERY occurrence (each fragment occurs exactly twice: once in `renderPlayoffResults` (archived seasons, lines 1756 / 1764 / 1770) and once in `renderPlayoffs` (current bracket, lines 2150 / 2187 / 2218)):
+
+- Replace this fragment: `pens(g)` — With this: `ot(g)` (lines 1756 and 2150)
+- Replace this fragment: `pens(sf)` — With this: `ot(sf)` (lines 1764 and 2187)
+- Replace this fragment: `pens(f)` — With this: `ot(f)` (lines 1770 and 2218)
+
+For orientation, line 2150 reads today:
+
+```js
+        qfHtml += '<span style="margin-right:16px">G' + (gi + 1) + ': ' + (hw ? '<b>' : '') + g.home + ' ' + g.score[0] + (hw ? '</b>' : '') + '-' + (aw ? '<b>' : '') + g.score[1] + ' ' + g.away + (aw ? '</b>' : '') + pens(g) + '</span>'
+```
+
+and becomes:
+
+```js
+        qfHtml += '<span style="margin-right:16px">G' + (gi + 1) + ': ' + (hw ? '<b>' : '') + g.home + ' ' + g.score[0] + (hw ? '</b>' : '') + '-' + (aw ? '<b>' : '') + g.score[1] + ' ' + g.away + (aw ? '</b>' : '') + ot(g) + '</span>'
+```
+
+The QF bold marker `const hw = g.winner === g.home, aw = g.winner === g.away` (line 2149, Task 4) is unchanged — an overtime winner is bolded because it IS the higher score. Old archived brackets without `overtime` render unchanged (`ot()` returns `''`).
+
+Verify:
+
+```bash
+cd /c/Users/talay/Labornis/LFA && node --check build-site.js && grep -n "pens(\|shootout\|penaltyWinner" build-site.js; echo "exit=$?"; grep -c "ot(g)\|ot(sf)\|ot(f)" build-site.js
+```
+
+Expected: `node --check` silent; the first grep prints nothing with `exit=1`; the count prints `6`.
+
+- [ ] **Step 13: Rebuild the SPA, parse the embedded APP_JS, repo-wide grep, full npm test**
+
+Put the parse check in a temp file rather than a `-e` string (the Bash tool un-escapes backslashes in inline strings):
+
+```bash
+cd /c/Users/talay/Labornis/LFA
+node --check rules.js && node --check serve-cards.js && node --check build-site.js && echo CHECK-OK
+node build-site.js
+cat > /tmp/p0ot-parse.js <<'EOF'
+const fs=require('fs');const html=fs.readFileSync('site/index.html','utf8');const m=html.match(/<script>([\s\S]*)<\/script>/);new Function(m[1]);console.log('APP_JS parses', m[1].length)
+EOF
+node /tmp/p0ot-parse.js
+grep -c 'class="ot"' site/index.html
+grep -rn "shootout\|penaltyWinner\|pens(" --include=*.js --include=*.json --exclude-dir=node_modules --exclude-dir=docs . ; echo "grep exit=$?"
+npm test 2>&1 | grep -E "^ℹ (pass|fail|skipped)|overtime game"
+```
+
+Do NOT use bare `node --test` (it sweeps the vendored `engine/test/` mocha files and fails) or `node --test tests/` (invalid on Node 24); `npm test` is the scoped glob.
+
+Expected: `CHECK-OK`; `Built site/index.html (0.30 MB)`; `APP_JS parses 276945` (the byte count may differ slightly; it must parse); `1`; the repo-wide grep prints NOTHING and `grep exit=1` (site/index.html is included in the sweep and is clean because it was just rebuilt); `overtime game after K extra QF games: {…}` then `ℹ pass 19` / `ℹ fail 0` / `ℹ skipped 1` (18 from Tasks 2-5 minus the shootout test plus the two new rules tests; the playoffs test still counts as 1). Observed in the sandbox: CHECK-OK, 0.30 MB, APP_JS parses 276945, 1, empty grep exit=1, pass 19 / fail 0 / skipped 1 on four consecutive runs.
+
+- [ ] **Step 14: Commit (explicit paths only)**
+
+The tree carries unrelated modified files (`docs/…`, `package.json`, `package-lock.json`); stage only these six.
+
+```bash
+cd /c/Users/talay/Labornis/LFA
+git add rules.js tests/rules.test.js serve-cards.js build-site.js site/index.html tests/playoffs.test.js
+git status --short | grep '^[MA]'
+git commit -m "$(cat <<'EOF'
+feat: playoff ties go to sudden-death overtime (D3, replaces the shoot-out)
+
+rules.js drops shootout() for overtime(pHome) — the index of the side that scores the
+sudden-death goal — and isLegalFinal(a, b, { overtime: true }) accepts exactly the one-goal
+margins up to 6-5 (a level 0-0..4-4 clock draw or 5-5, plus the next goal); without the flag
+6-5 stays illegal in league play. simulateMatchWithEngine gains opts.overtime: a level race
+result gets the overtime goal BEFORE the player stats and goal events are generated, so they
+sum to the final score, and the deciding goal event is tagged overtime:true. simPlayoffMatch
+requests overtime, asserts isLegalFinal with the flag (tripwire), and decides winner on the
+score; QF games / SF / Final store overtime instead of shootout/penaltyWinner, and
+calculate-awards archives overtime into history.json. The bracket UI renders "(OT)" via
+ot() + .ot in place of pens() + .pens. tests/rules.test.js and tests/playoffs.test.js cover
+the new rule, the shape (no shootout/penaltyWinner keys) and force an observed overtime game.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+EOF
+)"
+git show --stat HEAD | tail -8
+git ls-files --eol rules.js serve-cards.js build-site.js tests/rules.test.js tests/playoffs.test.js site/index.html
+```
+
+Expected: On `git add`, git prints four `warning: in the working copy of '<file>', LF will be replaced by CRLF the next time Git touches it` lines naming rules.js, site/index.html, tests/playoffs.test.js and tests/rules.test.js — harmless `core.autocrlf=true` noise about the four LF working files; nothing is converted. `git status` shows exactly `M  build-site.js`, `M  rules.js`, `M  serve-cards.js`, `M  site/index.html`, `M  tests/playoffs.test.js`, `M  tests/rules.test.js` staged (the unrelated ` M docs/…`, ` M package.json`, ` M package-lock.json` keep their leading space and are NOT staged); the commit stat lists those 6 files: `6 files changed, 140 insertions(+), 79 deletions(-)` (build-site.js 18, rules.js 18, serve-cards.js 51, site/index.html 18, tests/playoffs.test.js 73, tests/rules.test.js 41). `git ls-files --eol` prints `i/lf` for all six (blobs are LF before and after, as in ROOT) with `w/crlf` for build-site.js and serve-cards.js and `w/lf` for the other four — the working-tree endings are unchanged from step 1.
+
+**What later tasks can rely on:** Consumes Task 2 (rules.js, tests/helpers/server.js startServer -> {baseUrl, dataDir, siteDir, stop}, npm test = scoped glob), Task 3 (simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral) built on raceScore; the /api/simulate isLegalFinal tripwire keeps calling isLegalFinal(h, a) with two args and is untouched), Task 4 (every playoff game object carries `winner`; the QF series tally and SF/Final decide on `winner`, never on score — KEPT), Task 5 (/api/enter-score and /api/edit-match-stats gate on two-arg isLegalFinal — untouched; 6-5 stays illegal for manual league entry). Produces: rules.js exports { isLegalFinal(a, b, opts = {}), raceScore, overtime(pHome, rnd), clockStop, CLOCK_RATE, LEGAL_SCORE_TEXT, OVERTIME_SCORE_TEXT } — `shootout` is GONE; any later task that referenced rules.shootout must use overtime. isLegalFinal(a, b, { overtime: true }) is true iff both non-negative integers, |a-b| === 1 and max <= 6; without the flag behaviour is byte-identical to Task 2. simulateMatchWithEngine(homeTeam, awayTeam, leagueData, neutral = false, opts = {}) returns { score, clockEnded, extended, overtime: bool, homePlayerStats, awayPlayerStats, goalEvents }; with opts.overtime a level raceScore result gets +1 for overtime(pHome) BEFORE goal events / player stats are generated (so they sum to the final score) and the winning side's last non-missed goal event carries overtime: true; clockEnded/extended are reported as raceScore produced them (regulation), so a clock-draw 2-2 that ends 3-2 in OT has clockEnded: true, extended: false, overtime: true. Playoff game shape (QF series.games entries): { home, away, score:[h,a], overtime: bool, winner: <team>, playerStats: {home, away}, goalEvents: {home, away} } — exactly these seven keys (asserted by the test); sf and final carry score / overtime / playerStats / goalEvents / winner; no shootout, no penaltyWinner anywhere. Every playoff game passes through simPlayoffMatch, which throws Error('playoff game ended level') on a tie and Error('playoff simulation produced an illegal score H-A …') when isLegalFinal(h, a, { overtime }) fails — the single tripwire for QF/SF/Final. calculate-awards archives overtime: (x.overtime || false) into history.json's bracket; old archived brackets without the key render unchanged. build-site.js: client helper ot(g) -> '<span class="ot">(OT)</span>' when g.overtime else '' and CSS .ot (same declarations .pens had), used at the same 6 call sites (3 renderPlayoffResults + 3 renderPlayoffs); pens()/.pens are gone. Task 8's reset and Task 6+ must not reintroduce shootout/penaltyWinner keys; the Task 2 stored-scores test (collectScores over history playoffs + the live schedule.playoffs) is rewritten in step 2(c) to judge every score by its object's `overtime` flag (`isLegalFinal(h, a, { overtime })`, league matches always false), so it stays green once Task 8 un-skips it and once real overtime brackets are archived; no later task needs to touch it. D3's "Playoff stats persisted with playoff: true but excluded from awards" is NOT in this task's scope (unchanged from Task 4: playoff playerStats sit on the bracket objects, not in matchdays, so awards do not count them). Tests: tests/playoffs.test.js adds resetBracket(dataDir) (deletes schedule.playoffs in the temp copy so init-playoffs can be re-run) — reusable by later tests that need multiple brackets.
+
+**Verified in sandbox:** Sandbox p0-ot = full copy of ROOT at 61c75a9 (Tasks 1-5 applied, branch roster-hof-stills-career-stats), node_modules included, never npm install. Baseline `npm test` before any edit: pass 18 / fail 0 / skipped 1. Read `git show 0eda496` (Task 4), `git show 96618d0 -- rules.js tests/rules.test.js` (Task 2), task-04.md, 00-header.md and spec row D3 verbatim before editing. All edits applied with the CRLF-preserving Edit tool; CR-line count == line count on every touched file before and after (rules.js 42/42, tests/rules.test.js 139/139, serve-cards.js 3615/3615, build-site.js 3517/3517, tests/playoffs.test.js 120/120). RED observed: step 2 tests vs Task-5 rules.js -> pass 6 / fail 2 (`AssertionError [ERR_ASSERTION]: 6-5 overtime`, `TypeError: overtime is not a function`); step 6 test vs Task-5 serve-cards.js (implementation stashed/checked out to HEAD~1) -> pass 0 / fail 1 `AssertionError [ERR_ASSERTION]: QF0 G1 overtime must be a boolean, got undefined`. GREEN: node --test tests/rules.test.js -> pass 8 / fail 0 / skipped 1; `node --check` clean on rules.js, serve-cards.js, build-site.js; `node build-site.js` -> `Built site/index.html (0.30 MB)`; embedded APP_JS parsed via new Function (276,945 chars); grep -c 'class="ot"' site/index.html = 1; grep -c "ot(g)\|ot(sf)\|ot(f)" build-site.js = 6. Repo-wide `grep -rn "shootout\|penaltyWinner\|pens(" --include=*.js --include=*.json --exclude-dir=node_modules --exclude-dir=docs .` -> prints nothing, exit 1 (an earlier draft of the test had the literal 'shootout' in an assertion and was the single grep hit; fixed by splitting the literals — the final grep is empty). `npm test` run 5 times after the edits: pass 19 / fail 0 / skipped 1 every time. Observed overtime games (score, overtime, winner) across runs: {"home":"Red Digg","away":"Kvarianus Bogues","score":[6,5],"overtime":true,"winner":"Red Digg"} after 20 extra QF games; {"home":"A C Π Labornis City","away":"Concinia Girr","score":[2,1],"overtime":true,"winner":"A C Π Labornis City"} after 3 (a clock-draw 1-1 -> 2-1); {"home":"O Girr","away":"O Rell","score":[6,5],"overtime":true,"winner":"O Girr"} after 1; {"home":"A C Π Labornis City","away":"Concinia Girr","score":[5,6],"overtime":true,"winner":"Concinia Girr"} after 4; {"home":"O Torn","away":"Puzi Rann","score":[1,0],"overtime":true,"winner":"O Torn"} after 6. First-bracket lines: `playoff games: 12/14/12, overtimes: 2/1/2`; the test also asserted on each OT game that the winner's non-missed goal events count equals its score and exactly one is tagged overtime:true. Committed in the sandbox as 383f75e with the exact commit message + trailer and explicit paths: `6 files changed, 140 insertions(+), 79 deletions(-)` (build-site.js 18, rules.js 18, serve-cards.js 51, site/index.html 18, tests/playoffs.test.js 73, tests/rules.test.js 41); committed blobs are CRLF in both sandbox HEAD and ROOT HEAD (consistent). `git status` in the sandbox after commit shows only the pre-existing unrelated ` M docs/…`, ` M package.json`, ` M package-lock.json`. Nothing was written to or run in ROOT; ROOT `git status` still shows only those three pre-existing modifications and HEAD 61c75a9.
+
+**Risks:**
+- The Task 2 stored-scores test (tests/rules.test.js, skipped until data/.reset-done) calls isLegalFinal(h, a) with two args over history playoffs; once a post-reset season archives a real overtime bracket it will flag 6-5 / 3-2 as illegal. Whichever task first un-skips it must pass { overtime: v.overtime } for playoff scores (collectScores would need to carry the flag). Today no stored playoff carries overtime, so nothing fails now.
+- clockEnded / extended on an overtime result describe REGULATION (as raceScore produced them): a 2-2 clock draw that ends 3-2 has clockEnded: true, overtime: true. Playoff routes do not persist clockEnded/extended (only /api/simulate does, and it never passes opts.overtime), so nothing reads the combination today — document it if a later task persists them for playoffs.
+- The test's 60-game cap relies on the ~13% draw rate of raceScore on these ratings (P(no OT in 60) < 0.03%); if Task 11 (D11 draw-rate drop) or rating changes push the draw rate much lower, raise the cap rather than weaken the assertion. Observed OT within 1-20 extra games on every run.
+- The old `gameNum >= 3` guard in the QF route remains (unreachable in practice since every game has a winner) — harmless, left alone to keep the diff to the tie-break.
+- D3's second clause (playoff stats persisted with playoff: true and excluded from awards) is out of this task's scope; playoff playerStats already live on the bracket objects and are not counted by awards, as in Task 4.
+- The serve-cards.js line numbers cited are ROOT at 61c75a9; steps 8-10 shift later lines by up to +5 as they land — anchor on the quoted text (each block occurs exactly once).
+- Git prints 'LF will be replaced by CRLF' warnings on stash/add in this repo (autocrlf=true with CRLF-stored blobs); they are noise — verify with the CR-count check rather than trusting the warning.
+
+---
 ### Task 6: CLI engine obeys rules.js and starts players in a 1-1-2-2 formation (simulate.js + scripts/measure-engine.js)
 
 **Files:**
@@ -3061,43 +3800,92 @@ A  tests/seeders.test.js
 
 ---
 
-### Task 8: Reset seasons 14 and 15 statistics (rosters and coaches intact)
+
+### Task 8 (amended): Reset seasons 14 and 15 statistics AND roll back the S15 double aging (decision D5) — rosters and coaches intact
 
 **Files:**
-- Create: `scripts/reset-s14-s15.js` (lines 1-93 (new file))
-- Create: `tests/reset.test.js` (lines 1-81 (new file))
+- Create: `scripts/s14-roster.json` (lines 1-504 (new file, copied verbatim from the scratch file; 8732 bytes; {source, players:[{name, team, ageS14}] x100}))
+- Create: `scripts/reset-s14-s15.js` (lines 1-135 (new file; adds marker gate, EXPECTED_ROLLBACKS = 98, rollbackAges(league, roster), two summary lines, second marker line))
+- Create: `tests/reset.test.js` (lines 1-127 (new file; 3 tests: reset+rollback, refused second run, dry-run))
 - Modify: `data/history.json` (lines whole file rewritten by the script (98134 -> 9497 bytes; seasons [14,15] only, all zeroed))
 - Modify: `data/schedule.json` (lines whole file rewritten by the script (280215 -> 12288 bytes; 45 pending matches))
-- Modify: `data/league.json` (lines whole file rewritten by the script (coach.career removed on 3 teams; Don's {type:'champion',season:14} achievement dropped; ~107 KB))
-- Create: `data/.reset-done` (lines 1 (ISO timestamp))
+- Modify: `data/league.json` (lines whole file rewritten by the script (107120 bytes; coach.career removed on 3 teams; Don's {type:'champion',season:14} dropped; 98 player ages decremented by 1: 85 rostered, 11 hallOfFame.players, 2 nonLfaTeams))
+- Create: `data/.reset-done` (lines 1-2 (ISO timestamp, then agesRolledBack: 98))
 - Modify: `site/index.html` (lines 1 line (the embedded const LEAGUE=... / HISTORY=... line, regenerated by build-site.js))
 - Delete: `cards/awards_season_14.html` (lines stale S14 awards page (S14 awards are now null; cards.js never deletes))
 - Delete: `cards/awards_season_15.html` (lines stale S15 awards page)
-- Modify: `cards/` (lines 126 new player/coach cards written by `node cards.js all` (players traded in since HEAD's cards were generated); existing tracked cards regenerate byte-identical)
+- Modify: `cards/` (lines 126 new player/coach cards written by `node cards.js all` (roster changed since HEAD's cards); existing tracked cards untouched)
 
-- [ ] **Step 1: Create scripts/reset-s14-s15.js**
+- [ ] **Step 1: Copy the season-14 roster list into the repo as scripts/s14-roster.json**
 
-Create the directory and the file with exactly this content. ROOT = `C:\Users\talay\Labornis\LFA`. The script reads and writes `data/` next to the repo root unless `LFA_DATA_DIR` is set (same convention as `serve-cards.js` from Task 2).
+The list of the 100 players who were on a roster in season 14 (taken from `git show 083655f:data/league.json`, the last season-14 commit) already exists as a scratch file. Copy it VERBATIM into the repo; do not edit it. ROOT = `C:\Users\talay\Labornis\LFA`.
 
 ```bash
-cd /c/Users/talay/Labornis/LFA && mkdir -p scripts tests
+cd /c/Users/talay/Labornis/LFA && mkdir -p scripts tests && cp "C:\Users\talay\AppData\Local\Temp\claude\C--whale-dashboard\9f871a6b-8712-4013-9d70-2ce739977d99\scratchpad/s14-roster.json" scripts/s14-roster.json && head -8 scripts/s14-roster.json && wc -c scripts/s14-roster.json && wc -l scripts/s14-roster.json
 ```
+
+Expected (first 8 lines, then the sizes):
+
+```
+{
+  "source": "git show 083655f:data/league.json - the last commit with currentSeason 14. Every one of these 100 players aged +2 by c3cd8c7 (first season-15 commit); coaches did not age. Roll back = age === ageS14 + 2 -> ageS14 + 1, matched on name AND age because two names (Birdlin, Crown) also belong to different, younger players today.",
+  "players": [
+    {
+      "name": "Input",
+      "team": "Concinia Girr",
+      "ageS14": 32
+    },
+8732 scripts/s14-roster.json
+504 scripts/s14-roster.json
+```
+
+Shape: `{ source: string, players: [{ name, team, ageS14 }] }`, exactly 100 entries, 100 unique names, 10 teams. Sanity-check the count and uniqueness with a temp script. Read the file with `fs` relative to the cwd - do NOT `require("./scripts/...")` from a script that lives in /tmp: Node resolves a relative `require` against the script's own directory, not the cwd, and it fails with `Cannot find module`.
+
+```bash
+cd /c/Users/talay/Labornis/LFA && printf '%s\n' 'const r=JSON.parse(require("fs").readFileSync("scripts/s14-roster.json","utf8"));console.log(r.players.length,new Set(r.players.map(p=>p.name)).size,new Set(r.players.map(p=>p.team)).size,JSON.stringify(r.players.find(p=>p.name==="Threat")))' > /tmp/roster-check.js && node /tmp/roster-check.js
+```
+
+Expected: `100 100 10 {"name":"Threat","team":"Concinia Girr","ageS14":24}`
+
+The file has LF line endings and no trailing newline; git's `core.autocrlf=true` will print `LF will be replaced by CRLF` when it is added. Ignore that, do not re-save it.
+
+Note on the numbers: spec section 2 row D5 says the 100 players are today "89 rostered, 9 in the Hall of Fame, 2 on non-LFA teams". That breakdown is prose written before the match was run. The data says 85 rostered + 11 Hall of Fame + 2 non-LFA = 98 matched, with Nigtem and Polt unmatched (see Step 2). Do NOT raise `EXPECTED_ROLLBACKS` to 100.
+
+Expected: scripts/s14-roster.json exists, 8732 bytes, 504 lines; probe prints 100 100 10 and Threat with ageS14 24
+
+- [ ] **Step 2: Create scripts/reset-s14-s15.js (zeroing + D5 age rollback + marker gate)**
+
+Create the file with exactly this content. It reads and writes `data/` next to the repo root unless `LFA_DATA_DIR` is set (same convention as `serve-cards.js` from Task 2). Compared with the original Task 8 script it adds: (1) a marker gate at the top that REFUSES (exit 1, both modes) when `data/.reset-done` already exists - a second rollback would take another year off the same 98 players, so the old "silently idempotent" behaviour is gone; (2) `EXPECTED_ROLLBACKS = 98`; (3) `rollbackAges(league, roster)` run after the league.json edits and before the asserts; (4) an assert on `changed.length`; (5) two extra summary lines; (6) a second marker line `agesRolledBack: 98`.
 
 File `C:\Users\talay\Labornis\LFA\scripts\reset-s14-s15.js`:
 
 ```js
 #!/usr/bin/env node
-// One-off reset of seasons 14 and 15 (spec section 6). Rosters, coaches, ages,
-// skills, HOF status stay; only results/stats/awards are zeroed.
+// One-off reset of seasons 14 and 15 (spec section 6, decision D5). Rosters,
+// coaches, skills, HOF status stay; results/stats/awards are zeroed and the
+// S14->S15 double aging is rolled back by one year for the 100 players who were
+// on a roster in season 14 (scripts/s14-roster.json).
 //   node scripts/reset-s14-s15.js            # writes data/*.json + data/.reset-done
 //   node scripts/reset-s14-s15.js --dry-run  # writes data/reset-preview/*.json and prints a summary
+// Refuses to run (either mode) when data/.reset-done exists: a second rollback
+// would take another year off the same players.
 const fs = require('fs')
 const path = require('path')
 const assert = require('assert')
 
+// 100 season-14 players minus Nigtem and Polt, see scripts/s14-roster.json
+// (today's Nigtem is a different, younger person; Polt's age was edited by hand).
+const EXPECTED_ROLLBACKS = 98
+
 const dataDir = process.env.LFA_DATA_DIR || path.join(__dirname, '..', 'data')
 const dryRun = process.argv.includes('--dry-run')
 const outDir = dryRun ? path.join(dataDir, 'reset-preview') : dataDir
+const marker = path.join(dataDir, '.reset-done')
+
+if (fs.existsSync(marker)) {
+  console.error(`refusing: ${marker} exists (already reset on ${fs.readFileSync(marker, 'utf8').split('\n')[0]})`)
+  process.exit(1)
+}
 
 const raw = {}
 function read(name) {
@@ -3110,13 +3898,34 @@ function write(name, obj) {
 }
 const zero = (row, keys) => { for (const k of keys) row[k] = 0 }
 
+// D5: a roster entry matches a person when name AND age === ageS14 + 2 (the
+// double-aged value); that person goes to ageS14 + 1. Searched in the teams,
+// hallOfFame.players and nonLfaTeams. Name alone is not enough: Birdlin and
+// Crown each also name a different, younger player today.
+function rollbackAges(league, roster) {
+  const people = []
+  for (const t of league.teams) for (const p of t.players) people.push({ p, where: t.name })
+  for (const p of league.hallOfFame.players) people.push({ p, where: 'hallOfFame' })
+  for (const t of league.nonLfaTeams || []) for (const p of t.players) people.push({ p, where: t.name })
+  const changed = []
+  const unmatched = []
+  for (const r of roster.players) {
+    const hit = people.find(x => x.p.name === r.name && x.p.age === r.ageS14 + 2)
+    if (!hit) { unmatched.push(r.name); continue }
+    hit.p.age = r.ageS14 + 1
+    changed.push({ name: r.name, where: hit.where, from: r.ageS14 + 2, to: r.ageS14 + 1 })
+  }
+  return { changed, unmatched }
+}
+
 const history = read('history')
 const schedule = read('schedule')
 const league = read('league')
+const roster = JSON.parse(fs.readFileSync(path.join(__dirname, 's14-roster.json'), 'utf8'))
 
 // (1) history
 const seasons = history.seasons
-const s15 = seasons.find(s => s.number === 15 && s.matchResults.length > 0) || seasons.find(s => s.number === 15) // idempotent: already-reset data has no results
+const s15 = seasons.find(s => s.number === 15 && s.matchResults.length > 0) || seasons.find(s => s.number === 15) // tolerate already-zeroed data
 const dup = seasons.find(s => s.number === 15 && s !== s15)
 if (s15.coachSeasonStats.length === 0 && dup) s15.coachSeasonStats = structuredClone(dup.coachSeasonStats)
 history.seasons = seasons.filter(s => (s.number === 14 || s.number === 15) && s !== dup)
@@ -3148,6 +3957,9 @@ for (const p of [...hof.players, ...hof.coaches]) {
   if (p.achievements) p.achievements = p.achievements.filter(a => a.season === undefined || a.season < 14)
 }
 
+// (3b) D5 age rollback
+const { changed, unmatched } = rollbackAges(league, roster)
+
 // (4) asserts
 const s14 = history.seasons.find(s => s.number === 14)
 assert.deepStrictEqual(history.seasons.map(s => s.number), [14, 15])
@@ -3162,6 +3974,8 @@ const achievements = [...hof.players, ...hof.coaches].flatMap(p => p.achievement
 assert.ok(achievements.every(a => !(a.season >= 14)), 'achievement >= 14 survived')
 assert.strictEqual(s15.coachSeasonStats.length, 10)
 assert.strictEqual(s14.coachSeasonStats.length, 10)
+assert.strictEqual(roster.players.length, 100)
+assert.strictEqual(changed.length, EXPECTED_ROLLBACKS, `age rollbacks: ${changed.length}, unmatched: ${unmatched.join(', ')}`)
 
 // (5) write
 fs.mkdirSync(outDir, { recursive: true })
@@ -3170,7 +3984,7 @@ write('schedule', schedule)
 write('league', league)
 
 // (6) marker
-if (!dryRun) fs.writeFileSync(path.join(dataDir, '.reset-done'), new Date().toISOString() + '\n')
+if (!dryRun) fs.writeFileSync(marker, `${new Date().toISOString()}\nagesRolledBack: ${changed.length}\n`)
 
 console.log(`${dryRun ? 'DRY RUN -> ' + outDir : 'RESET -> ' + dataDir}
   seasons kept: ${history.seasons.map(s => s.number).join(', ')} (currentSeason ${history.currentSeason})
@@ -3178,14 +3992,18 @@ console.log(`${dryRun ? 'DRY RUN -> ' + outDir : 'RESET -> ' + dataDir}
   coachSeasonStats rows: S14=${s14.coachSeasonStats.length} S15=${s15.coachSeasonStats.length}
   matches pending: ${matches.filter(m => m.status === 'pending').length}/${matches.length}
   coach.career removed: ${league.teams.filter(t => t.coach).length} teams checked
-  HOF achievements kept: ${achievements.length}`)
+  HOF achievements kept: ${achievements.length}
+  ages rolled back: ${changed.length}/${roster.players.length}
+  no match (left as is): ${unmatched.length} (${unmatched.join(', ') || '-'})`)
 ```
 
-Notes on the design (all verified against the real data):
-- The three data files do NOT end with a newline today (`endsWith('\n')` is false for all three), so `write()` preserves that: no trailing newline is added. The check is dynamic so it does the right thing either way.
-- `structuredClone` (Node 17+, stdlib) does the deep copy of the 10 coach rows from the duplicate season 15.
-- The `|| seasons.find(s => s.number === 15)` fallback makes the script idempotent: on already-reset data (no season with results) it still finds season 15 and the asserts still pass. Without it a second run crashes with `Cannot read properties of undefined (reading 'coachSeasonStats')` (observed).
-- One S15 coach row (`O Girr`) has `coach: ''` in the duplicate roster: that team has no coach. That is the correct roster; do not "fix" it.
+Design notes (all verified against the real data):
+- Matching rule (D5): `p.name === name AND p.age === ageS14 + 2` over `league.teams[].players`, `league.hallOfFame.players` and `league.nonLfaTeams[].players`; on a match `p.age = ageS14 + 1`. On today's data that hits exactly 98 people (85 rostered, 11 Hall of Fame, 2 non-LFA). Unmatched: Nigtem (S14 age 24; today's Nigtem is 20, a different person) and Polt (S14 age 37; today's Polt is 36, edited by hand). Birdlin and Crown each exist twice today; only the occurrence at `ageS14 + 2` changes (the 24-year-old Birdlin and the 34-year-old Crown stay). `people.find` takes the first hit; the roster has 100 unique names and no person shares both name and age with another, so first-hit is exact.
+- Coaches are not in `people`, so they never change (they did not double-age).
+- The marker gate is what guarantees idempotency now: the original script re-ran silently; this one refuses. `--dry-run` is refused too (its 98-assert would fail on rolled-back data anyway).
+- The three data files do NOT end with a newline today, so `write()` adds none (checked dynamically).
+- `structuredClone` (Node 17+, stdlib) copies the 10 coach rows from the duplicate season 15; the `|| seasons.find(...)` fallback tolerates already-zeroed history (still useful for the tests' seeded copies).
+- One S15 coach row (`O Girr`) has `coach: ''` - a coachless team; correct, do not "fix".
 
 Then:
 
@@ -3195,9 +4013,11 @@ cd /c/Users/talay/Labornis/LFA && node --check scripts/reset-s14-s15.js && echo 
 
 Expected: CHECK_OK
 
-- [ ] **Step 2: Dry-run against a fresh copy of data/ and inspect the preview**
+Expected: scripts/reset-s14-s15.js created (135 lines); node --check prints CHECK_OK
 
-Run the dry run in ROOT. It reads `data/` but writes only to `data/reset-preview/` and does NOT create `.reset-done`.
+- [ ] **Step 3: Dry-run in ROOT and inspect the preview (data untouched)**
+
+The dry run reads `data/` but writes only to `data/reset-preview/` and does NOT create `.reset-done`.
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && node scripts/reset-s14-s15.js --dry-run
@@ -3213,41 +4033,53 @@ DRY RUN -> C:\Users\talay\Labornis\LFA\data\reset-preview
   matches pending: 45/45
   coach.career removed: 15 teams checked
   HOF achievements kept: 0
+  ages rolled back: 98/100
+  no match (left as is): 2 (Nigtem, Polt)
 ```
 
 (`HOF achievements kept: 0` is right: the only achievement in league.json today is Don's `{type:'champion', season:14}`, which the reset drops.)
 
-Confirm the live files are untouched and eyeball the preview:
+Confirm the live files are untouched and eyeball the preview, including the age rollback (write the probe to a temp file):
 
 ```bash
-cd /c/Users/talay/Labornis/LFA && git status --short data && ls -la data/reset-preview && node -e '
+cd /c/Users/talay/Labornis/LFA && git status --short data && ls -la data/reset-preview && cat > /tmp/preview-check.js <<'EOF'
 const fs=require("fs");const h=JSON.parse(fs.readFileSync("data/reset-preview/history.json","utf8"));
 console.log(h.seasons.map(s=>[s.number,s.matchResults.length,s.standings.length,s.coachSeasonStats.length,s.champion]));
 console.log(JSON.stringify(h.seasons[0].coachSeasonStats[0]));
-console.log(JSON.stringify(h.seasons[1].coachSeasonStats[0]));'
+console.log(JSON.stringify(h.seasons[1].coachSeasonStats[0]));
+const P=l=>[...l.teams.flatMap(t=>t.players),...l.hallOfFame.players,...(l.nonLfaTeams||[]).flatMap(t=>t.players)];
+const a=P(JSON.parse(fs.readFileSync("data/league.json","utf8"))),b=P(JSON.parse(fs.readFileSync("data/reset-preview/league.json","utf8")));
+console.log("age sum",a.reduce((n,p)=>n+p.age,0),"->",b.reduce((n,p)=>n+p.age,0));
+for(const n of ["Threat","Birdlin","Crown","Nigtem","Polt"])console.log(n,a.filter(p=>p.name===n).map(p=>p.age),"->",b.filter(p=>p.name===n).map(p=>p.age));
+EOF
+node /tmp/preview-check.js
 ```
 
-Expected: `git status --short data` prints only `?? data/reset-preview/` (Task 1 committed the data files, so nothing shows as modified); three files `history.json` (~9.5 KB), `league.json` (~107 KB), `schedule.json` (~12 KB); then:
+Expected: `git status --short data` prints only `?? data/reset-preview/`; three files `history.json` (9497 B), `league.json` (107120 B - same size as before: ages are all two digits), `schedule.json` (12288 B); then:
 
 ```
 [ [ 14, 0, 10, 10, null ], [ 15, 0, 10, 10, null ] ]
 {"team":"Concinia Girr","coach":"Jorn","style":"balanced","rating":"87","played":0,"won":0,"drawn":0,"lost":0,"points":0}
 {"team":"Concinia Girr","coach":"Jorn","style":"defensive","rating":"87","played":0,"won":0,"drawn":0,"lost":0,"points":0}
+age sum 4122 -> 4024
+Threat [ 26 ] -> [ 25 ]
+Birdlin [ 24, 34 ] -> [ 24, 33 ]
+Crown [ 34, 40 ] -> [ 34, 39 ]
+Nigtem [ 20 ] -> [ 20 ]
+Polt [ 36 ] -> [ 36 ]
 ```
 
-Remove the preview so it does not get committed:
+4122 - 4024 = 98 = one year off exactly 98 people. Remove the preview so it does not get committed:
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && rm -rf data/reset-preview
 ```
 
-Observed in the sandbox (fresh copy of ROOT data): exactly the summary above; `git status` showed data files unchanged after the dry run; preview file sizes 9497 / 107120 / 12288 bytes.
+Expected: Summary ends with 'ages rolled back: 98/100' and 'no match (left as is): 2 (Nigtem, Polt)'; live data unchanged; preview age sum 4122 -> 4024; Threat 26->25, Birdlin [24,34]->[24,33], Crown [34,40]->[34,39], Nigtem and Polt unchanged
 
-Expected: Summary shows seasons 14, 15; 20 standings rows; S14=10 S15=10 coach rows; 45/45 pending; 0 achievements kept. Live data files unchanged.
+- [ ] **Step 4: Write tests/reset.test.js and run it (green on pre-reset data)**
 
-- [ ] **Step 3: Write tests/reset.test.js and run it (green before the real reset)**
-
-The test copies `data/` to a temp dir, runs the script there via `LFA_DATA_DIR`, reloads the three files and re-checks every assert from spec section 6 plus "rosters untouched". A second test proves `--dry-run` leaves the data byte-identical. Both tests skip themselves if the script is ever deleted (spec step 8 allows that).
+Three tests. Each copies `data/` to a temp dir and runs the script there via `LFA_DATA_DIR`. Because the repo's `data/` will be post-reset once this task lands (marker present, ages already rolled back), `freshData()` re-creates the pre-reset input when it sees the marker: it drops the marker and re-ages the 98 rolled-back players (name AND `age === ageS14 + 1`, the exact inverse of the script's rule - unambiguous for the same reason: the other Birdlin/Crown/Nigtem/Polt are not at `ageS14 + 1`). On pre-reset data (now, before Step 5) it copies as-is. The tests self-skip if the script is ever deleted. The unmatched names are asserted from the script's stdout (`no match (left as is): 2 (Nigtem, Polt)`) - the simplest design; no extra summary file.
 
 File `C:\Users\talay\Labornis\LFA\tests\reset.test.js`:
 
@@ -3257,24 +4089,40 @@ const assert = require('node:assert')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
-const { execFileSync } = require('child_process')
+const { execFileSync, spawnSync } = require('child_process')
 
 const ROOT = path.join(__dirname, '..')
 const SCRIPT = path.join(ROOT, 'scripts', 'reset-s14-s15.js')
+const ROSTER = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 's14-roster.json'), 'utf8'))
 const load = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'))
+// every person the D5 rollback searches: rostered, Hall of Fame, non-LFA
+const people = league => [...league.teams.flatMap(t => t.players), ...league.hallOfFame.players, ...(league.nonLfaTeams || []).flatMap(t => t.players)]
+const ageSum = league => people(league).reduce((n, p) => n + p.age, 0)
 
+// A temp copy of data/ in the PRE-reset state. Once the reset has landed in the
+// repo, data/ carries the marker and the rolled-back ages, so the copy drops the
+// marker and re-ages the 98 rolled-back players (name AND age === ageS14 + 1)
+// back to ageS14 + 2 - the exact inverse of the script's matching rule.
 function freshData() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lfa-reset-'))
   fs.cpSync(path.join(ROOT, 'data'), dir, { recursive: true })
-  fs.rmSync(path.join(dir, '.reset-done'), { force: true })
+  const marker = path.join(dir, '.reset-done')
+  if (fs.existsSync(marker)) {
+    fs.rmSync(marker)
+    const league = load(dir, 'league.json')
+    for (const r of ROSTER.players) for (const p of people(league)) if (p.name === r.name && p.age === r.ageS14 + 1) p.age = r.ageS14 + 2
+    fs.writeFileSync(path.join(dir, 'league.json'), JSON.stringify(league, null, 2))
+  }
   return dir
 }
 
-test('reset-s14-s15 zeroes both seasons and leaves rosters intact', { skip: !fs.existsSync(SCRIPT) && 'script deleted after use' }, () => {
+test('reset-s14-s15 zeroes both seasons, rolls back the S15 double aging and leaves rosters intact', { skip: !fs.existsSync(SCRIPT) && 'script deleted after use' }, () => {
   const dir = freshData()
   const before = load(dir, 'league.json')
   const out = execFileSync(process.execPath, [SCRIPT], { env: { ...process.env, LFA_DATA_DIR: dir }, encoding: 'utf8' })
   assert.match(out, /matches pending: 45\/45/)
+  assert.match(out, /ages rolled back: 98\/100/)
+  assert.match(out, /no match \(left as is\): 2 \(Nigtem, Polt\)/)
 
   const history = load(dir, 'history.json')
   assert.deepStrictEqual(history.seasons.map(s => s.number), [14, 15])
@@ -3308,16 +4156,44 @@ test('reset-s14-s15 zeroes both seasons and leaves rosters intact', { skip: !fs.
 
   const league = load(dir, 'league.json')
   assert.strictEqual(league.teams.length, before.teams.length)
+  const strip = ps => ps.map(({ age, ...rest }) => rest)
   league.teams.forEach((t, i) => {
-    assert.deepStrictEqual(t.players, before.teams[i].players, `roster changed: ${t.name}`)
+    assert.deepStrictEqual(strip(t.players), strip(before.teams[i].players), `roster changed: ${t.name}`)
     if (t.coach) assert.strictEqual(t.coach.career, undefined)
+    const { career, ...coachSansCareer } = before.teams[i].coach || {}
+    if (t.coach) assert.deepStrictEqual(t.coach, coachSansCareer, `coach changed (age or otherwise): ${t.name}`)
   })
   const hof = league.hallOfFame
   assert.strictEqual(hof.players.length, before.hallOfFame.players.length)
   assert.strictEqual(hof.coaches.length, before.hallOfFame.coaches.length)
   for (const p of [...hof.players, ...hof.coaches]) for (const a of p.achievements || []) assert.ok(!(a.season >= 14))
 
-  assert.match(fs.readFileSync(path.join(dir, '.reset-done'), 'utf8'), /^\d{4}-\d{2}-\d{2}T/)
+  // D5: exactly 98 people lost exactly one year; nobody else moved
+  assert.strictEqual(ageSum(before) - ageSum(league), 98)
+  const ages = (l, name) => people(l).filter(p => p.name === name).map(p => p.age).sort()
+  assert.deepStrictEqual(ages(league, 'Birdlin'), [24, 33], 'the 24-year-old Birdlin stays; the S14 Birdlin (32) goes 34 -> 33')
+  assert.deepStrictEqual(ages(league, 'Crown'), [34, 39], 'the 34-year-old Crown stays; the S14 Crown (38) goes 40 -> 39')
+  assert.deepStrictEqual(ages(league, 'Nigtem'), ages(before, 'Nigtem'), 'unmatched: today\'s Nigtem is a different person')
+  assert.deepStrictEqual(ages(league, 'Polt'), ages(before, 'Polt'), 'unmatched: Polt was edited by hand')
+  const threat = ROSTER.players.find(r => r.name === 'Threat')
+  assert.deepStrictEqual(ages(league, 'Threat'), [threat.ageS14 + 1])
+
+  assert.match(fs.readFileSync(path.join(dir, '.reset-done'), 'utf8'), /^\d{4}-\d{2}-\d{2}T[^\n]*\nagesRolledBack: 98\n$/)
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
+test('reset-s14-s15 refuses a second run (marker gate)', { skip: !fs.existsSync(SCRIPT) && 'script deleted after use' }, () => {
+  const dir = freshData()
+  execFileSync(process.execPath, [SCRIPT], { env: { ...process.env, LFA_DATA_DIR: dir }, encoding: 'utf8' })
+  const once = ['history', 'schedule', 'league'].map(n => fs.readFileSync(path.join(dir, n + '.json'), 'utf8'))
+  for (const args of [[SCRIPT], [SCRIPT, '--dry-run']]) {
+    const r = spawnSync(process.execPath, args, { env: { ...process.env, LFA_DATA_DIR: dir }, encoding: 'utf8' })
+    assert.strictEqual(r.status, 1)
+    assert.match(r.stderr, /^refusing: .*\.reset-done exists/)
+  }
+  const twice = ['history', 'schedule', 'league'].map(n => fs.readFileSync(path.join(dir, n + '.json'), 'utf8'))
+  assert.deepStrictEqual(twice, once)
+  assert.ok(!fs.existsSync(path.join(dir, 'reset-preview')))
   fs.rmSync(dir, { recursive: true, force: true })
 })
 
@@ -3326,37 +4202,40 @@ test('reset-s14-s15 --dry-run leaves data untouched and writes reset-preview', {
   const before = ['history', 'schedule', 'league'].map(n => fs.readFileSync(path.join(dir, n + '.json'), 'utf8'))
   const out = execFileSync(process.execPath, [SCRIPT, '--dry-run'], { env: { ...process.env, LFA_DATA_DIR: dir }, encoding: 'utf8' })
   assert.match(out, /^DRY RUN/)
+  assert.match(out, /ages rolled back: 98\/100\n  no match \(left as is\): 2 \(Nigtem, Polt\)/)
   const after = ['history', 'schedule', 'league'].map(n => fs.readFileSync(path.join(dir, n + '.json'), 'utf8'))
   assert.deepStrictEqual(after, before)
   assert.ok(!fs.existsSync(path.join(dir, '.reset-done')))
   const preview = load(path.join(dir, 'reset-preview'), 'history.json')
   assert.deepStrictEqual(preview.seasons.map(s => s.number), [14, 15])
+  assert.strictEqual(ageSum(load(dir, 'league.json')) - ageSum(load(path.join(dir, 'reset-preview'), 'league.json')), 98)
   fs.rmSync(dir, { recursive: true, force: true })
 })
 ```
 
-Run it:
+What the D5 assertions cover: the age sum across teams + hallOfFame.players + nonLfaTeams drops by exactly 98; the 24-year-old Birdlin and the 34-year-old Crown are unchanged (their namesakes go 34->33 and 40->39); Threat (ageS14 24, read from the JSON) is now 25; the script reports unmatched Nigtem and Polt and their ages are unchanged; coaches are byte-identical minus `career`; the marker's second line is `agesRolledBack: 98`.
+
+Run it (repo data is still PRE-reset at this point, so `freshData()` copies as-is):
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && node --test --test-reporter=tap tests/reset.test.js 2>&1 | grep -E "^(ok|not ok|# (pass|fail))"
 ```
 
-Observed in the sandbox on a fresh copy of ROOT data AND again on already-reset data (idempotency):
+Expected:
 
 ```
-ok 1 - reset-s14-s15 zeroes both seasons and leaves rosters intact
-ok 2 - reset-s14-s15 --dry-run leaves data untouched and writes reset-preview
-# pass 2
+ok 1 - reset-s14-s15 zeroes both seasons, rolls back the S15 double aging and leaves rosters intact
+ok 2 - reset-s14-s15 refuses a second run (marker gate)
+ok 3 - reset-s14-s15 --dry-run leaves data untouched and writes reset-preview
+# pass 3
 # fail 0
 ```
 
-Note: an earlier draft asserted `r.coach` truthy and failed on `{"team":"O Girr","coach":"",...}` (a coachless team) - hence `typeof r.coach === 'string'`.
+Expected: ok 1, ok 2, ok 3, # pass 3, # fail 0 on pre-reset data
 
-Expected: ok 1, ok 2, # pass 2, # fail 0
+- [ ] **Step 5: Run the reset for real in ROOT, then prove a second run is refused**
 
-- [ ] **Step 4: Run the reset for real in ROOT**
-
-This rewrites `data/history.json`, `data/schedule.json`, `data/league.json` in place and writes `data/.reset-done`. Task 1 already committed the pre-reset state and made `data.bak-2026-09-05`, so this is revertable with `git checkout -- data/`.
+This rewrites `data/history.json`, `data/schedule.json`, `data/league.json` in place and writes `data/.reset-done`. Task 1 committed the pre-reset state (`6cb3ed6`) and made `data.bak-2026-09-05`, so this is revertable with `git checkout -- data/ && rm data/.reset-done`.
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && node scripts/reset-s14-s15.js && cat data/.reset-done && wc -c data/history.json data/schedule.json data/league.json
@@ -3372,27 +4251,55 @@ RESET -> C:\Users\talay\Labornis\LFA\data
   matches pending: 45/45
   coach.career removed: 15 teams checked
   HOF achievements kept: 0
-2026-09-03T21:07:26.358Z          <- your timestamp
+  ages rolled back: 98/100
+  no match (left as is): 2 (Nigtem, Polt)
+2026-09-09T02:16:05.438Z          <- your timestamp
+agesRolledBack: 98
   9497 data/history.json
  12288 data/schedule.json
 107120 data/league.json
 ```
 
-(Sandbox observed exactly these byte counts; league.json shrinks by 321 bytes = the three `coach.career` blobs + Don's achievement.)
-
-Quick independent re-check of the written files (not the in-memory objects):
+Independent re-check of the WRITTEN files (not the in-memory objects):
 
 ```bash
-cd /c/Users/talay/Labornis/LFA && node -e '
+cd /c/Users/talay/Labornis/LFA && cat > /tmp/reset-check.js <<'EOF'
 const fs=require("fs"),h=JSON.parse(fs.readFileSync("data/history.json","utf8")),s=JSON.parse(fs.readFileSync("data/schedule.json","utf8")),l=JSON.parse(fs.readFileSync("data/league.json","utf8"));
-console.log("seasons",h.seasons.map(x=>x.number),"pending",s.matchdays.flatMap(m=>m.matches).filter(m=>m.status==="pending").length,"career",l.teams.filter(t=>t.coach&&t.coach.career).length,"ach>=14",[...l.hallOfFame.players,...l.hallOfFame.coaches].flatMap(p=>p.achievements||[]).filter(a=>a.season>=14).length)'
+const P=[...l.teams.flatMap(t=>t.players),...l.hallOfFame.players,...(l.nonLfaTeams||[]).flatMap(t=>t.players)];
+console.log("seasons",h.seasons.map(x=>x.number),"pending",s.matchdays.flatMap(m=>m.matches).filter(m=>m.status==="pending").length,"career",l.teams.filter(t=>t.coach&&t.coach.career).length,"ach>=14",[...l.hallOfFame.players,...l.hallOfFame.coaches].flatMap(p=>p.achievements||[]).filter(a=>a.season>=14).length,"ageSum",P.reduce((n,p)=>n+p.age,0),"Birdlin",P.filter(p=>p.name==="Birdlin").map(p=>p.age),"Crown",P.filter(p=>p.name==="Crown").map(p=>p.age),"Threat",P.filter(p=>p.name==="Threat").map(p=>p.age))
+EOF
+node /tmp/reset-check.js
 ```
 
-Expected: seasons [ 14, 15 ] pending 45 career 0 ach>=14 0
+Expected: `seasons [ 14, 15 ] pending 45 career 0 ach>=14 0 ageSum 4024 Birdlin [ 24, 33 ] Crown [ 34, 39 ] Threat [ 25 ]`
 
-- [ ] **Step 5: Rebuild the SPA and the cards; drop the two stale awards pages**
+Idempotency is now guaranteed by the marker gate: run it again (both modes) and watch it refuse without touching anything.
 
-`build-site.js` embeds `league.json` + `history.json` into `site/index.html` (lines 9-10, 42). `cards.js all` regenerates player/coach cards for the CURRENT roster from `league.json` + `history.json`, plus an awards page only for seasons with `awards` set. It never deletes files, so the S14/S15 awards pages generated before the reset stay behind and must be removed by hand.
+```bash
+cd /c/Users/talay/Labornis/LFA && node scripts/reset-s14-s15.js; echo "exit=$?"; node scripts/reset-s14-s15.js --dry-run; echo "exit=$?"; ls data | grep -c reset-preview; git status --short data
+```
+
+Expected:
+
+```
+refusing: C:\Users\talay\Labornis\LFA\data\.reset-done exists (already reset on 2026-09-09T02:16:05.438Z)
+exit=1
+refusing: C:\Users\talay\Labornis\LFA\data\.reset-done exists (already reset on 2026-09-09T02:16:05.438Z)
+exit=1
+0
+ M data/history.json
+ M data/league.json
+ M data/schedule.json
+?? data/.reset-done
+```
+
+(`0` = no `reset-preview/` was created by the refused dry-run.)
+
+Expected: RESET summary with 'ages rolled back: 98/100'; marker has 2 lines; byte counts 9497 / 12288 / 107120; re-check prints ageSum 4024, Birdlin [24,33], Crown [34,39], Threat [25]; both re-runs print 'refusing: ... .reset-done exists' with exit=1 and no reset-preview
+
+- [ ] **Step 6: Rebuild the SPA and the cards; drop the two stale awards pages**
+
+`build-site.js` embeds `league.json` + `history.json` into `site/index.html`. `cards.js all` regenerates player/coach cards for the CURRENT roster from `league.json` + `history.json`, plus an awards page only for seasons with `awards` set. It never deletes files, so the S14/S15 awards pages generated before the reset stay behind and must be removed by hand.
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && node build-site.js && node cards.js all
@@ -3405,7 +4312,7 @@ Built site/index.html (0.27 MB)
   Generated 127 cards in C:\Users\talay\Labornis\LFA\cards
 ```
 
-(127 = 112 rostered players + 15 coaches + 0 awards pages. cards.js handled the zeroed data without changes: empty `playerSeasonStats` -> no season rows; `coachSeasonStats.played === 0` rows are skipped by its own `cs.played > 0` guard at line 620; `awards === null` -> no awards page. No fix needed. Two teams have `coach.name === ''`, so cards.js line 709 writes both of them to `cards/coach_.html` - a pre-existing cards.js quirk, out of scope here; it is why 127 generated cards become 126 new files.)
+(127 = 112 rostered players + 15 coaches + 0 awards pages. cards.js handles the zeroed data without changes: empty `playerSeasonStats` -> no season rows; `coachSeasonStats.played === 0` rows are skipped by its own `cs.played > 0` guard; `awards === null` -> no awards page. Two teams have `coach.name === ''`, so cards.js writes both to `cards/coach_.html` - a pre-existing quirk, out of scope; it is why 127 generated cards become 126 new files. The rolled-back ages show on the player cards as a side effect - that is the point of D5.)
 
 Verify the diff shape, then remove the stale awards pages:
 
@@ -3413,89 +4320,94 @@ Verify the diff shape, then remove the stale awards pages:
 cd /c/Users/talay/Labornis/LFA && git diff --numstat -- site/index.html && git status --short cards | grep -vc '^??' ; git status --short cards | grep -c '^??' ; grep -c 'Season 14 Champion' cards/awards_season_14.html
 ```
 
-Expected: `1\t1\tsite/index.html` (only the embedded data line changed); `0` tracked cards modified (the 147 cards tracked at HEAD belong to an OLDER roster - coach_ronaldinho.html etc. - so `cards.js all` never rewrites them; they stay stale-but-untouched); `126` new untracked cards for the current roster; `1` (the S14 page still shows the pre-reset champion -> stale).
+Expected: `1\t1\tsite/index.html` (only the embedded data line changed); `0` tracked cards modified (the 147 cards tracked at HEAD belong to an OLDER roster and are never rewritten); `126` new untracked cards; `1` (the S14 page still shows the pre-reset champion -> stale).
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && git rm -q cards/awards_season_14.html cards/awards_season_15.html && ls cards | grep -c awards_season
 ```
 
-Expected: `13` (awards_season_1..13 remain; they belong to the archived seasons in `history-archive-s1-s13.json` and are out of scope).
+Expected: `13` (awards_season_1..13 remain; they belong to the archived seasons and are out of scope).
 
-Ignore the `LF will be replaced by CRLF` warnings git prints on Windows - do not normalise line endings in this commit (Task 1 rule).
-
-Observed in the verification sandbox: `Built site/index.html (0.27 MB)`, `Generated 127 cards`, numstat `1 1 site/index.html`, `0` / `126` / `1`, then `13` after the `git rm`.
+Ignore the `LF will be replaced by CRLF` warnings git prints on Windows - do not normalise line endings in this commit.
 
 Expected: Built site/index.html (0.27 MB); Generated 127 cards; site diff 1/1 line; 0 tracked cards modified, 126 new; awards_season_14/15 removed (13 awards pages left)
 
-- [ ] **Step 6: Run the test suite (scoped to tests/)**
+- [ ] **Step 7: Run the test suite on the now-reset tree**
 
-The reset test now runs against already-reset data (idempotent path) and Task 2's data-integrity test activates because `data/.reset-done` exists.
+`freshData()` now sees the marker in `data/` and re-ages the 98 players before each run, so the reset tests stay green on post-reset data; Task 2's data-integrity test (`every stored score in data/ passes isLegalFinal`) activates because `data/.reset-done` exists.
 
 ```bash
-cd /c/Users/talay/Labornis/LFA && node --test --test-reporter=tap tests/*.test.js 2>&1 | grep -E "^(ok|not ok|# (pass|fail))"
+cd /c/Users/talay/Labornis/LFA && node --test --test-reporter=tap tests/reset.test.js 2>&1 | grep -E "^(ok|not ok|# (pass|fail))" && npm test 2>&1 | grep -E "^(ℹ (tests|pass|fail|skipped)|✖)"
 ```
 
-Expected: every line `ok`, including
+Expected:
 
 ```
-ok N - reset-s14-s15 zeroes both seasons and leaves rosters intact
-ok N - reset-s14-s15 --dry-run leaves data untouched and writes reset-preview
+ok 1 - reset-s14-s15 zeroes both seasons, rolls back the S15 double aging and leaves rosters intact
+ok 2 - reset-s14-s15 refuses a second run (marker gate)
+ok 3 - reset-s14-s15 --dry-run leaves data untouched and writes reset-preview
+# pass 3
 # fail 0
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0
+ℹ skipped 0
 ```
 
-Observed in the verification sandbox on the already-reset tree: `ok 1`, `ok 2`, `# pass 2`, `# fail 0`.
+(`npm test` = `node --test "tests/**/*.test.js"` - the scoped glob from Task 2's package.json; 23 = the 20 tests on the tree after Task 5b (19 passing + Task 2's stored-scores audit, un-skipped now that the marker exists and now judging playoff scores by their `overtime` flag) + these 3. The exact total drifts if Tasks 6-7 landed first; the gate is `fail 0` and `skipped 0`. Never run bare `node --test` - it sweeps the vendored `engine/test/` mocha files and fails on its own.)
 
-Why the glob and not bare `npm test`: a bare `node --test` (Task 2's `"test"` script) also matches Node's default pattern `**/test/**/*.js`, which pulls in the pre-existing mocha/chai files `engine/test/test.js` and `engine/test/teamInitiation.js` (mocha/chai are not installed). That fails in ROOT today, before any task landed (`✖ engine\test\test.js 'test failed'`). If `npm test` is red ONLY because of `engine/test/*.js`, that is pre-existing and NOT part of this task - do not touch `engine/` or `package.json` in this commit; the scoped run above is the gate for Task 8.
+Expected: reset.test.js: 3 pass / 0 fail; npm test: fail 0, skipped 0 (23 pass at the Task-5b state; more once Tasks 6-7 land first)
 
-Expected: # fail 0 for tests/*.test.js (reset.test.js: 2 pass)
-
-- [ ] **Step 7: Commit (explicit paths only)**
+- [ ] **Step 8: Commit (explicit paths only)**
 
 ```bash
 cd /c/Users/talay/Labornis/LFA && [ "$(pwd)" = /c/Users/talay/Labornis/LFA ] || exit 9
 test ! -d data/reset-preview || rm -rf data/reset-preview
-git add data/history.json data/league.json data/schedule.json data/.reset-done site/index.html cards/ scripts/reset-s14-s15.js tests/reset.test.js
-git commit -m "feat: reset seasons 14 and 15 statistics (rosters and coaches intact)
+git add data/history.json data/league.json data/schedule.json data/.reset-done site/index.html cards/ scripts/reset-s14-s15.js scripts/s14-roster.json tests/reset.test.js
+git commit -m "feat: reset seasons 14 and 15 statistics and roll back the S15 double aging (rosters and coaches intact)
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
-git show --stat HEAD | tail -6
+git show --stat HEAD | tail -8
 ```
 
-Expected tail (verification sandbox observed exactly this; line counts will match):
+Expected tail (sandbox observed exactly this):
 
 ```
- data/league.json                                |    19 +-
+ data/history.json                               |  4485 +--------
+ data/league.json                                |   215 +-
  data/schedule.json                              | 10535 +---------------------
- scripts/reset-s14-s15.js                        |    93 +
+ scripts/reset-s14-s15.js                        |   135 +
+ scripts/s14-roster.json                         |   505 ++
  site/index.html                                 |     2 +-
- tests/reset.test.js                             |    81 +
- 133 files changed, 39843 insertions(+), 14889 deletions(-)
+ tests/reset.test.js                             |   127 +
+ 134 files changed, 40535 insertions(+), 14987 deletions(-)
 ```
 
-133 = 3 data files + `data/.reset-done` + `site/index.html` + script + test + 126 `cards/` lines. Git's rename detection reports the two deleted awards pages as renames onto two of the new cards (`cards/{awards_season_14.html => coach_.html}`, `cards/{awards_season_15.html => coach_rod.html}`) - that is cosmetic; `git show --stat=200 HEAD | grep -c '^ cards/'` prints `126`. `data/history.json` appears with `4485 +--------` because Task 1 committed its pre-reset state.
+134 = 3 data files + `data/.reset-done` + `site/index.html` + script + roster JSON + test + 126 `cards/` lines. `data/league.json` is `215 +-` (was 19 in the un-amended task): 98 age lines changed on top of the 3 `coach.career` blobs and Don's achievement. Git's rename detection reports the two deleted awards pages as renames onto two of the new cards (`cards/{awards_season_14.html => coach_.html}`, `cards/{awards_season_15.html => coach_rod.html}`) - cosmetic; `git show --stat=200 HEAD | grep -c '^ cards/'` prints `126`.
 
-Afterwards `git status --short | grep -E '^.. (data|site|cards|scripts|tests)/'` must print nothing (the pre-existing untracked `test-output.txt` / `~LFA.DDF` at the repo root are not ours and stay untracked).
+Afterwards `git status --short | grep -E '^.. (data|site|cards|scripts|tests)/'` must print nothing. The pre-existing uncommitted edits to `package.json` / `package-lock.json` / the spec file in ROOT are NOT part of this commit - leave them unstaged.
 
-Expected: One commit, 133 files changed; git status clean for data/ site/ cards/ scripts/ tests/
+Expected: One commit, 134 files changed; git status clean for data/ site/ cards/ scripts/ tests/
 
-**What later tasks can rely on:** Honours the shared contract: dataDir = process.env.LFA_DATA_DIR || path.join(__dirname,'..','data') (same env name as serve-cards.js from Task 2); match objects reset to exactly {status:'pending', score:null, method:null, playerStats:null, playerGrades:null, goalEvents:null} with Task 3's clockEnded/extended deleted; writeJSON is not used (script is standalone, plain fs.writeFileSync into the same dir; atomicity is irrelevant for a one-shot CLI); marker file <dataDir>/.reset-done holds an ISO timestamp so Task 2's data-integrity test gates on it. Deviations/additions: (a) the script is idempotent (falls back to any season 15 when none has results) so re-running or testing against already-reset data does not crash - the test suite would otherwise go red the moment the reset commit lands; (b) the two stale cards/awards_season_14.html and awards_season_15.html are git rm'd because cards.js never deletes and they would show the pre-reset S14 champion; (c) trailing newline: all three data files end WITHOUT a newline today, so none is added (checked dynamically). Not done: spec step 8 says 'delete the script' - the task brief says commit it, so it is committed; the test self-skips if it is deleted later. Task 9 must still hide 0-played seasons in the UI loops.
+**What later tasks can rely on:** Honours the shared contract: dataDir = process.env.LFA_DATA_DIR || path.join(__dirname,'..','data') (same env name as serve-cards.js from Task 2); match objects reset to exactly {status:'pending', score:null, method:null, playerStats:null, playerGrades:null, goalEvents:null} with Task 3's clockEnded/extended deleted; marker file <dataDir>/.reset-done now holds TWO lines - an ISO timestamp, then `agesRolledBack: 98` - and Task 2's rules.test.js only checks existence, so it still gates correctly. D5 additions: scripts/s14-roster.json is the verbatim name list from 083655f (100 entries, committed); rollbackAges(league, roster) matches name AND age === ageS14 + 2 across teams / hallOfFame.players / nonLfaTeams and sets ageS14 + 1; EXPECTED_ROLLBACKS = 98 is asserted (Nigtem and Polt unmatched, printed under 'no match (left as is)'); coaches are never in the search set. BEHAVIOUR CHANGE vs the un-amended Task 8: the script is no longer silently re-runnable - it REFUSES (exit 1, both modes) when .reset-done exists, because a second rollback would take another year off; the tests recreate the pre-reset input themselves (freshData() drops the marker and re-ages the 98 players by the inverse rule when the repo data is already reset), so no pre-reset fixture is committed. Unmatched names are asserted from the script's stdout - no summary file, no module export. Later tasks: Task 9 must still hide 0-played seasons in the UI; any age-dependent UI now shows the rolled-back ages (that is D5's intent). The S14-internal +4 aging noted in D5 is reported, not corrected - out of scope.
 
-**Verified in sandbox:** Sandbox = full copy of ROOT at scratchpad/p0-reset (plus a second data-only fresh copy p0-reset-fresh). Verified: node --check OK; --dry-run on fresh ROOT data printed 'seasons kept: 14, 15 (currentSeason 15) / standings rows zeroed: 20 / coachSeasonStats rows: S14=10 S15=10 / matches pending: 45/45 / coach.career removed: 15 teams checked / HOF achievements kept: 0', wrote reset-preview/{history 9497 B, league 107120 B, schedule 12288 B} and left data/*.json unchanged; real run wrote the same and .reset-done '2026-09-03T21:07:26.358Z'; re-read files: seasons [14,15], 45 pending, 0 coach.career, S14/S15 coachSeasonStats[0] zeroed with team/coach/style/rating kept, no trailing newline preserved; node build-site.js -> 'Built site/index.html (0.27 MB)' with a 1-line diff; node cards.js all -> 'Generated 127 cards' with 0 tracked cards modified and 126 new; tests/reset.test.js: 2 pass on fresh data AND 2 pass on already-reset data (after adding the idempotency fallback - first attempt crashed on undefined s15); git add explicit paths + commit succeeded in the sandbox clone (132 files changed). ROOT was never written to (git status on ROOT data unchanged throughout).
+**Verified in sandbox:** Sandbox = full copy of ROOT (61c75a9, Task 5 state, with ROOT's pre-existing unstaged package.json/package-lock/spec edits) at scratchpad/p0-reset2; ROOT never written. Probed today's data before coding: 136 people searched (15 teams, 22 hallOfFame.players, 2 nonLfaTeams); matching name AND age===ageS14+2 hits exactly 98 = {team 85, hof 11, nonLfa 2}; unmatched ['Nigtem','Polt']; Birdlin today [24 team, 34 hof] vs S14 32; Crown [34 team, 40 hof] vs S14 38; Nigtem [20] vs S14 24; Polt [36] vs S14 37; Threat [26] vs S14 24; roster 100 entries / 100 unique names / 10 teams / 8732 bytes / LF. cp'd the roster into scripts/. node --check OK. --dry-run printed the 8-line summary ending 'ages rolled back: 98/100' / 'no match (left as is): 2 (Nigtem, Polt)', wrote reset-preview/{history 9497 B, league 107120 B, schedule 12288 B}, git status data showed only ?? reset-preview; preview probe: age sum 4122 -> 4024, Threat [26]->[25], Birdlin [24,34]->[24,33], Crown [34,40]->[34,39], Nigtem [20]->[20], Polt [36]->[36]. tests/reset.test.js on PRE-reset data: ok 1/2/3, pass 3 fail 0. Real run: same summary, marker '2026-09-09T02:16:05.438Z\nagesRolledBack: 98', byte counts 9497/12288/107120; re-read files: seasons [14,15] pending 45 career 0 ach>=14 0 ageSum 4024 Birdlin [24,33] Crown [34,39] Threat [25]. Second run (normal AND --dry-run): 'refusing: ...\\data\\.reset-done exists (already reset on 2026-09-09T02:16:05.438Z)', exit=1 both, no reset-preview created, data unchanged. node build-site.js -> 'Built site/index.html (0.27 MB)', numstat 1 1; node cards.js all -> 'Generated 127 cards', 0 tracked cards modified, 126 new, awards_season_14 still had 'Season 14 Champion' (1), after git rm 13 awards pages left. tests/reset.test.js on POST-reset data: pass 3 fail 0 (freshData re-ages then the script rolls back). npm test (node --test "tests/**/*.test.js"): tests 22 pass 22 fail 0 skipped 0, exit 0 (the data-integrity test 'every stored score in data/ passes isLegalFinal' now runs). Commit ff71add in the sandbox with the explicit add list: 134 files changed, 40535 insertions, 14987 deletions; league.json 215 +-, script 135 +, roster 505 ++, test 127 +; cards lines 126; git status for data/site/cards/scripts/tests clean.
 
 **Verifier notes (applied above where corrected):**
-- step 6 [high]: Step 6 runs `npm test` and expects `# fail 0`. Task 2's contract makes that a bare `node --test`, whose default file patterns include `**/test/**/*.js` - so it also executes the pre-existing mocha/chai files `engine/test/test.js` and `engine/test/teamInitiation.js` (mocha/chai are not installed). Verified in the sandbox AND in ROOT today (before any task): bare `node --test` prints `✖ engine\test\test.js 'test failed'`. The expected output is therefore false unless Task 2 scoped the glob, which Task 8 cannot assume. → Run the suite scoped to the tests dir: `node --test --test-reporter=tap tests/*.test.js` (Git Bash expands the glob; verified `# pass 2 / # fail 0` on already-reset data). State that a red `npm test` caused only by `engine/test/*.js` is pre-existing and out of scope for this commit.
+- step 1 [high]: The sanity-check probe writes `const r=require("./scripts/s14-roster.json")` into /tmp/roster-check.js and runs it from ROOT. Node resolves a relative require against the SCRIPT's directory (C:\Users\talay\AppData\Local\Temp), not the cwd, so it dies with `Error: Cannot find module './scripts/s14-roster.json'` (MODULE_NOT_FOUND) - reproduced in the sandbox. The engineer would see the expected `100 100 {...}` never print. (The draft's own Steps 3 and 5 probes are fine because they use fs.readFileSync with cwd-relative paths.) → Read the file with fs against the cwd: `JSON.parse(require("fs").readFileSync("scripts/s14-roster.json","utf8"))`. Verified: prints `100 100 10 {"name":"Threat","team":"Concinia Girr","ageS14":24}` (team count added to the output). Full corrected step below.
 
 **Risks:**
-- Task order dependency: Step 2's 'git status --short data prints only reset-preview' assumes Task 1 committed data/*.json; if not, the three files show as M before the reset too - still safe, just less clean.
-- The dry-run writes data/reset-preview/ which is NOT gitignored - Step 2 and Step 7 remove it; do not `git add data/` wholesale.
-- cards.js emits 126 NEW untracked cards (roster changed since HEAD's cards) and never deletes stale ones; only awards_season_14/15 are removed here. cards/awards_season_1..13.html predate history.json and stay stale-but-untouched (spec D6 only asks to regenerate).
-- S15 coachSeasonStats row for 'O Girr' has coach '' (coachless team) - correct per the duplicate roster; Task 9/10 code that assumes a non-empty coach name will need a guard (updateCoachSeason creates rows on miss).
-- After this commit the zeroed S14 renders as 'In Progress - 1st: X (0 pts)' and every coach shows 2 seasons coached with 0 matches until Task 9 lands (spec section 6 last paragraph).
-- git prints 'LF will be replaced by CRLF' warnings for every added file on this Windows checkout (core.autocrlf); harmless, but do not add a line-ending normalisation to this commit.
-- Idempotency means running the script a second time in ROOT silently rewrites the files and refreshes .reset-done's timestamp - harmless but produces a no-op diff.
+- BEHAVIOUR CHANGE: the amended script refuses (exit 1) when data/.reset-done exists, in both modes - the un-amended Task 8 re-ran silently. Anyone who scripted 'run the reset again' (or a dry-run on the live tree after the reset) now gets a refusal; delete the marker deliberately only after `git checkout -- data/`.
+- The tests recreate the pre-reset input by re-aging the 98 listed players (name AND age === ageS14 + 1) whenever data/ carries the marker. If a future season legitimately ages one of those 98 players so that someone ELSE with the same name lands on ageS14 + 1 (today nobody does), freshData() would re-age the wrong person and the 98-count assert would fail - a test-fixture problem, not a data problem; fix by pinning a fixture then.
+- The matching rule is by name + age, not identity: the roster file records 083655f's rosters, and D5's 'wherever they are now' assumption (98 people still resolvable) was verified on today's data only; if league.json is hand-edited before this task runs (as Polt already was), the EXPECTED_ROLLBACKS assert fails and nothing is written - read the printed 'unmatched' names and decide, do not lower the constant blindly.
+- The dry-run writes data/reset-preview/ which is NOT gitignored - Steps 3 and 8 remove it; do not `git add data/` wholesale.
+- cards.js emits 126 NEW untracked cards and never deletes stale ones; only awards_season_14/15 are removed here. cards/awards_season_1..13.html stay stale-but-untouched (spec D6 only asks to regenerate).
+- S15 coachSeasonStats row for 'O Girr' has coach '' (coachless team) - correct per the duplicate roster; Task 9/10 code that assumes a non-empty coach name will need a guard.
+- After this commit the zeroed S14 renders as 'In Progress - 1st: X (0 pts)' and every coach shows 2 seasons coached with 0 matches until Task 9 lands.
+- ROOT currently has unstaged edits to package.json (adds kokoro-js + eslint/prettier devDependencies), package-lock.json and the spec file; the explicit git add list excludes them - do not sweep them into this commit.
+- git prints 'LF will be replaced by CRLF' for every added file (core.autocrlf); harmless, do not add a line-ending normalisation. scripts/s14-roster.json is LF on disk and will be stored normalised - fine, the script only JSON.parses it.
 
 ---
-
 ### Task 9: build-site.js loops that misrender a zeroed season (seasonPlayed helper, Not started label, played>0 coach counters, team count, LFA_DATA_DIR/LFA_SITE_DIR)
 
 **Files:**
@@ -7220,11 +8132,11 @@ Expected: Exactly the lines listed above: `post-edit hook: build OK (...)` / `te
 With this:
 
 ```markdown
-| `rules.js` | **The league rule, in one place.** `isLegalFinal`, `raceScore`, `shootout`, `clockStop`, `CLOCK_RATE`, `LEGAL_SCORE_TEXT`. Every score producer imports it |
+| `rules.js` | **The league rule, in one place.** `isLegalFinal(a, b, opts)`, `raceScore`, `overtime`, `clockStop`, `CLOCK_RATE`, `LEGAL_SCORE_TEXT`, `OVERTIME_SCORE_TEXT`. Every score producer imports it |
 | `lib/faces.js` | One face renderer (`hashStr`, `mulberry32`, `rollAppearance`, `ensureAppearance`, `renderHead`) shared by avatars, HOF cards and match stills; inlined into `APP_JS` as `FACES` |
 | `lib/illustrations.js` | Procedural SVG match illustration + "still" generators (`generateMatchSVG`, `generateMatchStill`, `matchStills`, `seedFor`), moved out of serve-cards.js; every random draw comes from `mulberry32(seedFor(seedKey))` with seedKey = season-matchday-fixture-index-attempt, so the same match always renders the same pictures |
 | `manage.js` | CLI tool for inspecting/editing league data |
-| `scripts/` | One-off and archived tooling. `scripts/archive/generate-history.js` + `scripts/archive/schedule.js` refuse to run when `data/history.json` exists; `scripts/seed-appearance.js` and `scripts/reset-s14-s15.js` are run-once, idempotent and kept in the repo (`data/.reset-done` marks the reset) |
+| `scripts/` | One-off and archived tooling. `scripts/archive/generate-history.js` + `scripts/archive/schedule.js` refuse to run when `data/history.json` exists; `scripts/seed-appearance.js` is run-once and idempotent; `scripts/reset-s14-s15.js` (S14/S15 zeroing + the D5 age rollback via `scripts/s14-roster.json`) writes `data/.reset-done` and refuses to run again while it exists — a second run would roll the same 98 ages back another year. Both stay in the repo |
 | `tests/` | `node:test` suites (`tests/*.test.js`) + `tests/helpers/server.js` (`startServer()` spawns the API on a temp data dir) |
 ```
 
@@ -7240,7 +8152,7 @@ With this:
 | `preferences.json` | UI prefs: starting season, team count, expansions/contractions |
 | `reports/<season>/md<NN>.json` | Persisted matchday reports (`{success, report, engine, season, matchday, generatedAt}`); `GET /api/report/<md>` serves them, regenerate only with `force` |
 | `seasons/<n>.schedule.json` | Archived schedule of season `n`, written by `/api/start-new-season` before `schedule.json` is overwritten |
-| `.reset-done` | Marker left by `scripts/reset-s14-s15.js`; its presence means the S14/S15 stats reset already ran — never run the reset again |
+| `.reset-done` | Marker left by `scripts/reset-s14-s15.js` (ISO timestamp, then `agesRolledBack: 98`); its presence means the S14/S15 stats reset and the D5 age rollback already ran — the script refuses to run while it exists; delete it only after `git checkout -- data/` |
 ```
 
 Expected: `grep -n 'rules.js\|reports/<season>' CLAUDE.md` shows the new rows at lines 21 and 38.
@@ -7253,9 +8165,9 @@ The file currently ends at line 88 with `- Player lookup across all teams: \`fin
 
 ## P0 invariants (2026-09)
 
-- **The league rule.** A match is won by the first team to 5 goals; at 4-4 play continues to 6; 5-5 is a draw; ~5% of matches (`CLOCK_RATE`) are ended by the clock with both teams on 4 or fewer. Legal finals: `5-0, 5-1, 5-2, 5-3, 6-4, 5-5`, and any score with `max(goals) <= 4`. `5-4`, `6-5`, `6-6` and anything above 6 are never final.
-- **`rules.js` is the only place the rule lives.** Web sim, playoffs, manual entry, stats editor, CLI `simulate.js` and the archive seeders all import `isLegalFinal` / `raceScore` / `shootout` / `clockStop` from it. Never re-implement a score check or a "play to 6" loop elsewhere.
-- **Web `/api/simulate` uses the probabilistic model until P1** (`method: 'simulated'`); manual entry is `method: 'manual'`. P1 introduces `method: 'engine'` (the physics engine on the web path). Match objects carry `clockEnded` and `extended`; playoff games carry `winner` (and `shootout: [h, a]` when drawn) — playoff logic decides on `winner`, never on the score.
+- **The league rule.** A match is won by the first team to 5 goals; at 4-4 play continues to 6; 5-5 is a draw; ~5% of matches (`CLOCK_RATE`) are ended by the clock with both teams on 4 or fewer. Legal finals: `5-0, 5-1, 5-2, 5-3, 6-4, 5-5`, and any score with `max(goals) <= 4`. `5-4`, `6-5`, `6-6` and anything above 6 are never final in league play. **Playoff overtime (D3):** a playoff game that is level after regulation (a 0-0..4-4 clock draw or 5-5) plays on and the next goal wins — the score keeps growing (5-5 → 6-5 / 5-6, k-k → (k+1)-k), the game carries `overtime: true`, and `isLegalFinal(h, a, { overtime: true })` accepts exactly the one-goal margins up to 6-5. Without the flag 6-5 stays illegal; manual entry and the stats editor never pass it.
+- **`rules.js` is the only place the rule lives.** Web sim, playoffs, manual entry, stats editor, CLI `simulate.js` and the archive seeders all import `isLegalFinal` / `raceScore` / `overtime` / `clockStop` from it. Never re-implement a score check or a "play to 6" loop elsewhere.
+- **Web `/api/simulate` uses the probabilistic model until P1** (`method: 'simulated'`); manual entry is `method: 'manual'`. P1 introduces `method: 'engine'` (the physics engine on the web path). Match objects carry `clockEnded` and `extended`; playoff games carry `winner` and `overtime` (true when the sudden-death goal decided a level game; the UI renders it as `(OT)`) — a playoff game never ends level, `simPlayoffMatch` throws if it does, and series/bracket logic decides on `winner`, never on the score.
 - **Never hand-edit `site/index.html`.** It is generated by `node build-site.js` (the PostToolUse hook in `.claude/settings.json` rebuilds it after edits to `build-site.js`, `serve-cards.js`, `cards.js`, `lib/*.js`, `data/*.json`).
 - **Never run `scripts/archive/*` against live data.** `generate-history.js` and `schedule.js` clobber `data/history.json` / `data/schedule.json`; they refuse to run when `data/history.json` exists — do not bypass the guard.
 - **`history.seasons` has exactly one entry per season number.** `/api/start-new-season` returns 400 if the number already exists; if you see duplicates or empty shells, that is a bug to fix, not data to keep.
@@ -7388,8 +8300,21 @@ With this:
 Step 6b then reports 'renderHead block not present' (expected). Step 6c's four `renderHead(` → `FACES.renderHead(` replacements still apply. Step 9 accounting becomes 'replaced 58' unchanged (the 9 in the old rAppearance were removed by T12). After the move, `const FACES = require('./lib/faces')` in serve-cards.js is unused — delete it in T13 step 10 (T12's comment 'Task 13 replaces Math.random with the seeded rnd' is honoured).
 - **T8 → T12 (cards/ regeneration)**: T8 commits cards/ (126 new + 2 removed). T12 step 4 runs `node cards.js all` in ROOT, which now rewrites ~127 TRACKED cards with the new face renderer, but T12 step 7 deliberately does not commit them ('Task 8 owns cards/'). That leaves 127 permanently dirty tracked files, contradicting T13/T14/T15's `git status --short` expectations ("shows exactly M serve-cards.js, ?? lib/illustrations.js …"). → T12 step 7: add `cards/` to the explicit `git add` list (the regeneration is a legitimate consequence of the renderer change and cards/ is tracked since T8) and change the expected to '~135 files changed'. Alternatively run `node cards.js all` only in the sandbox for verification — but committing is simpler and keeps ROOT clean.
 - **T13 vs T14/T15 (seedKey idx)**: T13's route uses `i` = index within `completedMatches`, while T13's own test and the contract's `idx` use the index within the matchday. With the completedMatches index, a match's picture changes whenever an EARLIER match of the same matchday is completed later (index shifts), defeating the 'same data, same picture' guarantee T14 stores. → In T13 step 10 use the matchday index: `const seedKeyFor = (m) => schedule.season + '-' + mdNum + '-' + m.home + '-' + m.away + '-' + matchday.matches.indexOf(m) + '-' + (m.attempt || 0)` (completedMatches is a filter of matchday.matches, so indexOf is exact) and drop the `(m, i)` params.
-- **T3, T5 (rules.js require)**: T5 adds a second `const RULES = require('./rules')` on top of T3's `const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')` — works, but two requires of the same module is exactly the kind of drift T5's own notes call optional. → Drop T5 step 2 entirely and use `isLegalFinal` / `LEGAL_SCORE_TEXT` (already destructured at line 9 by T3) in steps 3-5 without the `RULES.` prefix; update T5's `grep -n 'RULES\.'` verify to `grep -n 'isLegalFinal(' serve-cards.js` (3 hits: simulate tripwire + 2 gates).
+- **T3, T5 (rules.js require)**: T5 adds a second `const RULES = require('./rules')` on top of T3's `const { isLegalFinal, raceScore, shootout, LEGAL_SCORE_TEXT } = require('./rules')` (Task 5b later rewrites line 9 to `const { isLegalFinal, raceScore, overtime, LEGAL_SCORE_TEXT } = require('./rules')`) — works, but two requires of the same module is exactly the kind of drift T5's own notes call optional. → Drop T5 step 2 entirely and use `isLegalFinal` / `LEGAL_SCORE_TEXT` (already destructured at line 9 by T3) in steps 3-5 without the `RULES.` prefix; update T5's `grep -n 'RULES\.'` verify to `grep -n 'isLegalFinal(' serve-cards.js` (3 hits: simulate tripwire + 2 gates).
 - **T15 (CLAUDE.md / hook accuracy)**: CLAUDE.md addendum says `lib/illustrations.js` is 'P1 (planned, not yet present)' — T13 creates it in P0 (exports generateMatchSVG/generateMatchStill/matchStills/chooseMoment/seedFor). It also says seed-appearance.js / reset-s14-s15.js are 'deleted after use' — T8 and T12 commit them. The hook's tests regex `^lib\/faces\.js$` does not run tests when lib/illustrations.js changes although tests/stills.test.js covers it. → Key Files row: '`lib/illustrations.js` | Seeded SVG match illustrations + stills (`generateMatchSVG`, `generateMatchStill`, `matchStills`, `seedFor`); every random draw comes from `mulberry32(seedFor(seedKey))`'. scripts row: 'run-once, kept in the repo (idempotent; `data/.reset-done` marks the reset)'. Hook: `const needsTests = /^(simulate|rules)\.js$|^engine\/|^lib\/|^tests\//.test(rel)` and update the CLAUDE.md 'Verify' bullet to say `lib/`.
 - **T3, T12, T14 (line-number cues only)**: Cosmetic drift: T12 step 5 expects `9:const FACES = require('./lib/faces')` but after T3+T5 the line is 10/11; T14 step 3 expects zlib at line 7 (correct — nothing inserts above 8). T3 step 1 line anchors were already corrected by its verifier. → Change T12 step 5 expected to `grep` output without a line number (`const FACES = require('./lib/faces')` present once). No code change.
 
 Order T1→T15 is dependency-sound: nothing consumes a later task's name. Contract names are consistent across tasks — rules.js exports (T2 ↔ T3/4/5/6/7), writeJSON(file,data) kept and made atomic in T11 with T10's `path.join('seasons', …)` still resolving under dataDir, api()/toast() (T11) consumed by T14 with the same signature, lib/faces.js exports + FACES inline wrapper (T12 ↔ T13's `require('./faces')`), seedFor/seedKey shape `season-md-home-away-idx-attempt` (T13 ↔ T14 leaves the route's picture block untouched), report path/payload (T14 matches contract), env overrides LFA_PORT/LFA_DATA_DIR/LFA_SITE_DIR (T2 server ↔ T8 script ↔ T9 build-site), data/.reset-done (T2 skip gate ↔ T8 writer ↔ T15 docs). T13's `renderMatchdayReport(main, data, mdNum)` param name verified in ROOT so T14's `data.engine` is valid. The blocking problems are all overlapping-edit or cumulative-data issues, not ordering: (a) T8's reset invalidates fixtures assumed by T5/T12/T13/T14 tests and smokes; (b) T11 7.9 and T12 6(a) quote text that T5/T9 already changed; (c) T13's move script/6a/step-9 sweep assume the pre-T12 region; (d) T2's helper must also isolate LFA_SITE_DIR once T9 lands; (e) the npm test script must be the T2 glob everywhere (`node --test tests/` is invalid on Node 24). Winner rule for every overlap: the LATER task re-quotes the earlier task's With-this text as its Replace-this. With the fixes above applied the plan executes end to end.
+
+## Amendments registered 2026-09-08 (decisions D3 and D5)
+
+- **D3 → Task 5b** (between Tasks 5 and 6): playoff ties go to sudden-death overtime; the penalty shoot-out Task 4 built is removed (`rules.js` exports `overtime` instead of `shootout`; `isLegalFinal(a, b, { overtime: true })` accepts one-goal finals up to 6-5; playoff games carry `overtime` and `winner`).
+- **D5 → Task 8 (amended)**: the reset also rolls back the season-15 double aging by one year for the 98 people matched by name and age from `scripts/s14-roster.json` (Nigtem and Polt no longer match and are reported; the younger Birdlin and Crown namesakes are untouched).
+- Cross-task critic: order_ok = True; edits applied to later task files: 12.
+- **5b, 2, 8**: Task 2's stored-scores audit (tests/rules.test.js lines 101-125) collects only `score` arrays and calls two-arg isLegalFinal. It is skipped until Task 8 writes data/.reset-done, then runs on every `npm test`. Once a real overtime bracket is archived into history.json (or sits in schedule.playoffs, which the audit does not scan today) a 6-5 QF game fails it. Reproduced in sandbox p0-critic: after the amended reset, an injected bracket {QF [6,5] overtime:true, final [3,2] overtime:true} makes the test fail `illegal stored scores: [[6,5]]`. The 5b draft's risks[0] deferred this to 'whichever task first un-skips it' — that is Task 8, which does not touch tests/rules.test.js, so nobody would do it. → Apply the task-05b.md edit adding step 2(c): collectScores pushes {score, overtime: v.overtime === true}, the schedule loop pushes overtime:false and also scans schedule.playoffs, and the filter calls isLegalFinal(h, a, { overtime }). Verified: pass 9 / fail 0 with the bracket; the same 6-5 marked overtime:false fails again (non-vacuous); anchors unique; full suite after 5b + amended Task 8 = tests 23 / pass 23 / fail 0 / skipped 0.
+- **8 (amended draft) vs 5b**: Amended Task 8 step 7 expects `ℹ tests 22 / ℹ pass 22` and says '22 = the Task 1-5 tests + these 3'. That was counted at the Task 5 state. Task 5b lands before Task 8 and nets +1 test (shootout test removed, two overtime tests added), so the observed total is 23. → Three task-08.md edits above (tap block, parenthetical, step expected field). Observed `tests 23 / pass 23 / fail 0 / skipped 0` in p0-critic.
+- **15**: CLAUDE.md addendum (Key Files row, two P0-invariant bullets) still documents `shootout` as a rules.js export and `shootout: [h, a]` on playoff games; the league-rule bullet has no overtime clause; the scripts row calls reset-s14-s15.js idempotent and omits scripts/s14-roster.json; the .reset-done row does not say the script refuses while it exists or that the marker is two lines. → Six task-15.md edits above. Step 5's `grep -n 'rules.js\|reports/<season>'` expectation (rows at lines 21 and 38) and the hook regex (already matches rules.js, lib/, tests/) are unchanged.
+- **00-header**: Goal sentence omits the overtime rule and the age rollback; the deviations note calls the reset script idempotent (it now refuses a second run, exit 1 in both modes) and does not record the 2026-09-08 amendments. → Two 00-header.md edits above.
+- **5b (draft) vs 5b (verdict corrected step 14)**: With step 2(c) folded in, the commit stat in the corrected step 14 (133/75, rules.test.js 30) is stale. → Edit above: `6 files changed, 140 insertions(+), 79 deletions(-)`, tests/rules.test.js 41 — observed from `git show --stat HEAD` after amending the sandbox commit. Step 5's `pass 8 / skipped 1` and step 13's `pass 19 / fail 0 / skipped 1` are unchanged (the audit stays skipped until Task 8).
+
+Order: Task 5b sits after Task 5 (commit 61c75a9) and before Task 6; Task 8 is amended in place. Both are dependency-sound: 5b touches rules.js, serve-cards.js (playoff route + simulateMatchWithEngine), build-site.js (pens→ot at lines 200/542-543 and six call sites, all replaced line-for-line so no later line anchors shift), tests/rules.test.js and tests/playoffs.test.js; no later task anchors on any of that text (grep of task-06..15 for shootout/penaltyWinner/pens( is empty apart from Task 15's docs, fixed above). Tasks 9/11/12/13 anchor build-site.js/serve-cards.js on other text (hexLum, fetch sites, data loading, the illustration region). Tasks 6 and 7 call two-arg isLegalFinal/raceScore/clockStop only — opts defaults to {} so behaviour is byte-identical; the archived seeder still resolves playoff ties by replay (no overtime flag on seasons 1-13), which the rewritten audit treats as overtime:false — correct, those scores are regulation-legal. Task 5's three two-arg gates (simulate tripwire, enter-score, edit-match-stats) are untouched by 5b; 6-5 stays rejected for manual league entry, and both manual routes address matchday matches only, so no playoff path needs the flag. simulateMatchWithEngine has exactly two callers (/api/simulate with 4 args, simPlayoffMatch with opts) — no later task calls it. Age rollback vs later tests: Task 10's guards tests compare before/after on the same temp copy (`after.age === before.age + 1`, `agesBefore` deepEqual), so absolute ages are irrelevant; Task 12's seed-appearance counts (112/15/22/2/2) count people, not ages, and the reset script never touches appearance fields, so reset.test.js's roster comparison (strips only `age`) stays green after Task 12 lands; Tasks 13/14 read matchday matches and seed via /api/simulate. Task 12's cards regeneration after Task 8 picks up the rolled-back ages (D5's intent). Playoff goalEvents gain one `overtime: true` tag on the deciding goal; stills/reports only render matchday goalEvents, so Task 13's {scorer, assister, penalty, missed} assumption is unaffected. The two amendments agree with each other: the reset deletes schedule.playoffs and nulls history playoffs wholesale, so no shootout/penaltyWinner/overtime key survives it, and Task 2's marker check is existence-only (two-line marker fine). Verified in sandbox p0-critic (copy of p0-verify-ot = ROOT@61c75a9 + the 5b commit, plus the amended scripts/reset-s14-s15.js, scripts/s14-roster.json, tests/reset.test.js from p0-verify-reset2): reset ran (98/100 rolled back, Nigtem/Polt unmatched); npm test → tests 23 / pass 23 / fail 0 / skipped 0; overtime-bracket injection → audit fails [[6,5]] as written, passes with the step 2(c) rewrite (anchors each occur exactly once; rules.test.js 143 lines), fails again when the 6-5 is marked overtime:false; restored history.json → 23/23 again; amended sandbox commit stat 6 files / 140+ / 79−, rules.test.js 41. ROOT never written (still 61c75a9, no scripts/, only the pre-existing three unstaged files). The task-05b.md / task-08.md edits are written against the draft step bodies (plain-text anchors that survive rendering); if the orchestrator renders the drafts with different punctuation, re-anchor on the quoted sentences.
