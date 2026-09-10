@@ -38,7 +38,7 @@ function loadLeague() { return JSON.parse(fs.readFileSync(leaguePath, 'utf8')) }
 function saveLeague(data) { fs.writeFileSync(leaguePath, JSON.stringify(data, null, 2)) }
 function loadHistory() {
   if (!fs.existsSync(historyPath)) {
-    console.error('No history.json found. Run: node generate-history.js')
+    console.error('No history.json found. Run: LFA_ALLOW_SEED=1 node scripts/archive/generate-history.js')
     process.exit(1)
   }
   return JSON.parse(fs.readFileSync(historyPath, 'utf8'))

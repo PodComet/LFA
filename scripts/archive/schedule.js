@@ -4,13 +4,21 @@
 // Circle method round-robin: 11 matchdays, 6 matches each
 // Top 6 from previous season: 6 home / 5 away
 // Bottom 6: 5 home / 6 away
-// Run: node schedule.js
+// Run: LFA_ALLOW_SEED=1 node scripts/archive/schedule.js
 // ---------------------------------------------------------------------------
 const fs = require('fs')
 const path = require('path')
 
-const league = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'league.json'), 'utf8'))
-const history = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'history.json'), 'utf8'))
+// Archived seeder: it overwrites live data. Refuse to run when data/history.json
+// exists unless LFA_ALLOW_SEED=1 is set explicitly.
+const DATA = path.join(__dirname, '..', '..', 'data')
+if (fs.existsSync(path.join(DATA, 'history.json')) && process.env.LFA_ALLOW_SEED !== '1') {
+  console.error('Refusing to run: data/history.json exists and this script would overwrite live data. Set LFA_ALLOW_SEED=1 to override.')
+  process.exit(2)
+}
+
+const league = JSON.parse(fs.readFileSync(path.join(DATA, 'league.json'), 'utf8'))
+const history = JSON.parse(fs.readFileSync(path.join(DATA, 'history.json'), 'utf8'))
 
 const teams = league.teams.map(t => t.name)
 const N = teams.length // 12
@@ -129,7 +137,7 @@ const schedule = {
   }
 }
 
-const outPath = path.join(__dirname, 'data', 'schedule.json')
+const outPath = path.join(DATA, 'schedule.json')
 fs.writeFileSync(outPath, JSON.stringify(schedule, null, 2))
 
 console.log(`Schedule generated for Season ${schedule.season}`)

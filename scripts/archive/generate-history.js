@@ -9,14 +9,23 @@
 //     Semifinals: one match, neutral site
 //     Final: one match, neutral site — Guy Kilne trophy
 //
-// Run: node generate-history.js
+// Run: LFA_ALLOW_SEED=1 node scripts/archive/generate-history.js
 // ---------------------------------------------------------------------------
 const fs = require('fs')
 const path = require('path')
-const { getSkillsAtAge, getRatingAtAge } = require('./player-development')
 
-const league = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'league.json'), 'utf8'))
-const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
+// Archived seeder: it overwrites live data. Refuse to run when data/history.json
+// exists unless LFA_ALLOW_SEED=1 is set explicitly.
+const DATA = path.join(__dirname, '..', '..', 'data')
+if (fs.existsSync(path.join(DATA, 'history.json')) && process.env.LFA_ALLOW_SEED !== '1') {
+  console.error('Refusing to run: data/history.json exists and this script would overwrite live data. Set LFA_ALLOW_SEED=1 to override.')
+  process.exit(2)
+}
+const { getSkillsAtAge, getRatingAtAge } = require('../../player-development')
+const { raceScore } = require('../../rules')
+
+const league = JSON.parse(fs.readFileSync(path.join(DATA, 'league.json'), 'utf8'))
+const CONFIG = JSON.parse(fs.readFileSync(path.join(DATA, 'config.json'), 'utf8'))
 const NUM_SEASONS = 15
 const CURRENT_SEASON = 16
 
@@ -93,36 +102,10 @@ function simulateMatch(team1, team2, homeTeamIdx) {
   const p1 = scoreProb(r1, r2, hb1, cb1.off, cb2.def)
   const p2 = scoreProb(r2, r1, hb2, cb2.off, cb1.def)
 
-  // Valid scores: 5-0..5-3 (first-to-5), 6-4, 6-5 (extended after 4-4), 5-5 (draw)
-  let g1 = 0, g2 = 0
-  const MAX_ROUNDS = 50
-
-  for (let round = 0; round < MAX_ROUNDS; round++) {
-    if (Math.random() < p1) g1++
-    if (Math.random() < p2) g2++
-
-    const extended = (g1 >= 4 && g2 >= 4)
-
-    if (!extended) {
-      if (g1 >= 5 && g2 <= 3) break
-      if (g2 >= 5 && g1 <= 3) break
-    } else {
-      if (g1 === 5 && g2 === 5) break
-      if (g1 >= 6 && g1 > g2) break
-      if (g2 >= 6 && g2 > g1) break
-    }
-  }
-
-  if (g1 < 5 && g2 < 5) { if (g1 >= g2) g1 = 5; else g2 = 5 }
-  if (g1 >= 4 && g2 >= 4) {
-    if (g1 > 6) g1 = 6; if (g2 > 6) g2 = 6
-    if ((g1 === 5 && g2 === 4) || (g1 === 4 && g2 === 5)) {
-      if (g1 > g2) g1 = 6; else g2 = 6
-    }
-  }
-  if (g1 > 6) g1 = 6; if (g2 > 6) g2 = 6
-
-  return { g1, g2 }
+  // Goal-by-goal race under the shared LFA rule (rules.js): 5-0..5-3, 6-4, 5-5,
+  // or a clock-ended score with both sides <= 4. Never 5-4 / 6-5 / 6-6.
+  const r = raceScore(p1 / (p1 + p2))
+  return { g1: r.score[0], g2: r.score[1] }
 }
 
 // Simulate a decisive match (no draws — for playoff elimination)
@@ -598,7 +581,7 @@ seasons.push({
 })
 
 const history = { currentSeason: CURRENT_SEASON, seasons }
-const outPath = path.join(__dirname, 'data', 'history.json')
+const outPath = path.join(DATA, 'history.json')
 fs.writeFileSync(outPath, JSON.stringify(history, null, 2))
 
 const sizeMB = (fs.statSync(outPath).size / (1024 * 1024)).toFixed(2)

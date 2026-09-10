@@ -7,7 +7,7 @@
     "start": "node simulate.js",
     "match": "node simulate.js",
     "manage": "node manage.js",
-    "generate-history": "node generate-history.js",
+    "generate-history": "node scripts/archive/generate-history.js",
     "cards": "node cards.js",
     "build": "node build-site.js",
     "serve": "node serve-cards.js",
