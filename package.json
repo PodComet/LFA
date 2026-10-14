@@ -1,6 +1,6 @@
 {
   "name": "lfa",
-  "version": "1.1.0",
+  "version": "2.4.0",
   "description": "Football league simulator with substitutions and customizable jerseys (configure league name, teams, and awards in data/config.json)",
   "main": "simulate.js",
   "scripts": {
@@ -11,7 +11,13 @@
     "cards": "node cards.js",
     "build": "node build-site.js",
     "serve": "node serve-cards.js",
-    "test": "node --test \"tests/**/*.test.js\""
+    "test": "node --test \"tests/**/*.test.js\"",
+    "dev": "node scripts/dev.js",
+    "lint": "eslint .",
+    "format": "prettier --write \"lib/*.js\" \"site-src/*\" build-site.js serve-cards.js",
+    "verify:engine": "node scripts/verify-engine.js 20",
+    "calibrate": "node scripts/calibrate-engine.js",
+    "calibrate:physics": "node scripts/calibrate-physics.js"
   },
   "keywords": [
     "football",

@@ -1,0 +1,4095 @@
+{
+  "seedStart": 95000,
+  "seeds": 32,
+  "planned": 192,
+  "completed": 192,
+  "failures": 0,
+  "note": "Equal squads except A keeper saving. Same seeds, both ends, same kickoff owner. Direction measures change in A goal difference for attacking down versus up. Kickoff measures mean kickoff-team goal difference, averaged over both ends. Positive keeper benefit means fewer goals conceded with saving 90 than 55. Approximate intervals cluster the mirrored comparisons by seed. Synthetic sensitivity check, not a real-world realism claim.",
+  "tiers": {
+    "55": {
+      "matches": 64,
+      "wins": 24,
+      "draws": 14,
+      "meanGoalsFor": 3.390625,
+      "meanGoalsAgainst": 3.6875,
+      "meanSaves": 0.890625,
+      "meanSeconds": 5.669734375
+    },
+    "70": {
+      "matches": 64,
+      "wins": 27,
+      "draws": 15,
+      "meanGoalsFor": 3.5625,
+      "meanGoalsAgainst": 3.46875,
+      "meanSaves": 1.1875,
+      "meanSeconds": 5.973578125000001
+    },
+    "90": {
+      "matches": 64,
+      "wins": 41,
+      "draws": 11,
+      "meanGoalsFor": 4.15625,
+      "meanGoalsAgainst": 2.734375,
+      "meanSaves": 1.953125,
+      "meanSeconds": 6.188781249999999
+    }
+  },
+  "keeperBenefit": {
+    "mean": 0.953125,
+    "approximate95": [
+      0.485721018571901,
+      1.420528981428099
+    ],
+    "independentSeeds": 32
+  },
+  "directionEffect": {
+    "mean": 1.125,
+    "approximate95": [
+      -0.20015975908445638,
+      2.4501597590844564
+    ],
+    "independentSeeds": 32
+  },
+  "kickoffEffect": {
+    "mean": -0.8125,
+    "approximate95": [
+      -1.5106398094568072,
+      -0.1143601905431928
+    ],
+    "independentSeeds": 32
+  },
+  "rows": [
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 20106,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        39,
+        55
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.052
+    },
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 22820,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        44,
+        57
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.577
+    },
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 20106,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        39,
+        55
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.739
+    },
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 49888,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        99,
+        101
+      ],
+      "homeAttacksDown": true,
+      "seconds": 10.202
+    },
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 35460,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        90,
+        65
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.886
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 20583,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        36,
+        43
+      ],
+      "homeAttacksDown": false,
+      "seconds": 3.798
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 30730,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        68,
+        62
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.129
+    },
+    {
+      "index": 0,
+      "seed": 95000,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        4,
+        6
+      ],
+      "iterations": 85088,
+      "saves": [
+        3,
+        2
+      ],
+      "shots": [
+        160,
+        194
+      ],
+      "homeAttacksDown": false,
+      "seconds": 17.205
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 33325,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        56,
+        64
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.526
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 46866,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        65,
+        94
+      ],
+      "homeAttacksDown": false,
+      "seconds": 9.158
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 28260,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        56,
+        76
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.622
+    },
+    {
+      "index": 1,
+      "seed": 95001,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 46866,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        65,
+        94
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.837
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 51003,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        111,
+        85
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.228
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 55042,
+      "saves": [
+        1,
+        5
+      ],
+      "shots": [
+        121,
+        103
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.089
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        4,
+        6
+      ],
+      "iterations": 68325,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        159,
+        123
+      ],
+      "homeAttacksDown": true,
+      "seconds": 9.823
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 54067,
+      "saves": [
+        5,
+        3
+      ],
+      "shots": [
+        108,
+        107
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.542
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 45501,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        99,
+        113
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.376
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 27978,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        83,
+        49
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.723
+    },
+    {
+      "index": 2,
+      "seed": 95002,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 55253,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        125,
+        125
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.118
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 42961,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        120,
+        92
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.994
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 42961,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        120,
+        92
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.207
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 27978,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        83,
+        49
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.72
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 34667,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        84,
+        70
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.351
+    },
+    {
+      "index": 3,
+      "seed": 95003,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 56393,
+      "saves": [
+        4,
+        2
+      ],
+      "shots": [
+        134,
+        131
+      ],
+      "homeAttacksDown": false,
+      "seconds": 9.209
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 46431,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        109,
+        121
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.679
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 67381,
+      "saves": [
+        3,
+        3
+      ],
+      "shots": [
+        149,
+        178
+      ],
+      "homeAttacksDown": true,
+      "seconds": 11.19
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 56314,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        116,
+        154
+      ],
+      "homeAttacksDown": true,
+      "seconds": 9.151
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 42877,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        82,
+        120
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.582
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        0
+      ],
+      "iterations": 9215,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        14
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.436
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        1
+      ],
+      "iterations": 9215,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        20
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.441
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        0
+      ],
+      "iterations": 9215,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        14
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.331
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 33478,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        88,
+        49
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.057
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        1
+      ],
+      "iterations": 9215,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        20
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.381
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        0
+      ],
+      "iterations": 9215,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        14
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.458
+    },
+    {
+      "index": 5,
+      "seed": 95005,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        0
+      ],
+      "iterations": 9215,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        12,
+        28
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.452
+    },
+    {
+      "index": 4,
+      "seed": 95004,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 68099,
+      "saves": [
+        5,
+        2
+      ],
+      "shots": [
+        137,
+        147
+      ],
+      "homeAttacksDown": true,
+      "seconds": 10.688
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 23585,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        54,
+        52
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.522
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 25023,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        54,
+        60
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.5
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 41085,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        116,
+        85
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.133
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 47557,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        120,
+        82
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.055
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 44254,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        122,
+        103
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.451
+    },
+    {
+      "index": 6,
+      "seed": 95006,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 57557,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        116,
+        121
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.456
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 42520,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        103,
+        85
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.974
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 42520,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        103,
+        85
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.729
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 30317,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        60,
+        58
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.023
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 57817,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        125,
+        145
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.217
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 39130,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        83,
+        97
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.471
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 31636,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        59,
+        67
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.613
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 56223,
+      "saves": [
+        4,
+        1
+      ],
+      "shots": [
+        82,
+        149
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.448
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 57292,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        117,
+        123
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.558
+    },
+    {
+      "index": 7,
+      "seed": 95007,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 64354,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        129,
+        148
+      ],
+      "homeAttacksDown": true,
+      "seconds": 9.779
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 31636,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        59,
+        67
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.465
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 54417,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        131,
+        139
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.008
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 28604,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        45,
+        54
+      ],
+      "homeAttacksDown": false,
+      "seconds": 3.914
+    },
+    {
+      "index": 8,
+      "seed": 95008,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 41577,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        58,
+        134
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.063
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 34077,
+      "saves": [
+        0,
+        3
+      ],
+      "shots": [
+        78,
+        63
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.986
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 34077,
+      "saves": [
+        0,
+        3
+      ],
+      "shots": [
+        78,
+        63
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.275
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 57685,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        134,
+        140
+      ],
+      "homeAttacksDown": true,
+      "seconds": 9.309
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 9361,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        21,
+        22
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.316
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 32934,
+      "saves": [
+        3,
+        0
+      ],
+      "shots": [
+        93,
+        75
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.831
+    },
+    {
+      "index": 9,
+      "seed": 95009,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 68375,
+      "saves": [
+        3,
+        2
+      ],
+      "shots": [
+        178,
+        142
+      ],
+      "homeAttacksDown": true,
+      "seconds": 11.152
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 9361,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        21,
+        22
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.268
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 41196,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        75,
+        108
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.48
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 27095,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        45,
+        59
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.798
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 41703,
+      "saves": [
+        3,
+        0
+      ],
+      "shots": [
+        79,
+        93
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.198
+    },
+    {
+      "index": 10,
+      "seed": 95010,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        4,
+        6
+      ],
+      "iterations": 56578,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        126,
+        108
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.397
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 46416,
+      "saves": [
+        0,
+        3
+      ],
+      "shots": [
+        115,
+        110
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.122
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 50083,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        85,
+        109
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.064
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 32676,
+      "saves": [
+        5,
+        3
+      ],
+      "shots": [
+        49,
+        72
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.121
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 2945,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "homeAttacksDown": true,
+      "seconds": 0.585
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 4447,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        3
+      ],
+      "homeAttacksDown": false,
+      "seconds": 0.733
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 44939,
+      "saves": [
+        0,
+        5
+      ],
+      "shots": [
+        118,
+        104
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.142
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 2945,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "homeAttacksDown": true,
+      "seconds": 0.624
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 2945,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "homeAttacksDown": true,
+      "seconds": 0.571
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 16980,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        26,
+        29
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.603
+    },
+    {
+      "index": 12,
+      "seed": 95012,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 16980,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        26,
+        29
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.587
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 45214,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        79,
+        101
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.976
+    },
+    {
+      "index": 11,
+      "seed": 95011,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 64761,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        155,
+        157
+      ],
+      "homeAttacksDown": false,
+      "seconds": 10.939
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 18498,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        52,
+        44
+      ],
+      "homeAttacksDown": true,
+      "seconds": 2.613
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 36943,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        88,
+        80
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.631
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 43172,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        107,
+        71
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.828
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 43172,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        107,
+        71
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.828
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 27901,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        63,
+        30
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.035
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 39693,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        98,
+        77
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.302
+    },
+    {
+      "index": 13,
+      "seed": 95013,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 46237,
+      "saves": [
+        4,
+        1
+      ],
+      "shots": [
+        100,
+        108
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.688
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 36462,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        58,
+        97
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.657
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 42769,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        89,
+        78
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.752
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 53017,
+      "saves": [
+        1,
+        5
+      ],
+      "shots": [
+        93,
+        113
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.369
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 51697,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        108,
+        96
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.927
+    },
+    {
+      "index": 14,
+      "seed": 95014,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 45582,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        82,
+        94
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.922
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 54125,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        121,
+        88
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.015
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 40277,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        80,
+        100
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.383
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 40277,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        80,
+        100
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.807
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 54125,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        121,
+        88
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.953
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 41097,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        75,
+        100
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.648
+    },
+    {
+      "index": 15,
+      "seed": 95015,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 47006,
+      "saves": [
+        4,
+        1
+      ],
+      "shots": [
+        89,
+        123
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.08
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 38362,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        74,
+        95
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.276
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 46585,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        75,
+        131
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.294
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 39900,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        76,
+        96
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.733
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 46585,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        75,
+        131
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.562
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 41583,
+      "saves": [
+        11,
+        3
+      ],
+      "shots": [
+        105,
+        117
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.124
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 45820,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        85,
+        72
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.502
+    },
+    {
+      "index": 16,
+      "seed": 95016,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 70957,
+      "saves": [
+        5,
+        3
+      ],
+      "shots": [
+        153,
+        185
+      ],
+      "homeAttacksDown": true,
+      "seconds": 11.322
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        4,
+        6
+      ],
+      "iterations": 53857,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        107,
+        116
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.87
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 55121,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        90,
+        113
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.851
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 44661,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        100,
+        92
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.05
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 55121,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        90,
+        113
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.629
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 34270,
+      "saves": [
+        0,
+        6
+      ],
+      "shots": [
+        95,
+        77
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.713
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 33619,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        75,
+        65
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.562
+    },
+    {
+      "index": 17,
+      "seed": 95017,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 49069,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        97,
+        118
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.993
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 14708,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        45,
+        24
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.961
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 34270,
+      "saves": [
+        0,
+        6
+      ],
+      "shots": [
+        95,
+        77
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.651
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 14708,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        45,
+        24
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.073
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 34342,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        75,
+        89
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.745
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 46623,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        107,
+        84
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.632
+    },
+    {
+      "index": 18,
+      "seed": 95018,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 59171,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        135,
+        126
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.492
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 47835,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        109,
+        88
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 7599,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        10
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.014
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 34342,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        75,
+        89
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.757
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 7599,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        10
+      ],
+      "homeAttacksDown": true,
+      "seconds": 0.994
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 12240,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        22,
+        23
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.656
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 34342,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        75,
+        89
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.708
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 7599,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        10
+      ],
+      "homeAttacksDown": true,
+      "seconds": 0.982
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        2
+      ],
+      "iterations": 20470,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        31,
+        36
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.666
+    },
+    {
+      "index": 20,
+      "seed": 95020,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        1
+      ],
+      "iterations": 24333,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        39,
+        47
+      ],
+      "homeAttacksDown": false,
+      "seconds": 3.245
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 28992,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        47,
+        74
+      ],
+      "homeAttacksDown": false,
+      "seconds": 3.901
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 29452,
+      "saves": [
+        3,
+        1
+      ],
+      "shots": [
+        61,
+        82
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.062
+    },
+    {
+      "index": 19,
+      "seed": 95019,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 87163,
+      "saves": [
+        3,
+        3
+      ],
+      "shots": [
+        195,
+        170
+      ],
+      "homeAttacksDown": false,
+      "seconds": 12.778
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 39003,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        81,
+        71
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.692
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 43842,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        86,
+        83
+      ],
+      "homeAttacksDown": true,
+      "seconds": 6.274
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 27897,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        72,
+        55
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.662
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 38650,
+      "saves": [
+        4,
+        1
+      ],
+      "shots": [
+        88,
+        84
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.092
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 18421,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        38,
+        45
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.464
+    },
+    {
+      "index": 21,
+      "seed": 95021,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 43842,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        86,
+        83
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.731
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 13147,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        19,
+        50
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.8
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 18421,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        38,
+        45
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.555
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 13147,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        19,
+        50
+      ],
+      "homeAttacksDown": true,
+      "seconds": 1.998
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 39666,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        81,
+        87
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.194
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 58248,
+      "saves": [
+        1,
+        4
+      ],
+      "shots": [
+        149,
+        119
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.544
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 58248,
+      "saves": [
+        1,
+        4
+      ],
+      "shots": [
+        149,
+        119
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.713
+    },
+    {
+      "index": 22,
+      "seed": 95022,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 77310,
+      "saves": [
+        4,
+        1
+      ],
+      "shots": [
+        136,
+        156
+      ],
+      "homeAttacksDown": false,
+      "seconds": 10.591
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 52407,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        138,
+        105
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.114
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 67948,
+      "saves": [
+        4,
+        2
+      ],
+      "shots": [
+        160,
+        156
+      ],
+      "homeAttacksDown": false,
+      "seconds": 9.35
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 27301,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        61,
+        60
+      ],
+      "homeAttacksDown": false,
+      "seconds": 3.854
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 57134,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        121,
+        98
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.557
+    },
+    {
+      "index": 23,
+      "seed": 95023,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 86279,
+      "saves": [
+        4,
+        5
+      ],
+      "shots": [
+        166,
+        160
+      ],
+      "homeAttacksDown": true,
+      "seconds": 11.359
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 39552,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        70,
+        65
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.936
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 45318,
+      "saves": [
+        0,
+        1
+      ],
+      "shots": [
+        89,
+        99
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.54
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 39552,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        70,
+        65
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.959
+    },
+    {
+      "index": 24,
+      "seed": 95024,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 22589,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        51,
+        38
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.903
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        1,
+        5
+      ],
+      "iterations": 42410,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        92,
+        116
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.33
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 40811,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        91,
+        90
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.192
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 59024,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        148,
+        107
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.201
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 68256,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        163,
+        148
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.262
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 44996,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        97,
+        72
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.722
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 26683,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        80,
+        51
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.449
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 14978,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        43,
+        29
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.887
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 39663,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        99,
+        83
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.905
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 26683,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        80,
+        51
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.39
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        0,
+        5
+      ],
+      "iterations": 14978,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        43,
+        29
+      ],
+      "homeAttacksDown": false,
+      "seconds": 1.919
+    },
+    {
+      "index": 26,
+      "seed": 95026,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 26683,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        80,
+        51
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.515
+    },
+    {
+      "index": 25,
+      "seed": 95025,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 109111,
+      "saves": [
+        8,
+        4
+      ],
+      "shots": [
+        185,
+        229
+      ],
+      "homeAttacksDown": false,
+      "seconds": 13.224
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 20860,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        54,
+        39
+      ],
+      "homeAttacksDown": true,
+      "seconds": 2.993
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 20860,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        54,
+        39
+      ],
+      "homeAttacksDown": true,
+      "seconds": 2.808
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 55251,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        88,
+        96
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 33856,
+      "saves": [
+        3,
+        1
+      ],
+      "shots": [
+        76,
+        64
+      ],
+      "homeAttacksDown": false,
+      "seconds": 4.288
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        0
+      ],
+      "iterations": 23344,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        47,
+        48
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.014
+    },
+    {
+      "index": 27,
+      "seed": 95027,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 55251,
+      "saves": [
+        2,
+        2
+      ],
+      "shots": [
+        88,
+        96
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.957
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 51522,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        103,
+        102
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.537
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 44638,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        117,
+        99
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.713
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 68741,
+      "saves": [
+        0,
+        2
+      ],
+      "shots": [
+        120,
+        161
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.735
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 51522,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        103,
+        102
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.122
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 32023,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        83,
+        75
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.334
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 44638,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        117,
+        99
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.161
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 45606,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        95,
+        80
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.181
+    },
+    {
+      "index": 28,
+      "seed": 95028,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 56472,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        148,
+        103
+      ],
+      "homeAttacksDown": false,
+      "seconds": 9.193
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 18988,
+      "saves": [
+        0,
+        0
+      ],
+      "shots": [
+        37,
+        41
+      ],
+      "homeAttacksDown": false,
+      "seconds": 2.551
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 32023,
+      "saves": [
+        1,
+        0
+      ],
+      "shots": [
+        83,
+        75
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.436
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 45606,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        95,
+        80
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.78
+    },
+    {
+      "index": 29,
+      "seed": 95029,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 34115,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        68,
+        95
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.753
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 37001,
+      "saves": [
+        2,
+        0
+      ],
+      "shots": [
+        97,
+        90
+      ],
+      "homeAttacksDown": true,
+      "seconds": 4.973
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 49804,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        116,
+        118
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.251
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        6,
+        4
+      ],
+      "iterations": 64707,
+      "saves": [
+        7,
+        1
+      ],
+      "shots": [
+        125,
+        152
+      ],
+      "homeAttacksDown": true,
+      "seconds": 9.308
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        3,
+        5
+      ],
+      "iterations": 49804,
+      "saves": [
+        2,
+        1
+      ],
+      "shots": [
+        116,
+        118
+      ],
+      "homeAttacksDown": false,
+      "seconds": 6.911
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 42686,
+      "saves": [
+        3,
+        1
+      ],
+      "shots": [
+        117,
+        75
+      ],
+      "homeAttacksDown": true,
+      "seconds": 5.833
+    },
+    {
+      "index": 30,
+      "seed": 95030,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 40245,
+      "saves": [
+        1,
+        1
+      ],
+      "shots": [
+        92,
+        80
+      ],
+      "homeAttacksDown": false,
+      "seconds": 5.507
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 55,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 30498,
+      "saves": [
+        2,
+        3
+      ],
+      "shots": [
+        109,
+        64
+      ],
+      "homeAttacksDown": true,
+      "seconds": 3.907
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 55,
+      "mirrorPitch": false,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 60104,
+      "saves": [
+        1,
+        2
+      ],
+      "shots": [
+        166,
+        139
+      ],
+      "homeAttacksDown": false,
+      "seconds": 8.199
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 90,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 57407,
+      "saves": [
+        3,
+        4
+      ],
+      "shots": [
+        164,
+        136
+      ],
+      "homeAttacksDown": false,
+      "seconds": 7.958
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 70,
+      "mirrorPitch": true,
+      "score": [
+        2,
+        5
+      ],
+      "iterations": 64829,
+      "saves": [
+        3,
+        2
+      ],
+      "shots": [
+        150,
+        126
+      ],
+      "homeAttacksDown": true,
+      "seconds": 8.768
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 90,
+      "mirrorPitch": true,
+      "score": [
+        5,
+        3
+      ],
+      "iterations": 59425,
+      "saves": [
+        3,
+        5
+      ],
+      "shots": [
+        127,
+        140
+      ],
+      "homeAttacksDown": true,
+      "seconds": 7.922
+    },
+    {
+      "index": 31,
+      "seed": 95031,
+      "saving": 70,
+      "mirrorPitch": false,
+      "score": [
+        5,
+        5
+      ],
+      "iterations": 126059,
+      "saves": [
+        5,
+        4
+      ],
+      "shots": [
+        314,
+        284
+      ],
+      "homeAttacksDown": false,
+      "seconds": 17.634
+    }
+  ]
+}

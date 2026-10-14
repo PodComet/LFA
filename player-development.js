@@ -171,7 +171,6 @@ function getSkillsAtAge(player, targetAge) {
 // Get rating for a player at a hypothetical age
 // Uses stored rating as anchor and applies weighted skill delta
 function getRatingAtAge(player, targetAge) {
-  const currentAge = player.age
   const storedRating = parseInt(player.rating, 10)
   const currentSkills = player.skill
   const targetSkills = getSkillsAtAge(player, targetAge)

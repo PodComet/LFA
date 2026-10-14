@@ -7,3 +7,15 @@ site/media/
 ~*.DDF
 test-output.txt
 data.bak-*/
+
+*.log
+data/photo-jobs/
+
+data/.writer.lock
+data/.server.json
+data/.transaction.json
+data/.revision.json
+data/jobs.json
+data/receipts/
+data/checkpoints/
+data/portraits/

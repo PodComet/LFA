@@ -108,7 +108,7 @@ function getRandomTopPenaltyPosition(matchDetails) {
 function getRandomBottomPenaltyPosition(matchDetails) {
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   let boundaryX = [(pitchWidth / 2.5) + 6, (pitchWidth - (pitchWidth / 2.5) - 6)]
-  let boundaryY = [pitchHeight - (pitchHeight / 20) + 4, pitchHeight]
+  let boundaryY = [pitchHeight - (pitchHeight / 20) - 4, pitchHeight]
   return [getRandomNumber(boundaryX[0], boundaryX[1]), getRandomNumber(boundaryY[0], boundaryY[1])]
 }
 

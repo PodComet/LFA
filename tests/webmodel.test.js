@@ -22,7 +22,7 @@ test('POST /api/simulate persists a legal score with clockEnded/extended flags',
     assert.equal(body.success, true)
     const m = body.match
     assert.equal(m.status, 'completed')
-    assert.equal(m.method, 'simulated')
+    assert.equal(m.method, 'model')
     assert.ok(isLegalFinal(m.score[0], m.score[1]), 'legal final: ' + m.score.join('-'))
     assert.equal(typeof m.clockEnded, 'boolean')
     assert.equal(typeof m.extended, 'boolean')

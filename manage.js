@@ -35,7 +35,6 @@ const historyPath = path.join(__dirname, 'data', 'history.json')
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
 
 function loadLeague() { return JSON.parse(fs.readFileSync(leaguePath, 'utf8')) }
-function saveLeague(data) { fs.writeFileSync(leaguePath, JSON.stringify(data, null, 2)) }
 function loadHistory() {
   if (!fs.existsSync(historyPath)) {
     console.error('No history.json found. Run: LFA_ALLOW_SEED=1 node scripts/archive/generate-history.js')
@@ -43,7 +42,6 @@ function loadHistory() {
   }
   return JSON.parse(fs.readFileSync(historyPath, 'utf8'))
 }
-function saveHistory(data) { fs.writeFileSync(historyPath, JSON.stringify(data, null, 2)) }
 
 // ---------------------------------------------------------------------------
 // Formatting helpers
@@ -369,141 +367,6 @@ function cmdCard(name) {
 // Edit commands
 // ---------------------------------------------------------------------------
 
-function cmdEditPlayer(name, field, value) {
-  const league = loadLeague()
-  const history = loadHistory()
-
-  let foundPlayer = null, foundTeam = null
-  for (const t of league.teams) {
-    const p = t.players.find(p => p.name.toLowerCase() === name.toLowerCase())
-    if (p) { foundPlayer = p; foundTeam = t; break }
-  }
-  if (!foundPlayer) { console.error(`Player not found: ${name}`); return }
-
-  const allowed = ['name', 'position', 'rating']
-  if (!allowed.includes(field)) {
-    console.error(`Invalid field: ${field}. Allowed: ${allowed.join(', ')}`)
-    console.error('For skills, use: node manage.js edit skill <name> <skill> <value>')
-    return
-  }
-
-  const oldValue = foundPlayer[field]
-
-  // If renaming, update history too
-  if (field === 'name') {
-    for (const season of history.seasons) {
-      for (const ps of season.playerSeasonStats) {
-        if (ps.name === oldValue && ps.team === foundTeam.name) {
-          ps.name = value
-        }
-      }
-    }
-    saveHistory(history)
-  }
-
-  foundPlayer[field] = value
-  saveLeague(league)
-  console.log(`  Updated ${name}: ${field} = "${oldValue}" -> "${value}"`)
-}
-
-function cmdEditTeam(teamIdx, field, value) {
-  const league = loadLeague()
-  const team = league.teams[teamIdx]
-  if (!team) { console.error(`Invalid team index: ${teamIdx}`); return }
-
-  if (field === 'colors.primary' || field === 'colors.secondary') {
-    const sub = field.split('.')[1]
-    if (!team.colors) team.colors = {}
-    const old = team.colors[sub]
-    team.colors[sub] = value
-    saveLeague(league)
-    console.log(`  Updated ${team.name}: ${field} = "${old}" -> "${value}"`)
-    return
-  }
-
-  const allowed = ['name', 'rating']
-  if (!allowed.includes(field)) {
-    console.error(`Invalid field: ${field}. Allowed: name, rating, colors.primary, colors.secondary`)
-    return
-  }
-
-  const oldName = team[field]
-
-  // If renaming team, update history too
-  if (field === 'name') {
-    const history = loadHistory()
-    for (const season of history.seasons) {
-      for (const s of season.standings) { if (s.team === oldName) s.team = value }
-      for (const ps of season.playerSeasonStats) { if (ps.team === oldName) ps.team = value }
-      for (const cs of season.coachSeasonStats) { if (cs.team === oldName) cs.team = value }
-      if (season.champion === oldName) season.champion = value
-    }
-    saveHistory(history)
-  }
-
-  team[field] = value
-  saveLeague(league)
-  console.log(`  Updated team ${teamIdx}: ${field} = "${oldName}" -> "${value}"`)
-}
-
-function cmdEditCoach(teamIdx, field, value) {
-  const league = loadLeague()
-  const team = league.teams[teamIdx]
-  if (!team) { console.error(`Invalid team index: ${teamIdx}`); return }
-  if (!team.coach) { console.error(`Team ${team.name} has no coach`); return }
-
-  const allowed = ['name', 'rating', 'style']
-  if (!allowed.includes(field)) {
-    console.error(`Invalid field: ${field}. Allowed: ${allowed.join(', ')}`)
-    return
-  }
-
-  const oldValue = team.coach[field]
-
-  if (field === 'name') {
-    const history = loadHistory()
-    for (const season of history.seasons) {
-      for (const cs of season.coachSeasonStats) {
-        if (cs.coach === oldValue && cs.team === team.name) cs.coach = value
-      }
-    }
-    saveHistory(history)
-  }
-
-  team.coach[field] = value
-  saveLeague(league)
-  console.log(`  Updated ${team.name} coach: ${field} = "${oldValue}" -> "${value}"`)
-}
-
-function cmdEditSkill(name, skill, value) {
-  const league = loadLeague()
-  let foundPlayer = null
-  for (const t of league.teams) {
-    const p = t.players.find(p => p.name.toLowerCase() === name.toLowerCase())
-    if (p) { foundPlayer = p; break }
-  }
-  if (!foundPlayer) { console.error(`Player not found: ${name}`); return }
-
-  const validSkills = ['passing', 'shooting', 'tackling', 'saving', 'agility', 'strength',
-    'penalty_taking', 'jumping', 'speed', 'marking', 'head_game', 'set_piece_taking']
-  if (!validSkills.includes(skill)) {
-    console.error(`Invalid skill: ${skill}. Valid: ${validSkills.join(', ')}`)
-    return
-  }
-
-  const numVal = parseInt(value, 10)
-  if (isNaN(numVal) || numVal < 1 || numVal > 99) {
-    console.error('Skill value must be 1-99')
-    return
-  }
-
-  const old = foundPlayer.skill[skill]
-  foundPlayer.skill[skill] = String(numVal)
-  saveLeague(league)
-  console.log(`  Updated ${foundPlayer.name}: ${skill} = ${old} -> ${numVal}`)
-}
-
-// ---------------------------------------------------------------------------
 // CLI router
 // ---------------------------------------------------------------------------
 const args = process.argv.slice(2)
@@ -534,9 +397,9 @@ if (!cmd) {
   process.exit(0)
 }
 
-const history = cmd !== 'teams' && cmd !== 'edit' ? loadHistory() : null
 
-switch (cmd) {
+if(cmd==='edit')require('./lib/cli-match').edit(args).catch(e=>{console.error(e.message);process.exitCode=1;});
+else switch (cmd) {
   case 'teams':
     cmdTeams()
     break
@@ -582,15 +445,6 @@ switch (cmd) {
   case 'card':
     cmdCard(args.slice(1).join(' '))
     break
-  case 'edit': {
-    const sub = args[1]
-    if (sub === 'player') cmdEditPlayer(args[2], args[3], args.slice(4).join(' '))
-    else if (sub === 'team') cmdEditTeam(parseInt(args[2], 10), args[3], args.slice(4).join(' '))
-    else if (sub === 'coach') cmdEditCoach(parseInt(args[2], 10), args[3], args.slice(4).join(' '))
-    else if (sub === 'skill') cmdEditSkill(args[2], args[3], args[4])
-    else console.error(`Unknown edit target: ${sub}. Use: player, team, coach, skill`)
-    break
-  }
   default:
     console.error(`Unknown command: ${cmd}. Run without arguments for help.`)
 }

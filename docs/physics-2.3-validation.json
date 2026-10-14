@@ -1,0 +1,72 @@
+{
+  "version": "2.3.0",
+  "date": "2026-09-20T00:44:49.481Z",
+  "tests": 100,
+  "websiteMatches": 20,
+  "deterministicReplay": true,
+  "browser": {
+    "goalsRendered": 6,
+    "playPause": true,
+    "scrubbing": true,
+    "mobileWidth": 375,
+    "errors": []
+  },
+  "experiment": {
+    "matchesPerVersion": 192,
+    "independentSeeds": 32,
+    "seedStart": 95000,
+    "baseline": {
+      "keeperBenefit": {
+        "mean": 0.3125,
+        "approximate95": [
+          -0.0834217501704908,
+          0.7084217501704908
+        ],
+        "independentSeeds": 32
+      },
+      "directionEffect": {
+        "mean": -3.8125,
+        "approximate95": [
+          -5.1336599864049095,
+          -2.491340013595091
+        ],
+        "independentSeeds": 32
+      },
+      "kickoffEffect": {
+        "mean": -0.125,
+        "approximate95": [
+          -0.6638159060803247,
+          0.4138159060803247
+        ],
+        "independentSeeds": 32
+      }
+    },
+    "revised": {
+      "keeperBenefit": {
+        "mean": 0.953125,
+        "approximate95": [
+          0.485721018571901,
+          1.420528981428099
+        ],
+        "independentSeeds": 32
+      },
+      "directionEffect": {
+        "mean": 1.125,
+        "approximate95": [
+          -0.20015975908445638,
+          2.4501597590844564
+        ],
+        "independentSeeds": 32
+      },
+      "kickoffEffect": {
+        "mean": -0.8125,
+        "approximate95": [
+          -1.5106398094568072,
+          -0.1143601905431928
+        ],
+        "independentSeeds": 32
+      }
+    },
+    "note": "Equal squads except A keeper saving. Same seeds, both ends, same kickoff owner. Direction measures change in A goal difference for attacking down versus up. Kickoff measures mean kickoff-team goal difference, averaged over both ends. Positive keeper benefit means fewer goals conceded with saving 90 than 55. Approximate intervals cluster the mirrored comparisons by seed. Synthetic sensitivity check, not a real-world realism claim."
+  }
+}

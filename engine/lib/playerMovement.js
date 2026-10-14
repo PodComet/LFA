@@ -37,17 +37,27 @@ function decideMovement(closestPlayer, team, opp, matchDetails) {
 }
 
 function movePlayers(moves, team, opp, matchDetails) {
-  let { position, withPlayer, withTeam } = matchDetails.ball
   for (const thisPlayerMove of moves) {
+    const { position, withPlayer, withTeam } = matchDetails.ball
     if (!matchDetails || matchDetails.endIteration === true) break
     let thisPlayer = thisPlayerMove.player
     let { move } = thisPlayerMove
     let { action } = thisPlayerMove
     if (!thisPlayer.currentPOS || thisPlayer.currentPOS[0] === 'NP') continue
     thisPlayer.currentPOS = completeMovement(matchDetails, thisPlayer.currentPOS, move)
+    if (thisPlayer.hasBall && matchDetails.ball.Player === thisPlayer.playerID) {
+      position[0] = thisPlayer.currentPOS[0]
+      position[1] = thisPlayer.currentPOS[1]
+      position[2] = 0
+    }
     let xPosition = common.isBetween(thisPlayer.currentPOS[0], position[0] - 3, position[0] + 3)
     let yPosition = common.isBetween(thisPlayer.currentPOS[1], position[1] - 3, position[1] + 3)
     let samePositionAsBall = thisPlayer.currentPOS[0] === position[0] && thisPlayer.currentPOS[1] === position[1]
+    const reachableHeight = (Number(thisPlayer.height || 180) + Number(thisPlayer.skill.jumping || 50)) / 10
+    if ((Number(position[2]) || 0) > reachableHeight) continue
+    if (matchDetails.ball.ballOverIterations.length && thisPlayer.playerID === matchDetails.ball.lastTouch.playerID && matchDetails.ball.lastTouch.iterations < 4) continue
+    // Shot catches go through one skill-based save attempt per flight.
+    if(thisPlayer.position==='GK' && require('./goalkeeper').isGoalThreat(matchDetails,thisPlayer) && matchDetails.ball.ballOverIterations.length && (matchDetails.ball.lastTouch.teamID!==team.teamID || matchDetails.ball.kickType==='deflection'))continue;
     let closeWithPlayer = !!((xPosition && yPosition && withPlayer == false))
     if (xPosition && yPosition && withTeam !== team.teamID) {
       if (samePositionAsBall) {
@@ -70,6 +80,7 @@ function executeBallAction(move, team, opp, matchDetails) {
   const { player } = move
   const { action } = move
   handleBallPlayerActions(matchDetails, player, team, opp, action)
+  if (matchDetails.endIteration) return team
   common.removeBallFromAllPlayers(matchDetails)
   matchDetails.ball.Player = ''
   matchDetails.ball.withPlayer = false
@@ -80,9 +91,10 @@ function executeBallAction(move, team, opp, matchDetails) {
 function setClosePlayerTakesBall(matchDetails, thisPlayer, team, opp) {
   if (thisPlayer.offside) {
     matchDetails.iterationLog.push(`${thisPlayer.name} is offside`)
-    if (team.name == matchDetails.kickOffTeam.name) setPositions.setSetpieceKickOffTeam(matchDetails)
-    else setPositions.setSetpieceSecondTeam(matchDetails)
+    if (team.name == matchDetails.kickOffTeam.name) setPositions.setSetpieceSecondTeam(matchDetails)
+    else setPositions.setSetpieceKickOffTeam(matchDetails)
   } else {
+    common.removeBallFromAllPlayers(matchDetails)
     thisPlayer.hasBall = true
     matchDetails.ball.lastTouch.playerName = thisPlayer.name
     matchDetails.ball.lastTouch.playerID = thisPlayer.playerID
@@ -100,17 +112,14 @@ function setClosePlayerTakesBall(matchDetails, thisPlayer, team, opp) {
 
 function completeSlide(matchDetails, thisPlayer, team, opp) {
   let foul = actions.resolveSlide(thisPlayer, team, opp, matchDetails)
-  if (!foul) {
-    if (opp.name == matchDetails.kickOffTeam.name) return setPositions.setSetpieceKickOffTeam(matchDetails)
-    return setPositions.setSetpieceSecondTeam(matchDetails)
-  }
+  if (!foul) return matchDetails
   // No cards in LFA 6v6 — foul is just a free kick
   if (opp.name == matchDetails.kickOffTeam.name) return setPositions.setSetpieceKickOffTeam(matchDetails)
   return setPositions.setSetpieceSecondTeam(matchDetails)
 }
 
 function completeTackleWhenCloseNoBall(matchDetails, thisPlayer, team, opp) {
-  actions.resolveTackle(thisPlayer, team, opp, matchDetails)
+  if (!actions.resolveTackle(thisPlayer, team, opp, matchDetails)) return matchDetails
   // No cards in LFA 6v6 — foul is just a free kick
   if (opp.name == matchDetails.kickOffTeam.name) return setPositions.setSetpieceKickOffTeam(matchDetails)
   return setPositions.setSetpieceSecondTeam(matchDetails)
@@ -165,6 +174,7 @@ function handleBallPlayerActions(matchDetails, thisPlayer, team, opp, action) {
   matchDetails.ball.position = tempArray.map(x => x)
   matchDetails.ball.position[2] = 0
   if (ballActions.includes(action)) {
+    if (matchDetails.ball.restart) thisPlayer.action = 'none'
     ballMoved(matchDetails, thisPlayer, team, opp)
     if (action === `cleared` || action === `boot`) {
       let newPosition = ballMovement.ballKicked(matchDetails, team, thisPlayer)
@@ -209,6 +219,7 @@ function updateInformation(matchDetails, newPosition) {
 
 function getMovement(player, action, opposition, ballX, ballY, matchDetails) {
   const { position } = matchDetails.ball
+  if(player.position==='GK' && !player.hasBall)return require('./goalkeeper').movement(matchDetails,player);
   const ballActions = [`shoot`, `throughBall`, `pass`, `cross`, `cleared`, `boot`, `penalty`]
   if (action === `wait` || ballActions.includes(action)) return [0, 0]
   else if (action === `tackle` || action === `slide`) {
@@ -307,8 +318,8 @@ function getRunMovement(matchDetails, player, ballX, ballY) {
   if (player.fitness > 20) player.fitness = common.round(player.fitness - 0.005, 6)
   let speedFactor = Math.max(1, Math.ceil(parseInt(player.skill.speed || 50, 10) / 50))
   let side = (player.originPOS[1] > matchDetails.pitchSize[1] / 2) ? `bottom` : `top`
-  if (player.hasBall && side == `bottom`) return [common.getRandomNumber(0, 2) * speedFactor, common.getRandomNumber(0, 2) * speedFactor]
-  if (player.hasBall && side == `top`) return [common.getRandomNumber(-2, 0) * speedFactor, common.getRandomNumber(-2, 0) * speedFactor]
+  if (player.hasBall && side == `bottom`) return [common.getRandomNumber(-2, 2) * speedFactor, common.getRandomNumber(-2, 0) * speedFactor]
+  if (player.hasBall && side == `top`) return [common.getRandomNumber(-2, 2) * speedFactor, common.getRandomNumber(0, 2) * speedFactor]
   let movementRun = [-1, 0, 1]
   if (common.isBetween(ballX, -60, 60) && common.isBetween(ballY, -60, 60)) {
     if (common.isBetween(ballX, -60, 0)) move[0] = movementRun[common.getRandomNumber(2, 2)]
@@ -376,7 +387,6 @@ function closestPlayerToBall(closestPlayer, team, matchDetails) {
     }
   }
 
-  setPositions.setIntentPosition(matchDetails, closestPlayerDetails)
   matchDetails.iterationLog.push(`Closest Player to ball: ${closestPlayerDetails.name}`)
 }
 

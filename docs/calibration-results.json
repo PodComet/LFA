@@ -1,0 +1,4433 @@
+{
+  "generatedAt": "2026-09-19T22:58:31.360Z",
+  "pairsPerScenario": 20,
+  "total": 240,
+  "completed": 240,
+  "note": "Mirrored synthetic rosters, neutral venue; Wilson intervals for A win rate. Paired results are correlated; intervals are descriptive, not a real-world realism certificate. Failed workers are reported, never replaced by model results.",
+  "scenarios": {
+    "equal": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 18,
+      "bWins": 18,
+      "draws": 4,
+      "aWinInterval95": [
+        0.307,
+        0.602
+      ],
+      "meanAGoals": 3.8,
+      "meanBGoals": 3.8,
+      "medianSeconds": 2.295,
+      "p95Seconds": 3.978,
+      "substitutions": 156
+    },
+    "direction": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 22,
+      "bWins": 14,
+      "draws": 4,
+      "aWinInterval95": [
+        0.398,
+        0.693
+      ],
+      "meanAGoals": 4.1,
+      "meanBGoals": 3.5,
+      "medianSeconds": 2.367,
+      "p95Seconds": 4.034,
+      "substitutions": 156
+    },
+    "rating-gap": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 32,
+      "bWins": 6,
+      "draws": 2,
+      "aWinInterval95": [
+        0.652,
+        0.895
+      ],
+      "meanAGoals": 4.65,
+      "meanBGoals": 2.45,
+      "medianSeconds": 1.89,
+      "p95Seconds": 3.64,
+      "substitutions": 152
+    },
+    "keeper": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 19,
+      "bWins": 18,
+      "draws": 3,
+      "aWinInterval95": [
+        0.329,
+        0.625
+      ],
+      "meanAGoals": 3.825,
+      "meanBGoals": 3.875,
+      "medianSeconds": 1.973,
+      "p95Seconds": 4.068,
+      "substitutions": 151
+    },
+    "coach-rating": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 28,
+      "bWins": 9,
+      "draws": 3,
+      "aWinInterval95": [
+        0.546,
+        0.819
+      ],
+      "meanAGoals": 4.325,
+      "meanBGoals": 2.6,
+      "medianSeconds": 1.998,
+      "p95Seconds": 3.781,
+      "substitutions": 139
+    },
+    "coach-style": {
+      "attempts": 40,
+      "completed": 40,
+      "failures": 0,
+      "aWins": 21,
+      "bWins": 17,
+      "draws": 2,
+      "aWinInterval95": [
+        0.375,
+        0.671
+      ],
+      "meanAGoals": 3.725,
+      "meanBGoals": 3.525,
+      "medianSeconds": 2.091,
+      "p95Seconds": 3.725,
+      "substitutions": 141
+    }
+  },
+  "rows": [
+    {
+      "scenario": "equal",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 13646,
+      "substitutions": 4,
+      "shots": [
+        22,
+        17
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.655
+    },
+    {
+      "scenario": "equal",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 13646,
+      "substitutions": 4,
+      "shots": [
+        22,
+        17
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.671
+    },
+    {
+      "scenario": "equal",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 12365,
+      "substitutions": 4,
+      "shots": [
+        24,
+        13
+      ],
+      "saves": [
+        9,
+        7
+      ],
+      "seconds": 1.548
+    },
+    {
+      "scenario": "equal",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12365,
+      "substitutions": 4,
+      "shots": [
+        24,
+        13
+      ],
+      "saves": [
+        9,
+        7
+      ],
+      "seconds": 1.547
+    },
+    {
+      "scenario": "equal",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 22926,
+      "substitutions": 4,
+      "shots": [
+        39,
+        20
+      ],
+      "saves": [
+        8,
+        9
+      ],
+      "seconds": 2.706
+    },
+    {
+      "scenario": "equal",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 22926,
+      "substitutions": 4,
+      "shots": [
+        39,
+        20
+      ],
+      "saves": [
+        8,
+        9
+      ],
+      "seconds": 2.715
+    },
+    {
+      "scenario": "equal",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 34476,
+      "substitutions": 4,
+      "shots": [
+        64,
+        35
+      ],
+      "saves": [
+        19,
+        22
+      ],
+      "seconds": 3.978
+    },
+    {
+      "scenario": "equal",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 34476,
+      "substitutions": 4,
+      "shots": [
+        64,
+        35
+      ],
+      "saves": [
+        19,
+        22
+      ],
+      "seconds": 4.006
+    },
+    {
+      "scenario": "equal",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 4,
+      "iterations": 8685,
+      "substitutions": 2,
+      "shots": [
+        21,
+        5
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.091
+    },
+    {
+      "scenario": "equal",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 8685,
+      "substitutions": 2,
+      "shots": [
+        21,
+        5
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.094
+    },
+    {
+      "scenario": "equal",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 15305,
+      "substitutions": 4,
+      "shots": [
+        23,
+        24
+      ],
+      "saves": [
+        7,
+        10
+      ],
+      "seconds": 1.906
+    },
+    {
+      "scenario": "equal",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 15305,
+      "substitutions": 4,
+      "shots": [
+        23,
+        24
+      ],
+      "saves": [
+        7,
+        10
+      ],
+      "seconds": 1.914
+    },
+    {
+      "scenario": "equal",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 23910,
+      "substitutions": 4,
+      "shots": [
+        66,
+        23
+      ],
+      "saves": [
+        12,
+        6
+      ],
+      "seconds": 2.907
+    },
+    {
+      "scenario": "equal",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 23910,
+      "substitutions": 4,
+      "shots": [
+        66,
+        23
+      ],
+      "saves": [
+        12,
+        6
+      ],
+      "seconds": 2.897
+    },
+    {
+      "scenario": "equal",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 12507,
+      "substitutions": 4,
+      "shots": [
+        22,
+        13
+      ],
+      "saves": [
+        7,
+        2
+      ],
+      "seconds": 1.568
+    },
+    {
+      "scenario": "equal",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12507,
+      "substitutions": 4,
+      "shots": [
+        22,
+        13
+      ],
+      "saves": [
+        7,
+        2
+      ],
+      "seconds": 1.573
+    },
+    {
+      "scenario": "equal",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 28282,
+      "substitutions": 4,
+      "shots": [
+        37,
+        25
+      ],
+      "saves": [
+        18,
+        17
+      ],
+      "seconds": 3.29
+    },
+    {
+      "scenario": "equal",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 28282,
+      "substitutions": 4,
+      "shots": [
+        37,
+        25
+      ],
+      "saves": [
+        18,
+        17
+      ],
+      "seconds": 3.272
+    },
+    {
+      "scenario": "equal",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 23283,
+      "substitutions": 4,
+      "shots": [
+        49,
+        16
+      ],
+      "saves": [
+        6,
+        8
+      ],
+      "seconds": 2.788
+    },
+    {
+      "scenario": "equal",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 23283,
+      "substitutions": 4,
+      "shots": [
+        49,
+        16
+      ],
+      "saves": [
+        6,
+        8
+      ],
+      "seconds": 2.816
+    },
+    {
+      "scenario": "equal",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        2
+      ],
+      "seconds": 1.184
+    },
+    {
+      "scenario": "equal",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        2
+      ],
+      "seconds": 1.195
+    },
+    {
+      "scenario": "equal",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 28334,
+      "substitutions": 4,
+      "shots": [
+        52,
+        24
+      ],
+      "saves": [
+        16,
+        17
+      ],
+      "seconds": 3.426
+    },
+    {
+      "scenario": "equal",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 28334,
+      "substitutions": 4,
+      "shots": [
+        52,
+        24
+      ],
+      "saves": [
+        16,
+        17
+      ],
+      "seconds": 3.451
+    },
+    {
+      "scenario": "equal",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 23710,
+      "substitutions": 4,
+      "shots": [
+        45,
+        26
+      ],
+      "saves": [
+        16,
+        4
+      ],
+      "seconds": 2.985
+    },
+    {
+      "scenario": "equal",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 23710,
+      "substitutions": 4,
+      "shots": [
+        45,
+        26
+      ],
+      "saves": [
+        16,
+        4
+      ],
+      "seconds": 2.976
+    },
+    {
+      "scenario": "equal",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 9530,
+      "substitutions": 4,
+      "shots": [
+        21,
+        16
+      ],
+      "saves": [
+        5,
+        4
+      ],
+      "seconds": 1.263
+    },
+    {
+      "scenario": "equal",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 9530,
+      "substitutions": 4,
+      "shots": [
+        21,
+        16
+      ],
+      "saves": [
+        5,
+        4
+      ],
+      "seconds": 1.251
+    },
+    {
+      "scenario": "equal",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 19081,
+      "substitutions": 4,
+      "shots": [
+        37,
+        15
+      ],
+      "saves": [
+        13,
+        11
+      ],
+      "seconds": 2.283
+    },
+    {
+      "scenario": "equal",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 19081,
+      "substitutions": 4,
+      "shots": [
+        37,
+        15
+      ],
+      "saves": [
+        13,
+        11
+      ],
+      "seconds": 2.295
+    },
+    {
+      "scenario": "equal",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 9560,
+      "substitutions": 4,
+      "shots": [
+        15,
+        8
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.247
+    },
+    {
+      "scenario": "equal",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 9560,
+      "substitutions": 4,
+      "shots": [
+        15,
+        8
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.259
+    },
+    {
+      "scenario": "equal",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 28142,
+      "substitutions": 4,
+      "shots": [
+        50,
+        32
+      ],
+      "saves": [
+        15,
+        8
+      ],
+      "seconds": 3.397
+    },
+    {
+      "scenario": "equal",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 28142,
+      "substitutions": 4,
+      "shots": [
+        50,
+        32
+      ],
+      "saves": [
+        15,
+        8
+      ],
+      "seconds": 3.397
+    },
+    {
+      "scenario": "equal",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 15565,
+      "substitutions": 4,
+      "shots": [
+        32,
+        16
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.899
+    },
+    {
+      "scenario": "equal",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 15565,
+      "substitutions": 4,
+      "shots": [
+        32,
+        16
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.905
+    },
+    {
+      "scenario": "equal",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 19203,
+      "substitutions": 4,
+      "shots": [
+        29,
+        16
+      ],
+      "saves": [
+        3,
+        8
+      ],
+      "seconds": 2.305
+    },
+    {
+      "scenario": "equal",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 19203,
+      "substitutions": 4,
+      "shots": [
+        29,
+        16
+      ],
+      "saves": [
+        3,
+        8
+      ],
+      "seconds": 2.295
+    },
+    {
+      "scenario": "equal",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 19023,
+      "substitutions": 4,
+      "shots": [
+        31,
+        21
+      ],
+      "saves": [
+        11,
+        13
+      ],
+      "seconds": 2.366
+    },
+    {
+      "scenario": "equal",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 19023,
+      "substitutions": 4,
+      "shots": [
+        31,
+        21
+      ],
+      "saves": [
+        11,
+        13
+      ],
+      "seconds": 2.371
+    },
+    {
+      "scenario": "direction",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 13646,
+      "substitutions": 4,
+      "shots": [
+        17,
+        22
+      ],
+      "saves": [
+        4,
+        6
+      ],
+      "seconds": 1.662
+    },
+    {
+      "scenario": "direction",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 13646,
+      "substitutions": 4,
+      "shots": [
+        22,
+        17
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.672
+    },
+    {
+      "scenario": "direction",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12365,
+      "substitutions": 4,
+      "shots": [
+        13,
+        24
+      ],
+      "saves": [
+        7,
+        9
+      ],
+      "seconds": 1.56
+    },
+    {
+      "scenario": "direction",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12365,
+      "substitutions": 4,
+      "shots": [
+        24,
+        13
+      ],
+      "saves": [
+        9,
+        7
+      ],
+      "seconds": 1.553
+    },
+    {
+      "scenario": "direction",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 22926,
+      "substitutions": 4,
+      "shots": [
+        39,
+        20
+      ],
+      "saves": [
+        8,
+        9
+      ],
+      "seconds": 2.703
+    },
+    {
+      "scenario": "direction",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 22926,
+      "substitutions": 4,
+      "shots": [
+        20,
+        39
+      ],
+      "saves": [
+        9,
+        8
+      ],
+      "seconds": 2.716
+    },
+    {
+      "scenario": "direction",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 34476,
+      "substitutions": 4,
+      "shots": [
+        35,
+        64
+      ],
+      "saves": [
+        22,
+        19
+      ],
+      "seconds": 4.034
+    },
+    {
+      "scenario": "direction",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 34476,
+      "substitutions": 4,
+      "shots": [
+        64,
+        35
+      ],
+      "saves": [
+        19,
+        22
+      ],
+      "seconds": 4.052
+    },
+    {
+      "scenario": "direction",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 8685,
+      "substitutions": 2,
+      "shots": [
+        5,
+        21
+      ],
+      "saves": [
+        3,
+        7
+      ],
+      "seconds": 1.099
+    },
+    {
+      "scenario": "direction",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 8685,
+      "substitutions": 2,
+      "shots": [
+        21,
+        5
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.098
+    },
+    {
+      "scenario": "direction",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 15305,
+      "substitutions": 4,
+      "shots": [
+        24,
+        23
+      ],
+      "saves": [
+        10,
+        7
+      ],
+      "seconds": 1.924
+    },
+    {
+      "scenario": "direction",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 15305,
+      "substitutions": 4,
+      "shots": [
+        23,
+        24
+      ],
+      "saves": [
+        7,
+        10
+      ],
+      "seconds": 1.924
+    },
+    {
+      "scenario": "direction",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 23910,
+      "substitutions": 4,
+      "shots": [
+        23,
+        66
+      ],
+      "saves": [
+        6,
+        12
+      ],
+      "seconds": 2.92
+    },
+    {
+      "scenario": "direction",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 23910,
+      "substitutions": 4,
+      "shots": [
+        66,
+        23
+      ],
+      "saves": [
+        12,
+        6
+      ],
+      "seconds": 2.91
+    },
+    {
+      "scenario": "direction",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12507,
+      "substitutions": 4,
+      "shots": [
+        13,
+        22
+      ],
+      "saves": [
+        2,
+        7
+      ],
+      "seconds": 1.559
+    },
+    {
+      "scenario": "direction",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12507,
+      "substitutions": 4,
+      "shots": [
+        22,
+        13
+      ],
+      "saves": [
+        7,
+        2
+      ],
+      "seconds": 1.559
+    },
+    {
+      "scenario": "direction",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 28282,
+      "substitutions": 4,
+      "shots": [
+        25,
+        37
+      ],
+      "saves": [
+        17,
+        18
+      ],
+      "seconds": 3.253
+    },
+    {
+      "scenario": "direction",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 28282,
+      "substitutions": 4,
+      "shots": [
+        37,
+        25
+      ],
+      "saves": [
+        18,
+        17
+      ],
+      "seconds": 3.252
+    },
+    {
+      "scenario": "direction",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 23283,
+      "substitutions": 4,
+      "shots": [
+        16,
+        49
+      ],
+      "saves": [
+        8,
+        6
+      ],
+      "seconds": 2.794
+    },
+    {
+      "scenario": "direction",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 23283,
+      "substitutions": 4,
+      "shots": [
+        49,
+        16
+      ],
+      "saves": [
+        6,
+        8
+      ],
+      "seconds": 2.792
+    },
+    {
+      "scenario": "direction",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        9,
+        13
+      ],
+      "saves": [
+        2,
+        3
+      ],
+      "seconds": 1.154
+    },
+    {
+      "scenario": "direction",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        2
+      ],
+      "seconds": 1.151
+    },
+    {
+      "scenario": "direction",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 28334,
+      "substitutions": 4,
+      "shots": [
+        52,
+        24
+      ],
+      "saves": [
+        16,
+        17
+      ],
+      "seconds": 3.368
+    },
+    {
+      "scenario": "direction",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 28334,
+      "substitutions": 4,
+      "shots": [
+        24,
+        52
+      ],
+      "saves": [
+        17,
+        16
+      ],
+      "seconds": 3.407
+    },
+    {
+      "scenario": "direction",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 23710,
+      "substitutions": 4,
+      "shots": [
+        26,
+        45
+      ],
+      "saves": [
+        4,
+        16
+      ],
+      "seconds": 2.972
+    },
+    {
+      "scenario": "direction",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 23710,
+      "substitutions": 4,
+      "shots": [
+        45,
+        26
+      ],
+      "saves": [
+        16,
+        4
+      ],
+      "seconds": 2.946
+    },
+    {
+      "scenario": "direction",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 9530,
+      "substitutions": 4,
+      "shots": [
+        16,
+        21
+      ],
+      "saves": [
+        4,
+        5
+      ],
+      "seconds": 1.277
+    },
+    {
+      "scenario": "direction",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 9530,
+      "substitutions": 4,
+      "shots": [
+        21,
+        16
+      ],
+      "saves": [
+        5,
+        4
+      ],
+      "seconds": 1.274
+    },
+    {
+      "scenario": "direction",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 19081,
+      "substitutions": 4,
+      "shots": [
+        15,
+        37
+      ],
+      "saves": [
+        11,
+        13
+      ],
+      "seconds": 2.367
+    },
+    {
+      "scenario": "direction",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 19081,
+      "substitutions": 4,
+      "shots": [
+        37,
+        15
+      ],
+      "saves": [
+        13,
+        11
+      ],
+      "seconds": 2.432
+    },
+    {
+      "scenario": "direction",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 9560,
+      "substitutions": 4,
+      "shots": [
+        8,
+        15
+      ],
+      "saves": [
+        4,
+        8
+      ],
+      "seconds": 1.305
+    },
+    {
+      "scenario": "direction",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 9560,
+      "substitutions": 4,
+      "shots": [
+        15,
+        8
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.291
+    },
+    {
+      "scenario": "direction",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 28142,
+      "substitutions": 4,
+      "shots": [
+        32,
+        50
+      ],
+      "saves": [
+        8,
+        15
+      ],
+      "seconds": 3.41
+    },
+    {
+      "scenario": "direction",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 28142,
+      "substitutions": 4,
+      "shots": [
+        50,
+        32
+      ],
+      "saves": [
+        15,
+        8
+      ],
+      "seconds": 3.398
+    },
+    {
+      "scenario": "direction",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 15565,
+      "substitutions": 4,
+      "shots": [
+        16,
+        32
+      ],
+      "saves": [
+        3,
+        7
+      ],
+      "seconds": 1.94
+    },
+    {
+      "scenario": "direction",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 15565,
+      "substitutions": 4,
+      "shots": [
+        32,
+        16
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.916
+    },
+    {
+      "scenario": "direction",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 19203,
+      "substitutions": 4,
+      "shots": [
+        16,
+        29
+      ],
+      "saves": [
+        8,
+        3
+      ],
+      "seconds": 2.352
+    },
+    {
+      "scenario": "direction",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 19203,
+      "substitutions": 4,
+      "shots": [
+        29,
+        16
+      ],
+      "saves": [
+        3,
+        8
+      ],
+      "seconds": 2.354
+    },
+    {
+      "scenario": "direction",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 19023,
+      "substitutions": 4,
+      "shots": [
+        31,
+        21
+      ],
+      "saves": [
+        11,
+        13
+      ],
+      "seconds": 2.389
+    },
+    {
+      "scenario": "direction",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 19023,
+      "substitutions": 4,
+      "shots": [
+        21,
+        31
+      ],
+      "saves": [
+        13,
+        11
+      ],
+      "seconds": 2.428
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 10976,
+      "substitutions": 4,
+      "shots": [
+        18,
+        12
+      ],
+      "saves": [
+        4,
+        9
+      ],
+      "seconds": 1.391
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 18118,
+      "substitutions": 4,
+      "shots": [
+        33,
+        18
+      ],
+      "saves": [
+        10,
+        2
+      ],
+      "seconds": 2.275
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13889,
+      "substitutions": 4,
+      "shots": [
+        25,
+        21
+      ],
+      "saves": [
+        7,
+        5
+      ],
+      "seconds": 1.693
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 15384,
+      "substitutions": 4,
+      "shots": [
+        31,
+        19
+      ],
+      "saves": [
+        7,
+        11
+      ],
+      "seconds": 1.948
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13101,
+      "substitutions": 4,
+      "shots": [
+        35,
+        12
+      ],
+      "saves": [
+        3,
+        8
+      ],
+      "seconds": 1.645
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 14251,
+      "substitutions": 4,
+      "shots": [
+        36,
+        14
+      ],
+      "saves": [
+        6,
+        6
+      ],
+      "seconds": 1.824
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 17535,
+      "substitutions": 4,
+      "shots": [
+        37,
+        14
+      ],
+      "saves": [
+        7,
+        8
+      ],
+      "seconds": 2.062
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 8353,
+      "substitutions": 0,
+      "shots": [
+        10,
+        10
+      ],
+      "saves": [
+        4,
+        2
+      ],
+      "seconds": 1.026
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 10152,
+      "substitutions": 4,
+      "shots": [
+        46,
+        7
+      ],
+      "saves": [
+        9,
+        13
+      ],
+      "seconds": 1.298
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 12945,
+      "substitutions": 4,
+      "shots": [
+        24,
+        19
+      ],
+      "saves": [
+        4,
+        1
+      ],
+      "seconds": 1.617
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 12532,
+      "substitutions": 4,
+      "shots": [
+        31,
+        18
+      ],
+      "saves": [
+        4,
+        7
+      ],
+      "seconds": 1.479
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13051,
+      "substitutions": 4,
+      "shots": [
+        27,
+        18
+      ],
+      "saves": [
+        8,
+        6
+      ],
+      "seconds": 1.636
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13260,
+      "substitutions": 4,
+      "shots": [
+        28,
+        8
+      ],
+      "saves": [
+        8,
+        6
+      ],
+      "seconds": 1.691
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 17900,
+      "substitutions": 4,
+      "shots": [
+        46,
+        22
+      ],
+      "saves": [
+        6,
+        11
+      ],
+      "seconds": 2.128
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 27560,
+      "substitutions": 4,
+      "shots": [
+        60,
+        26
+      ],
+      "saves": [
+        19,
+        10
+      ],
+      "seconds": 3.35
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 15387,
+      "substitutions": 4,
+      "shots": [
+        25,
+        23
+      ],
+      "saves": [
+        15,
+        5
+      ],
+      "seconds": 1.905
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 16500,
+      "substitutions": 4,
+      "shots": [
+        46,
+        12
+      ],
+      "saves": [
+        6,
+        16
+      ],
+      "seconds": 1.989
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 12103,
+      "substitutions": 4,
+      "shots": [
+        30,
+        12
+      ],
+      "saves": [
+        9,
+        5
+      ],
+      "seconds": 1.561
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 29377,
+      "substitutions": 4,
+      "shots": [
+        70,
+        29
+      ],
+      "saves": [
+        24,
+        14
+      ],
+      "seconds": 3.64
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 16086,
+      "substitutions": 4,
+      "shots": [
+        35,
+        23
+      ],
+      "saves": [
+        6,
+        8
+      ],
+      "seconds": 2.064
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 14526,
+      "substitutions": 4,
+      "shots": [
+        35,
+        9
+      ],
+      "saves": [
+        6,
+        9
+      ],
+      "seconds": 1.782
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 20170,
+      "substitutions": 4,
+      "shots": [
+        41,
+        24
+      ],
+      "saves": [
+        18,
+        4
+      ],
+      "seconds": 2.431
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 14398,
+      "substitutions": 4,
+      "shots": [
+        38,
+        14
+      ],
+      "saves": [
+        10,
+        10
+      ],
+      "seconds": 1.813
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12705,
+      "substitutions": 4,
+      "shots": [
+        25,
+        11
+      ],
+      "saves": [
+        2,
+        6
+      ],
+      "seconds": 1.577
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 12374,
+      "substitutions": 4,
+      "shots": [
+        34,
+        17
+      ],
+      "saves": [
+        11,
+        10
+      ],
+      "seconds": 1.509
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 8052,
+      "substitutions": 0,
+      "shots": [
+        13,
+        14
+      ],
+      "saves": [
+        10,
+        3
+      ],
+      "seconds": 0.964
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 15793,
+      "substitutions": 4,
+      "shots": [
+        29,
+        27
+      ],
+      "saves": [
+        9,
+        10
+      ],
+      "seconds": 1.888
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 15729,
+      "substitutions": 4,
+      "shots": [
+        35,
+        13
+      ],
+      "saves": [
+        8,
+        10
+      ],
+      "seconds": 1.89
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 22059,
+      "substitutions": 4,
+      "shots": [
+        41,
+        37
+      ],
+      "saves": [
+        12,
+        10
+      ],
+      "seconds": 2.667
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 19525,
+      "substitutions": 4,
+      "shots": [
+        43,
+        20
+      ],
+      "saves": [
+        8,
+        9
+      ],
+      "seconds": 2.28
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 24900,
+      "substitutions": 4,
+      "shots": [
+        41,
+        27
+      ],
+      "saves": [
+        18,
+        4
+      ],
+      "seconds": 3.021
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 15520,
+      "substitutions": 4,
+      "shots": [
+        31,
+        16
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.836
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 21733,
+      "substitutions": 4,
+      "shots": [
+        49,
+        20
+      ],
+      "saves": [
+        6,
+        16
+      ],
+      "seconds": 2.595
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 22696,
+      "substitutions": 4,
+      "shots": [
+        57,
+        15
+      ],
+      "saves": [
+        10,
+        12
+      ],
+      "seconds": 2.625
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 31486,
+      "substitutions": 4,
+      "shots": [
+        48,
+        46
+      ],
+      "saves": [
+        14,
+        6
+      ],
+      "seconds": 3.719
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13237,
+      "substitutions": 4,
+      "shots": [
+        21,
+        20
+      ],
+      "saves": [
+        10,
+        6
+      ],
+      "seconds": 1.659
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 18133,
+      "substitutions": 4,
+      "shots": [
+        45,
+        20
+      ],
+      "saves": [
+        8,
+        8
+      ],
+      "seconds": 2.222
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 19642,
+      "substitutions": 4,
+      "shots": [
+        46,
+        22
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 2.351
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13443,
+      "substitutions": 4,
+      "shots": [
+        41,
+        14
+      ],
+      "saves": [
+        10,
+        7
+      ],
+      "seconds": 1.668
+    },
+    {
+      "scenario": "keeper",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 8311,
+      "substitutions": 0,
+      "shots": [
+        14,
+        12
+      ],
+      "saves": [
+        5,
+        2
+      ],
+      "seconds": 1.097
+    },
+    {
+      "scenario": "rating-gap",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 21531,
+      "substitutions": 4,
+      "shots": [
+        52,
+        19
+      ],
+      "saves": [
+        17,
+        15
+      ],
+      "seconds": 2.707
+    },
+    {
+      "scenario": "keeper",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 13646,
+      "substitutions": 4,
+      "shots": [
+        22,
+        17
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.674
+    },
+    {
+      "scenario": "keeper",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 10257,
+      "substitutions": 4,
+      "shots": [
+        21,
+        11
+      ],
+      "saves": [
+        14,
+        7
+      ],
+      "seconds": 1.304
+    },
+    {
+      "scenario": "keeper",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 11336,
+      "substitutions": 4,
+      "shots": [
+        18,
+        9
+      ],
+      "saves": [
+        9,
+        9
+      ],
+      "seconds": 1.426
+    },
+    {
+      "scenario": "keeper",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 20787,
+      "substitutions": 4,
+      "shots": [
+        38,
+        16
+      ],
+      "saves": [
+        7,
+        10
+      ],
+      "seconds": 2.542
+    },
+    {
+      "scenario": "keeper",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 30877,
+      "substitutions": 4,
+      "shots": [
+        62,
+        28
+      ],
+      "saves": [
+        15,
+        10
+      ],
+      "seconds": 3.718
+    },
+    {
+      "scenario": "keeper",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 24617,
+      "substitutions": 4,
+      "shots": [
+        39,
+        23
+      ],
+      "saves": [
+        19,
+        10
+      ],
+      "seconds": 3.028
+    },
+    {
+      "scenario": "keeper",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 19125,
+      "substitutions": 4,
+      "shots": [
+        39,
+        24
+      ],
+      "saves": [
+        10,
+        9
+      ],
+      "seconds": 2.433
+    },
+    {
+      "scenario": "keeper",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 4,
+      "iterations": 8506,
+      "substitutions": 3,
+      "shots": [
+        19,
+        4
+      ],
+      "saves": [
+        7,
+        3
+      ],
+      "seconds": 1.096
+    },
+    {
+      "scenario": "keeper",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 11003,
+      "substitutions": 4,
+      "shots": [
+        24,
+        4
+      ],
+      "saves": [
+        10,
+        4
+      ],
+      "seconds": 1.4
+    },
+    {
+      "scenario": "keeper",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 13940,
+      "substitutions": 4,
+      "shots": [
+        24,
+        23
+      ],
+      "saves": [
+        8,
+        7
+      ],
+      "seconds": 1.75
+    },
+    {
+      "scenario": "keeper",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 14997,
+      "substitutions": 4,
+      "shots": [
+        22,
+        25
+      ],
+      "saves": [
+        6,
+        8
+      ],
+      "seconds": 1.918
+    },
+    {
+      "scenario": "keeper",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 15760,
+      "substitutions": 4,
+      "shots": [
+        25,
+        23
+      ],
+      "saves": [
+        16,
+        1
+      ],
+      "seconds": 2.06
+    },
+    {
+      "scenario": "keeper",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 6680,
+      "substitutions": 0,
+      "shots": [
+        15,
+        6
+      ],
+      "saves": [
+        2,
+        3
+      ],
+      "seconds": 0.827
+    },
+    {
+      "scenario": "keeper",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12507,
+      "substitutions": 4,
+      "shots": [
+        22,
+        13
+      ],
+      "saves": [
+        7,
+        2
+      ],
+      "seconds": 1.578
+    },
+    {
+      "scenario": "keeper",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 32741,
+      "substitutions": 4,
+      "shots": [
+        62,
+        28
+      ],
+      "saves": [
+        18,
+        25
+      ],
+      "seconds": 3.881
+    },
+    {
+      "scenario": "keeper",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 15726,
+      "substitutions": 4,
+      "shots": [
+        24,
+        13
+      ],
+      "saves": [
+        14,
+        10
+      ],
+      "seconds": 1.984
+    },
+    {
+      "scenario": "keeper",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 14627,
+      "substitutions": 4,
+      "shots": [
+        25,
+        15
+      ],
+      "saves": [
+        11,
+        5
+      ],
+      "seconds": 1.798
+    },
+    {
+      "scenario": "keeper",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 20526,
+      "substitutions": 4,
+      "shots": [
+        44,
+        16
+      ],
+      "saves": [
+        7,
+        9
+      ],
+      "seconds": 2.691
+    },
+    {
+      "scenario": "keeper",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 21370,
+      "substitutions": 4,
+      "shots": [
+        52,
+        19
+      ],
+      "saves": [
+        12,
+        11
+      ],
+      "seconds": 2.828
+    },
+    {
+      "scenario": "keeper",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        2
+      ],
+      "seconds": 1.293
+    },
+    {
+      "scenario": "keeper",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 9202,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        2
+      ],
+      "seconds": 1.292
+    },
+    {
+      "scenario": "keeper",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 9770,
+      "substitutions": 4,
+      "shots": [
+        18,
+        9
+      ],
+      "saves": [
+        4,
+        4
+      ],
+      "seconds": 1.358
+    },
+    {
+      "scenario": "keeper",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 12707,
+      "substitutions": 4,
+      "shots": [
+        32,
+        13
+      ],
+      "saves": [
+        6,
+        7
+      ],
+      "seconds": 1.799
+    },
+    {
+      "scenario": "keeper",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 16997,
+      "substitutions": 4,
+      "shots": [
+        39,
+        13
+      ],
+      "saves": [
+        12,
+        4
+      ],
+      "seconds": 2.39
+    },
+    {
+      "scenario": "keeper",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 30366,
+      "substitutions": 4,
+      "shots": [
+        51,
+        26
+      ],
+      "saves": [
+        20,
+        7
+      ],
+      "seconds": 3.924
+    },
+    {
+      "scenario": "keeper",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 11770,
+      "substitutions": 4,
+      "shots": [
+        33,
+        8
+      ],
+      "saves": [
+        3,
+        6
+      ],
+      "seconds": 1.601
+    },
+    {
+      "scenario": "keeper",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 18114,
+      "substitutions": 4,
+      "shots": [
+        45,
+        19
+      ],
+      "saves": [
+        5,
+        16
+      ],
+      "seconds": 2.374
+    },
+    {
+      "scenario": "keeper",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 10462,
+      "substitutions": 4,
+      "shots": [
+        27,
+        9
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.356
+    },
+    {
+      "scenario": "keeper",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 32034,
+      "substitutions": 4,
+      "shots": [
+        59,
+        24
+      ],
+      "saves": [
+        17,
+        12
+      ],
+      "seconds": 4.068
+    },
+    {
+      "scenario": "keeper",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 10698,
+      "substitutions": 4,
+      "shots": [
+        16,
+        9
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.424
+    },
+    {
+      "scenario": "keeper",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 25165,
+      "substitutions": 4,
+      "shots": [
+        47,
+        22
+      ],
+      "saves": [
+        11,
+        16
+      ],
+      "seconds": 3.197
+    },
+    {
+      "scenario": "keeper",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 25020,
+      "substitutions": 4,
+      "shots": [
+        38,
+        15
+      ],
+      "saves": [
+        19,
+        8
+      ],
+      "seconds": 2.991
+    },
+    {
+      "scenario": "keeper",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 13658,
+      "substitutions": 4,
+      "shots": [
+        33,
+        17
+      ],
+      "saves": [
+        7,
+        6
+      ],
+      "seconds": 1.973
+    },
+    {
+      "scenario": "keeper",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 10154,
+      "substitutions": 4,
+      "shots": [
+        21,
+        11
+      ],
+      "saves": [
+        6,
+        2
+      ],
+      "seconds": 1.55
+    },
+    {
+      "scenario": "keeper",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 15099,
+      "substitutions": 4,
+      "shots": [
+        26,
+        17
+      ],
+      "saves": [
+        8,
+        4
+      ],
+      "seconds": 1.862
+    },
+    {
+      "scenario": "keeper",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 22737,
+      "substitutions": 4,
+      "shots": [
+        46,
+        16
+      ],
+      "saves": [
+        12,
+        11
+      ],
+      "seconds": 2.797
+    },
+    {
+      "scenario": "keeper",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 17728,
+      "substitutions": 4,
+      "shots": [
+        31,
+        14
+      ],
+      "saves": [
+        3,
+        8
+      ],
+      "seconds": 2.267
+    },
+    {
+      "scenario": "keeper",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 38946,
+      "substitutions": 4,
+      "shots": [
+        78,
+        33
+      ],
+      "saves": [
+        25,
+        20
+      ],
+      "seconds": 4.716
+    },
+    {
+      "scenario": "keeper",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 19773,
+      "substitutions": 4,
+      "shots": [
+        38,
+        23
+      ],
+      "saves": [
+        13,
+        16
+      ],
+      "seconds": 2.448
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 16335,
+      "substitutions": 4,
+      "shots": [
+        26,
+        18
+      ],
+      "saves": [
+        10,
+        1
+      ],
+      "seconds": 2.08
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 30793,
+      "substitutions": 4,
+      "shots": [
+        65,
+        26
+      ],
+      "saves": [
+        13,
+        11
+      ],
+      "seconds": 3.637
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 16123,
+      "substitutions": 4,
+      "shots": [
+        23,
+        11
+      ],
+      "saves": [
+        5,
+        5
+      ],
+      "seconds": 2.08
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 26870,
+      "substitutions": 4,
+      "shots": [
+        60,
+        16
+      ],
+      "saves": [
+        9,
+        12
+      ],
+      "seconds": 3.224
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 14700,
+      "substitutions": 4,
+      "shots": [
+        21,
+        14
+      ],
+      "saves": [
+        3,
+        7
+      ],
+      "seconds": 1.9
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 17256,
+      "substitutions": 4,
+      "shots": [
+        34,
+        15
+      ],
+      "saves": [
+        12,
+        7
+      ],
+      "seconds": 2.183
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 8424,
+      "substitutions": 1,
+      "shots": [
+        19,
+        6
+      ],
+      "saves": [
+        4,
+        4
+      ],
+      "seconds": 1.086
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 24359,
+      "substitutions": 4,
+      "shots": [
+        48,
+        18
+      ],
+      "saves": [
+        18,
+        10
+      ],
+      "seconds": 3.041
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 4619,
+      "substitutions": 0,
+      "shots": [
+        10,
+        2
+      ],
+      "saves": [
+        1,
+        1
+      ],
+      "seconds": 0.654
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 28344,
+      "substitutions": 4,
+      "shots": [
+        56,
+        18
+      ],
+      "saves": [
+        15,
+        23
+      ],
+      "seconds": 3.433
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 8483,
+      "substitutions": 2,
+      "shots": [
+        19,
+        5
+      ],
+      "saves": [
+        1,
+        5
+      ],
+      "seconds": 1.095
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 10584,
+      "substitutions": 4,
+      "shots": [
+        16,
+        13
+      ],
+      "saves": [
+        3,
+        1
+      ],
+      "seconds": 1.382
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 4304,
+      "substitutions": 0,
+      "shots": [
+        13,
+        2
+      ],
+      "saves": [
+        2,
+        2
+      ],
+      "seconds": 0.563
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 11074,
+      "substitutions": 4,
+      "shots": [
+        13,
+        9
+      ],
+      "saves": [
+        3,
+        10
+      ],
+      "seconds": 1.44
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 14490,
+      "substitutions": 4,
+      "shots": [
+        24,
+        15
+      ],
+      "saves": [
+        4,
+        7
+      ],
+      "seconds": 1.816
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 17616,
+      "substitutions": 4,
+      "shots": [
+        32,
+        14
+      ],
+      "saves": [
+        8,
+        6
+      ],
+      "seconds": 2.2
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 15541,
+      "substitutions": 4,
+      "shots": [
+        28,
+        11
+      ],
+      "saves": [
+        8,
+        3
+      ],
+      "seconds": 1.883
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 25461,
+      "substitutions": 4,
+      "shots": [
+        46,
+        22
+      ],
+      "saves": [
+        23,
+        14
+      ],
+      "seconds": 3.094
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 14230,
+      "substitutions": 4,
+      "shots": [
+        29,
+        13
+      ],
+      "saves": [
+        11,
+        6
+      ],
+      "seconds": 1.758
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 15242,
+      "substitutions": 4,
+      "shots": [
+        34,
+        13
+      ],
+      "saves": [
+        6,
+        5
+      ],
+      "seconds": 1.807
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 27159,
+      "substitutions": 4,
+      "shots": [
+        60,
+        18
+      ],
+      "saves": [
+        15,
+        11
+      ],
+      "seconds": 3.248
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 11675,
+      "substitutions": 4,
+      "shots": [
+        23,
+        6
+      ],
+      "saves": [
+        7,
+        5
+      ],
+      "seconds": 1.536
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 15104,
+      "substitutions": 4,
+      "shots": [
+        36,
+        12
+      ],
+      "saves": [
+        9,
+        6
+      ],
+      "seconds": 1.829
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 22490,
+      "substitutions": 4,
+      "shots": [
+        44,
+        19
+      ],
+      "saves": [
+        10,
+        7
+      ],
+      "seconds": 2.76
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 12489,
+      "substitutions": 4,
+      "shots": [
+        24,
+        11
+      ],
+      "saves": [
+        1,
+        5
+      ],
+      "seconds": 1.567
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 31572,
+      "substitutions": 4,
+      "shots": [
+        61,
+        19
+      ],
+      "saves": [
+        19,
+        13
+      ],
+      "seconds": 3.781
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 7563,
+      "substitutions": 0,
+      "shots": [
+        14,
+        5
+      ],
+      "saves": [
+        8,
+        1
+      ],
+      "seconds": 0.944
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 16443,
+      "substitutions": 4,
+      "shots": [
+        41,
+        18
+      ],
+      "saves": [
+        5,
+        6
+      ],
+      "seconds": 1.998
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 14631,
+      "substitutions": 4,
+      "shots": [
+        27,
+        15
+      ],
+      "saves": [
+        11,
+        12
+      ],
+      "seconds": 1.82
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 12953,
+      "substitutions": 4,
+      "shots": [
+        25,
+        7
+      ],
+      "saves": [
+        6,
+        9
+      ],
+      "seconds": 1.605
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 37874,
+      "substitutions": 4,
+      "shots": [
+        71,
+        41
+      ],
+      "saves": [
+        8,
+        22
+      ],
+      "seconds": 4.425
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 17274,
+      "substitutions": 4,
+      "shots": [
+        25,
+        20
+      ],
+      "saves": [
+        11,
+        3
+      ],
+      "seconds": 2.065
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 9666,
+      "substitutions": 4,
+      "shots": [
+        20,
+        8
+      ],
+      "saves": [
+        5,
+        1
+      ],
+      "seconds": 1.17
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 23985,
+      "substitutions": 4,
+      "shots": [
+        47,
+        19
+      ],
+      "saves": [
+        15,
+        8
+      ],
+      "seconds": 2.977
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 22879,
+      "substitutions": 4,
+      "shots": [
+        44,
+        21
+      ],
+      "saves": [
+        15,
+        7
+      ],
+      "seconds": 2.802
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 11656,
+      "substitutions": 4,
+      "shots": [
+        24,
+        5
+      ],
+      "saves": [
+        6,
+        6
+      ],
+      "seconds": 1.588
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 7800,
+      "substitutions": 0,
+      "shots": [
+        20,
+        5
+      ],
+      "saves": [
+        8,
+        1
+      ],
+      "seconds": 1.063
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 18398,
+      "substitutions": 4,
+      "shots": [
+        33,
+        11
+      ],
+      "saves": [
+        5,
+        5
+      ],
+      "seconds": 2.464
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 25475,
+      "substitutions": 4,
+      "shots": [
+        43,
+        14
+      ],
+      "saves": [
+        10,
+        17
+      ],
+      "seconds": 3.116
+    },
+    {
+      "scenario": "coach-rating",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 20422,
+      "substitutions": 4,
+      "shots": [
+        45,
+        18
+      ],
+      "saves": [
+        13,
+        8
+      ],
+      "seconds": 2.674
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 0,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 18615,
+      "substitutions": 4,
+      "shots": [
+        37,
+        12
+      ],
+      "saves": [
+        10,
+        4
+      ],
+      "seconds": 2.354
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 0,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 17417,
+      "substitutions": 4,
+      "shots": [
+        34,
+        15
+      ],
+      "saves": [
+        7,
+        7
+      ],
+      "seconds": 2.247
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 1,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 13521,
+      "substitutions": 4,
+      "shots": [
+        32,
+        9
+      ],
+      "saves": [
+        7,
+        2
+      ],
+      "seconds": 1.711
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 1,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 10564,
+      "substitutions": 4,
+      "shots": [
+        20,
+        10
+      ],
+      "saves": [
+        3,
+        5
+      ],
+      "seconds": 1.284
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 2,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 14277,
+      "substitutions": 4,
+      "shots": [
+        27,
+        8
+      ],
+      "saves": [
+        6,
+        3
+      ],
+      "seconds": 1.777
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 2,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 23184,
+      "substitutions": 4,
+      "shots": [
+        40,
+        19
+      ],
+      "saves": [
+        14,
+        14
+      ],
+      "seconds": 2.894
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 3,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 24295,
+      "substitutions": 4,
+      "shots": [
+        41,
+        20
+      ],
+      "saves": [
+        11,
+        7
+      ],
+      "seconds": 3.043
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 3,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 22002,
+      "substitutions": 4,
+      "shots": [
+        37,
+        15
+      ],
+      "saves": [
+        6,
+        9
+      ],
+      "seconds": 2.692
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 4,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 30310,
+      "substitutions": 4,
+      "shots": [
+        54,
+        20
+      ],
+      "saves": [
+        17,
+        11
+      ],
+      "seconds": 3.725
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 4,
+      "swapped": 1,
+      "aGoals": 3,
+      "bGoals": 4,
+      "iterations": 21106,
+      "substitutions": 4,
+      "shots": [
+        43,
+        17
+      ],
+      "saves": [
+        4,
+        15
+      ],
+      "seconds": 2.551
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 5,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 16883,
+      "substitutions": 4,
+      "shots": [
+        21,
+        11
+      ],
+      "saves": [
+        11,
+        3
+      ],
+      "seconds": 2.091
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 5,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 18550,
+      "substitutions": 4,
+      "shots": [
+        39,
+        14
+      ],
+      "saves": [
+        5,
+        4
+      ],
+      "seconds": 2.357
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 6,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 14295,
+      "substitutions": 4,
+      "shots": [
+        28,
+        12
+      ],
+      "saves": [
+        6,
+        5
+      ],
+      "seconds": 1.837
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 7,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 14808,
+      "substitutions": 4,
+      "shots": [
+        28,
+        11
+      ],
+      "saves": [
+        9,
+        7
+      ],
+      "seconds": 1.877
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 6,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 3,
+      "iterations": 24100,
+      "substitutions": 4,
+      "shots": [
+        38,
+        22
+      ],
+      "saves": [
+        18,
+        9
+      ],
+      "seconds": 3.03
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 7,
+      "swapped": 1,
+      "aGoals": 4,
+      "bGoals": 3,
+      "iterations": 19106,
+      "substitutions": 4,
+      "shots": [
+        33,
+        17
+      ],
+      "saves": [
+        7,
+        9
+      ],
+      "seconds": 2.39
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 8,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 23106,
+      "substitutions": 4,
+      "shots": [
+        37,
+        20
+      ],
+      "saves": [
+        7,
+        7
+      ],
+      "seconds": 2.85
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 8,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 15673,
+      "substitutions": 4,
+      "shots": [
+        30,
+        16
+      ],
+      "saves": [
+        12,
+        5
+      ],
+      "seconds": 1.963
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 9,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 30153,
+      "substitutions": 4,
+      "shots": [
+        55,
+        26
+      ],
+      "saves": [
+        13,
+        13
+      ],
+      "seconds": 3.599
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 9,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 24529,
+      "substitutions": 4,
+      "shots": [
+        51,
+        26
+      ],
+      "saves": [
+        12,
+        10
+      ],
+      "seconds": 2.904
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 10,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 4090,
+      "substitutions": 0,
+      "shots": [
+        6,
+        0
+      ],
+      "saves": [
+        4,
+        7
+      ],
+      "seconds": 0.564
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 10,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 20188,
+      "substitutions": 4,
+      "shots": [
+        33,
+        22
+      ],
+      "saves": [
+        14,
+        7
+      ],
+      "seconds": 2.528
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 11,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 24610,
+      "substitutions": 4,
+      "shots": [
+        39,
+        17
+      ],
+      "saves": [
+        14,
+        10
+      ],
+      "seconds": 2.943
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 11,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 5,
+      "iterations": 8978,
+      "substitutions": 1,
+      "shots": [
+        21,
+        4
+      ],
+      "saves": [
+        6,
+        4
+      ],
+      "seconds": 1.133
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 12,
+      "swapped": 0,
+      "aGoals": 2,
+      "bGoals": 5,
+      "iterations": 6060,
+      "substitutions": 0,
+      "shots": [
+        12,
+        8
+      ],
+      "saves": [
+        3,
+        4
+      ],
+      "seconds": 0.768
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 12,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 6248,
+      "substitutions": 0,
+      "shots": [
+        14,
+        3
+      ],
+      "saves": [
+        6,
+        2
+      ],
+      "seconds": 0.79
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 13,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 5052,
+      "substitutions": 0,
+      "shots": [
+        9,
+        7
+      ],
+      "saves": [
+        2,
+        4
+      ],
+      "seconds": 0.645
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 13,
+      "swapped": 0,
+      "aGoals": 4,
+      "bGoals": 6,
+      "iterations": 16845,
+      "substitutions": 4,
+      "shots": [
+        34,
+        22
+      ],
+      "saves": [
+        9,
+        10
+      ],
+      "seconds": 2.062
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 14,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 9327,
+      "substitutions": 4,
+      "shots": [
+        21,
+        5
+      ],
+      "saves": [
+        3,
+        0
+      ],
+      "seconds": 1.185
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 14,
+      "swapped": 0,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 22636,
+      "substitutions": 4,
+      "shots": [
+        48,
+        17
+      ],
+      "saves": [
+        5,
+        9
+      ],
+      "seconds": 2.717
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 15,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 10936,
+      "substitutions": 4,
+      "shots": [
+        32,
+        6
+      ],
+      "saves": [
+        5,
+        6
+      ],
+      "seconds": 1.402
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 16,
+      "swapped": 0,
+      "aGoals": 1,
+      "bGoals": 5,
+      "iterations": 9318,
+      "substitutions": 4,
+      "shots": [
+        17,
+        13
+      ],
+      "saves": [
+        0,
+        4
+      ],
+      "seconds": 1.186
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 15,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 0,
+      "iterations": 14643,
+      "substitutions": 4,
+      "shots": [
+        38,
+        16
+      ],
+      "saves": [
+        3,
+        6
+      ],
+      "seconds": 1.932
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 16,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 2,
+      "iterations": 19472,
+      "substitutions": 4,
+      "shots": [
+        44,
+        16
+      ],
+      "saves": [
+        13,
+        6
+      ],
+      "seconds": 2.427
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 17,
+      "swapped": 0,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 25877,
+      "substitutions": 4,
+      "shots": [
+        61,
+        23
+      ],
+      "saves": [
+        14,
+        8
+      ],
+      "seconds": 3.053
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 17,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 16006,
+      "substitutions": 4,
+      "shots": [
+        24,
+        11
+      ],
+      "saves": [
+        11,
+        3
+      ],
+      "seconds": 1.921
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 18,
+      "swapped": 0,
+      "aGoals": 0,
+      "bGoals": 5,
+      "iterations": 12877,
+      "substitutions": 4,
+      "shots": [
+        21,
+        9
+      ],
+      "saves": [
+        11,
+        10
+      ],
+      "seconds": 1.627
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 18,
+      "swapped": 1,
+      "aGoals": 5,
+      "bGoals": 1,
+      "iterations": 14141,
+      "substitutions": 4,
+      "shots": [
+        21,
+        6
+      ],
+      "saves": [
+        8,
+        0
+      ],
+      "seconds": 1.755
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 19,
+      "swapped": 0,
+      "aGoals": 3,
+      "bGoals": 5,
+      "iterations": 14676,
+      "substitutions": 4,
+      "shots": [
+        23,
+        14
+      ],
+      "saves": [
+        13,
+        6
+      ],
+      "seconds": 1.888
+    },
+    {
+      "scenario": "coach-style",
+      "pair": 19,
+      "swapped": 1,
+      "aGoals": 6,
+      "bGoals": 4,
+      "iterations": 43576,
+      "substitutions": 4,
+      "shots": [
+        72,
+        31
+      ],
+      "saves": [
+        17,
+        18
+      ],
+      "seconds": 5.117
+    }
+  ]
+}

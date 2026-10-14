@@ -1,88 +1,34 @@
-# LFA - Labornese Football Association
+# LFA development guide
 
-A complete 6v6 football league simulator with a web SPA, match engine, season management, and player development.
+Read README.md and docs/UPGRADE-2.1.md for the implemented architecture and current limits. docs/OVERHAUL-STATUS.md records the earlier overhaul. The detailed historical specification remains under docs/superpowers/.
 
-## Architecture
+## Source and data
 
-**Single-file SPA pattern:** `build-site.js` reads all JSON data files, embeds them as JS constants, and outputs one self-contained `site/index.html` (~240 KB) with inline CSS and JS. The server (`serve-cards.js`) serves this file and exposes API endpoints. After any data change through the API, the server rebuilds the site automatically.
+- Edit frontend source in site-src/, then run node build-site.js. The generated site/index.html is not the source.
+- serve-cards.js is the HTTP router. lib/ contains appearance, persistence, reports, media, gameplay and the web simulation adapter.
+- GET / injects current JSON into the compiled shell. Data-only changes do not require a site rebuild.
+- The physics worker is simulate.js --json --input-stdin. It prints one result and writes no league files. The server owns web-match persistence.
+- Math.random seeding for physics runs in an isolated child process. Preserve input snapshots and seeds when editing replay handling.
+- rules.js defines legal scores, clock endings and playoff sudden-death overtime. Keep every score-producing path consistent with it.
+- Use lib/lineup.js for six-player selection. Keep own goals out of the credited team's player-goal totals.
+- League JSON updates must use lib/store.js transactions through the server. A durable journal commits a set of changes, recovery completes committed writes on restart, and read-set checks reject stale computations. lib/persistence.js supplies the individual atomic replacements. Do not bypass the store for league, schedule, history or report mutations.
+- Background jobs use lib/jobs.js and lib/upgrade-api.js. Receipts are committed with results. Uncertain interrupted work requires explicit retry. Match, media and report lanes can overlap; photo execution is serialized to avoid simultaneous GPU model loads. Use the transaction AbortSignal for child processes and remote calls.
+- The server owns a data-directory writer lock. CLI simulations, edits and portrait batches use lib/cli-match.js to connect to that server, or start and stop only their own server. Exhibition matches are unsaved.
+- Keep permanent person/club IDs when renaming, transferring, retiring or recalling. Do not merge identities merely because their names match. Preserve champion roster snapshots and transfer entries. Unmatched legacy records keep separate legacy IDs.
+- data/history.json contains live seasons. Older seasons are retained in history-archive-s1-s13.json. The archive explorer reads that archive directly; merged reporting gives live seasons precedence when numbers overlap.
+- The reset marker prevents repeating the age rollback. Never run archived seeders on a live league.
+- API keys belong in the server environment/.env, never config.json or generated HTML.
 
-**Pipeline:** `LFA.bat` → `node build-site.js` → `node serve-cards.js` (port 3456) → browser
+## Checks
 
-## Key Files
+Run npm test and npm run lint. Tests copy tests/fixtures/runtime into temporary directories, so they do not inherit live locks or depend on the user's current season. npm run verify:engine performs twenty isolated web-engine fixtures and checks reproducibility. npm run calibrate runs paired synthetic experiments without saving a match. Tests must never simulate into the user's real season.
 
-| File | Role |
-|------|------|
-| `build-site.js` | SPA generator. Contains all frontend CSS (`CSS()`), JS (`APP_JS()`), and rendering logic (~2900 lines) |
-| `serve-cards.js` | HTTP server + 20+ API endpoints for simulation, playoffs, awards, transfers, skill shop |
-| `simulate.js` | Match orchestrator. Runs the engine, handles substitutions, coach influence, event logging |
-| `engine/engine.js` | Core match simulation engine (6v6 football physics) |
-| `cards.js` | Generates static HTML profile cards with deterministic SVG avatars |
-| `player-development.js` | Age-based skill evolution with potential modifiers and position-weighted ratings |
-| `schedule.js` | Circle-method round-robin schedule generator |
-| `manage.js` | CLI tool for inspecting/editing league data |
-| `generate-history.js` | Seeds historical seasons |
+ESLint covers application code and tests. The inherited engine and archived seeders are excluded from the application lint pass; changed physics behavior has regression tests in tests/overhaul.test.js. Browser files share one concatenated scope, which the lint configuration declares explicitly.
 
-## Data Files (all in `data/`)
+npm run dev watches code, rebuilds the site and restarts only its own server. Do not watch data/ or kill every node.exe process. The normal LFA.bat launcher starts a hidden server and stops only the process it created.
 
-| File | Contents |
-|------|----------|
-| `league.json` | Current teams, players (10 per team), coaches, ratings |
-| `history.json` | All season records: standings, match results, team snapshots, playoffs, awards |
-| `config.json` | League metadata (name, format, team count), trophy name, award names |
-| `schedule.json` | Current season match schedule |
-| `pitch.json` | Field dimensions and player positioning |
-| `preferences.json` | UI prefs: starting season, team count, expansions/contractions |
+## Media and text
 
-## Data Model
+The local image runtime is optional. Scripts never download model weights unless their job explicitly permits it. Automatic press photos default off; cached canonical portraits may be used independently. The fal backend requires an explicit configuration switch and FAL_KEY.
 
-- **12 teams**, each with 10 players (6 starters + 4 subs) and 1 coach
-- **Positions:** GK, CB, CM, ST (formation: GK - CB - 2CM - 2ST)
-- **Player skills** (12): passing, shooting, tackling, saving, agility, strength, penalty_taking, jumping, speed, marking, head_game, set_piece_taking (rated 1-99)
-- **Player fields:** name, position, rating, age, height, fitness, captain, international, injured, starter
-- **Coach styles:** attacking, defensive, balanced, possession, counter-attack (affects skill bonuses in matches)
-- **Season:** 11 matchdays (round-robin), 6 matches each. First-to-5 scoring (extended to 6 at 4-4, draw at 5-5)
-- **Playoffs:** Top 8 → Quarterfinals (best-of-3) → Semifinals (single match) → Final (Guy Kilne Trophy)
-- **Awards:** MVP, LFA Promise, GK of Season, Field Player of Year, Coach of Year, Fichichi (top scorer), Assist King
-
-## Common Modifications
-
-### Adding a UI feature to a card/page
-1. Edit the rendering function in `build-site.js` (all frontend code lives here)
-2. Add CSS in the `CSS()` function (starts around line 45)
-3. Run `node build-site.js` to rebuild — or just restart the server which auto-rebuilds
-
-### Key rendering functions in `build-site.js`
-- `renderHome(main)` — Home/dashboard page
-- `renderTeamsList(main)` / `renderTeamCard(main, name)` — Team list and detail views
-- `renderCoachesList(main)` / `renderCoachCard(main, idx)` — Coach list and detail views
-- `renderPlayersList(main)` / `renderPlayerCard(main, name)` — Player list and detail views
-- `renderSkillShop(main)` — Skill shop UI
-- `renderPreferences(main)` — Preferences page
-- `renderResults(main, parts)` / `renderSeasonResults(main, num)` — Season results
-- `renderStandings(main, num)` — League table
-- `renderAwards(main, num)` — Awards display
-- `renderMatchReport(main, season, idx)` — Match report with animated goal scenes
-
-### Adding an API endpoint
-1. Add the route handler in `serve-cards.js`
-2. Update `league.json` / `history.json` as needed
-3. Call `buildSite()` after data changes to regenerate the SPA
-
-### Player development
-- Edit `player-development.js` for age curves, growth/decline rates, potential modifiers
-- Called via `/api/develop-season` between seasons
-
-## Frontend Details
-
-- **Routing:** Hash-based (`#statistics/players/Name`) — parsed in `route()` function
-- **Theme:** Dark mode (CSS variables: `--bg: #0b1220`, `--accent: #3b82f6`, `--gold: #f59e0b`)
-- **No frameworks:** Vanilla JS, no build tools, no dependencies
-- **Helper functions:** `h(tag, cls, html)` creates elements, `go(path)` navigates, `teamColor(t)`/`teamColor2(t)` get team colors
-
-## Conventions
-
-- All frontend code is in `build-site.js` as string-returning functions (template literals with escaped quotes)
-- Unicode escapes are used inside template strings (e.g., `\\u{1F3C6}` for trophy, `\\u2022` for bullet)
-- Championship data is tracked per-season via `history.seasons[].champion` (team name string)
-- Team lookup: `LEAGUE.teams.find(t => t.name === name)` or the helper `teamByName(name)`
-- Player lookup across all teams: `findPlayer(name)` returns `{player, team}`
+Treat generated editorials as text. Validate fixture identity and interviewees before persisting. Keep factual scores, bodies and statistics under local control. SVG match illustrations and physics replays are deterministic; photo scenes are labelled AI illustrations.

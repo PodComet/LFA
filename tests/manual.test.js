@@ -65,8 +65,8 @@ test('manual entry and stats editor enforce the LFA rule', async (t) => {
     if (readMatch(COMPLETED_MD, 0).status !== 'completed') await post(srv.baseUrl, `/api/simulate/${COMPLETED_MD}/0`, {})
     const before = readMatch(COMPLETED_MD, 0)
     const body = {
-      home: [{ name: before.playerStats.home[0].name, goals: 6 }],
-      away: [{ name: before.playerStats.away[0].name, goals: 5 }]
+      home: before.playerStats.home.map((p,i)=>({name:p.name,goals:i===0?6:0})),
+      away: before.playerStats.away.map((p,i)=>({name:p.name,goals:i===0?5:0}))
     }
     const r = await post(srv.baseUrl, `/api/edit-match-stats/${COMPLETED_MD}/0`, body)
     assert.strictEqual(r.status, 400)

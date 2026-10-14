@@ -20,16 +20,17 @@ async function initiateGame(team1, team2, pitchDetails) {
   let matchDetails = setVariables.populateMatchDetails(team1, team2, pitchDetails)
   let kickOffTeam = setVariables.setGameVariables(matchDetails.kickOffTeam)
   let secondTeam = setVariables.setGameVariables(matchDetails.secondTeam)
+  setPositions.switchSide(matchDetails, secondTeam)
   kickOffTeam = setVariables.koDecider(kickOffTeam, matchDetails)
   matchDetails.iterationLog.push(`Team to kick off - ${kickOffTeam.name}`)
   matchDetails.iterationLog.push(`Second team - ${secondTeam.name}`)
-  setPositions.switchSide(matchDetails, secondTeam)
   matchDetails.kickOffTeam = kickOffTeam
   matchDetails.secondTeam = secondTeam
   return matchDetails
 }
 
 async function playIteration(matchDetails) {
+  matchDetails.iteration = (matchDetails.iteration || 0) + 1
   let closestPlayerA = {
     'name': '',
     'position': 100000
@@ -54,17 +55,21 @@ async function playIteration(matchDetails) {
   }
   playerMovement.closestPlayerToBall(closestPlayerA, kickOffTeam, matchDetails)
   playerMovement.closestPlayerToBall(closestPlayerB, secondTeam, matchDetails)
+  setPositions.setIntentPosition(matchDetails)
   let koTeamMoves = playerMovement.decideMovement(closestPlayerA, kickOffTeam, secondTeam, matchDetails)
   let stMoves = playerMovement.decideMovement(closestPlayerB, secondTeam, kickOffTeam, matchDetails)
   let koTeamMovesBallMoves = actions.extractBallActions(koTeamMoves, 'ball')
   let koTeamAllOtherMoves = actions.extractBallActions(koTeamMoves, 'movement')
   let stMovesBallMoves = actions.extractBallActions(stMoves, 'ball')
   let stAllOtherMoves = actions.extractBallActions(stMoves, 'movement')
-  matchDetails.kickOffTeam = playerMovement.movePlayers(koTeamAllOtherMoves, kickOffTeam, secondTeam, matchDetails)
-  matchDetails.secondTeam = playerMovement.movePlayers(stAllOtherMoves, secondTeam, kickOffTeam, matchDetails)
+  // Alternate contact priority instead of always resolving kickoff-team players first.
+  const movements = [[koTeamAllOtherMoves, kickOffTeam, secondTeam], [stAllOtherMoves, secondTeam, kickOffTeam]]
+  if (matchDetails.iteration % 2 === 0) movements.reverse()
+  for (const [moves, team, opp] of movements) playerMovement.movePlayers(moves, team, opp, matchDetails)
+  if (matchDetails.endIteration) return matchDetails
 
   let allBallMoves = [...koTeamMovesBallMoves, ...stMovesBallMoves]
-  let validBallMoves = allBallMoves.filter(m => m.player.hasBall === true)
+  let validBallMoves = allBallMoves.filter(m => m.player.hasBall === true && m.player.playerID === matchDetails.ball.Player)
   if (validBallMoves.length > 0) {
     const chosenMove = validBallMoves[common.getRandomNumber(0, validBallMoves.length - 1)]
     const { player } = chosenMove
@@ -97,12 +102,8 @@ async function startSecondHalf(matchDetails) {
   let { kickOffTeam, secondTeam } = matchDetails
   setPositions.switchSide(matchDetails, kickOffTeam)
   setPositions.switchSide(matchDetails, secondTeam)
-  common.removeBallFromAllPlayers(matchDetails)
-  setVariables.resetPlayerPositions(matchDetails)
   setPositions.setBallSpecificGoalScoreValue(matchDetails, matchDetails.secondTeam)
   matchDetails.iterationLog = [`Second Half Started: ${matchDetails.secondTeam.name} to kick offs`]
-  matchDetails.kickOffTeam.intent = `defend`
-  matchDetails.secondTeam.intent = `attack`
   matchDetails.half++
   return matchDetails
 }

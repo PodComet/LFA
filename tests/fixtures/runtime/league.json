@@ -1,0 +1,6971 @@
+{
+  "teams": [
+    {
+      "name": "Concinia Girr",
+      "colors": {
+        "primary": "#008080",
+        "secondary": "#FF69B4"
+      },
+      "jersey": {
+        "home": "Teal body with pink sleeves and collar",
+        "away": "Pink body with teal trim"
+      },
+      "rating": "75",
+      "players": [
+        {
+          "name": "Input",
+          "position": "GK",
+          "rating": "66",
+          "starter": true,
+          "skill": {
+            "passing": "64",
+            "shooting": "48",
+            "tackling": "67",
+            "saving": "90",
+            "agility": "76",
+            "strength": "74",
+            "penalty_taking": "38",
+            "jumping": "86",
+            "speed": "64",
+            "marking": "54",
+            "head_game": "79",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 33,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1631365870,
+            "skin": "#a4683d",
+            "hair": "#6c6c6c",
+            "style": "curly",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.92,
+            "eyeColor": "#3d2410",
+            "number": 72,
+            "look": {
+              "seed": 1631365870,
+              "prompt": "33-year-old fictional football player, warm brown skin, curly grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gregory",
+          "position": "CM",
+          "rating": "84",
+          "starter": true,
+          "skill": {
+            "passing": "99",
+            "shooting": "90",
+            "tackling": "80",
+            "saving": "46",
+            "agility": "86",
+            "strength": "86",
+            "penalty_taking": "85",
+            "jumping": "80",
+            "speed": "89",
+            "marking": "85",
+            "head_game": "84",
+            "set_piece_taking": "94"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 33,
+          "captain": true,
+          "international": false,
+          "appearance": {
+            "seed": 768606225,
+            "skin": "#8d5524",
+            "hair": "#9c3424",
+            "style": "locks",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.932,
+            "eyeColor": "#2a5a8a",
+            "number": 29,
+            "look": {
+              "seed": 768606225,
+              "prompt": "33-year-old fictional football player, medium brown skin, locks red hair, athletic build",
+              "portrait": "/media/portraits/gregory-768606225.png"
+            }
+          }
+        },
+        {
+          "name": "Ape",
+          "position": "CM",
+          "rating": "71",
+          "starter": true,
+          "skill": {
+            "passing": "78",
+            "shooting": "66",
+            "tackling": "64",
+            "saving": "22",
+            "agility": "59",
+            "strength": "63",
+            "penalty_taking": "64",
+            "jumping": "50",
+            "speed": "53",
+            "marking": "60",
+            "head_game": "64",
+            "set_piece_taking": "68"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 36,
+          "captain": false,
+          "appearance": {
+            "seed": 127531614,
+            "skin": "#ecc6a4",
+            "hair": "#14090a",
+            "style": "afro",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.925,
+            "eyeColor": "#2a1808",
+            "number": 55,
+            "look": {
+              "seed": 127531614,
+              "prompt": "36-year-old fictional football player, light skin, afro black hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tom",
+          "position": "ST",
+          "rating": "76",
+          "starter": true,
+          "skill": {
+            "passing": "70",
+            "shooting": "96",
+            "tackling": "57",
+            "saving": "37",
+            "agility": "86",
+            "strength": "84",
+            "penalty_taking": "89",
+            "jumping": "84",
+            "speed": "91",
+            "marking": "57",
+            "head_game": "87",
+            "set_piece_taking": "77"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 33,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 243341158,
+            "skin": "#8a5230",
+            "hair": "#9a9a9a",
+            "style": "medium",
+            "build": 1.12,
+            "beard": true,
+            "stubble": true,
+            "face": "long",
+            "heightMod": 0.997,
+            "eyeColor": "#555",
+            "number": 94,
+            "look": {
+              "seed": 243341158,
+              "prompt": "33-year-old fictional football player, deep brown skin, medium grey hair, stocky build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Yert",
+          "position": "ST",
+          "rating": "85",
+          "starter": true,
+          "skill": {
+            "passing": "70",
+            "shooting": "87",
+            "tackling": "57",
+            "saving": "44",
+            "agility": "86",
+            "strength": "77",
+            "penalty_taking": "86",
+            "jumping": "81",
+            "speed": "94",
+            "marking": "53",
+            "head_game": "79",
+            "set_piece_taking": "74"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 189,
+          "injured": false,
+          "age": 29,
+          "captain": false,
+          "appearance": {
+            "seed": 1120680746,
+            "skin": "#b97b4e",
+            "hair": "#14090a",
+            "style": "buzz",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.93,
+            "eyeColor": "#2a1808",
+            "number": 60,
+            "look": {
+              "seed": 1120680746,
+              "prompt": "29-year-old fictional football player, warm brown skin, buzz black hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Threat",
+          "position": "GK",
+          "rating": "69",
+          "starter": false,
+          "skill": {
+            "passing": "50",
+            "shooting": "34",
+            "tackling": "52",
+            "saving": "73",
+            "agility": "60",
+            "strength": "49",
+            "penalty_taking": "23",
+            "jumping": "70",
+            "speed": "48",
+            "marking": "34",
+            "head_game": "61",
+            "set_piece_taking": "35"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 25,
+          "captain": false,
+          "appearance": {
+            "seed": 2095764574,
+            "skin": "#ecc6a4",
+            "hair": "#d4d4d4",
+            "style": "long",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.017,
+            "eyeColor": "#3a7050",
+            "number": 18,
+            "look": {
+              "seed": 2095764574,
+              "prompt": "25-year-old fictional football player, light skin, long grey hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Non",
+          "position": "CB",
+          "rating": "58",
+          "starter": false,
+          "skill": {
+            "passing": "46",
+            "shooting": "30",
+            "tackling": "63",
+            "saving": "6",
+            "agility": "48",
+            "strength": "59",
+            "penalty_taking": "27",
+            "jumping": "56",
+            "speed": "43",
+            "marking": "62",
+            "head_game": "58",
+            "set_piece_taking": "29"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 34,
+          "captain": false,
+          "appearance": {
+            "seed": 1734287061,
+            "skin": "#a4683d",
+            "hair": "#0a0605",
+            "style": "fade",
+            "build": 0.88,
+            "beard": true,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.931,
+            "eyeColor": "#3d2410",
+            "number": 16,
+            "look": {
+              "seed": 1734287061,
+              "prompt": "34-year-old fictional football player, warm brown skin, fade black hair, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Delarose",
+          "position": "CB",
+          "rating": "68",
+          "starter": false,
+          "skill": {
+            "passing": "62",
+            "shooting": "57",
+            "tackling": "57",
+            "saving": "33",
+            "agility": "59",
+            "strength": "50",
+            "penalty_taking": "49",
+            "jumping": "52",
+            "speed": "55",
+            "marking": "60",
+            "head_game": "58",
+            "set_piece_taking": "51"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 171,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 226497101,
+            "skin": "#f6d9bd",
+            "hair": "#d4a574",
+            "style": "bald",
+            "build": 1.2,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.049,
+            "eyeColor": "#3d2410",
+            "number": 61,
+            "look": {
+              "seed": 226497101,
+              "prompt": "20-year-old fictional football player, light skin, bald head, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Birdlin",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "63",
+            "tackling": "63",
+            "saving": "35",
+            "agility": "68",
+            "strength": "57",
+            "penalty_taking": "48",
+            "jumping": "60",
+            "speed": "60",
+            "marking": "68",
+            "head_game": "67",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 174,
+          "injured": false,
+          "age": 24,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 830997504,
+            "skin": "#8d5524",
+            "hair": "#4a2d17",
+            "style": "ponytail",
+            "build": 0.82,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.963,
+            "eyeColor": "#555",
+            "number": 23,
+            "look": {
+              "seed": 830997504,
+              "prompt": "24-year-old fictional football player, medium brown skin, ponytail brown hair, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Polt",
+          "position": "ST",
+          "rating": "58",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "76",
+            "tackling": "37",
+            "saving": "13",
+            "agility": "64",
+            "strength": "62",
+            "penalty_taking": "73",
+            "jumping": "59",
+            "speed": "59",
+            "marking": "37",
+            "head_game": "67",
+            "set_piece_taking": "62"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 36,
+          "international": false,
+          "appearance": {
+            "seed": 1320531313,
+            "skin": "#ecc6a4",
+            "hair": "#4a2d17",
+            "style": "long",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.062,
+            "eyeColor": "#2a5a8a",
+            "number": 57,
+            "look": {
+              "seed": 1320531313,
+              "prompt": "36-year-old fictional football player, light skin, long brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Goliason",
+        "rating": "60",
+        "style": "possession",
+        "age": 50,
+        "appearance": {
+          "seed": 1673830398,
+          "skin": "#b97b4e",
+          "hair": "#1a0e05",
+          "style": "curly",
+          "face": "round",
+          "eyeColor": "#555",
+          "look": {
+            "seed": 1673830398,
+            "prompt": "50-year-old fictional football coach, warm brown skin, curly black hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Rivaldo",
+      "abbreviation": "CG",
+      "stadium": "Concinia Park"
+    },
+    {
+      "name": "Puzi Rell",
+      "colors": {
+        "primary": "#DC143C",
+        "secondary": "#000000"
+      },
+      "jersey": {
+        "home": "Red body with black sleeves and collar",
+        "away": "Black body with red chest stripe"
+      },
+      "rating": "69",
+      "players": [
+        {
+          "name": "Gray",
+          "position": "CB",
+          "rating": "65",
+          "starter": true,
+          "skill": {
+            "passing": "55",
+            "shooting": "40",
+            "tackling": "69",
+            "saving": "13",
+            "agility": "54",
+            "strength": "65",
+            "penalty_taking": "37",
+            "jumping": "60",
+            "speed": "46",
+            "marking": "73",
+            "head_game": "69",
+            "set_piece_taking": "35"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 37,
+          "captain": false,
+          "appearance": {
+            "seed": 854706534,
+            "skin": "#ecc6a4",
+            "hair": "#0a0605",
+            "style": "buzz",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.923,
+            "eyeColor": "#5b3a1a",
+            "number": 76,
+            "look": {
+              "seed": 854706534,
+              "prompt": "37-year-old fictional football player, light skin, buzz black hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Benj",
+          "position": "CM",
+          "rating": "72",
+          "starter": true,
+          "skill": {
+            "passing": "80",
+            "shooting": "63",
+            "tackling": "62",
+            "saving": "19",
+            "agility": "63",
+            "strength": "64",
+            "penalty_taking": "66",
+            "jumping": "54",
+            "speed": "62",
+            "marking": "64",
+            "head_game": "60",
+            "set_piece_taking": "72"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 180,
+          "injured": false,
+          "age": 35,
+          "captain": true,
+          "appearance": {
+            "seed": 1469346114,
+            "skin": "#f4c7a0",
+            "hair": "#14090a",
+            "style": "bald",
+            "build": 1,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.066,
+            "eyeColor": "#3a7050",
+            "number": 48,
+            "look": {
+              "seed": 1469346114,
+              "prompt": "35-year-old fictional football player, medium brown skin, bald head, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Glayst",
+          "position": "CM",
+          "rating": "71",
+          "starter": true,
+          "skill": {
+            "passing": "92",
+            "shooting": "81",
+            "tackling": "72",
+            "saving": "29",
+            "agility": "77",
+            "strength": "70",
+            "penalty_taking": "67",
+            "jumping": "71",
+            "speed": "76",
+            "marking": "65",
+            "head_game": "77",
+            "set_piece_taking": "80"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 28,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1021775807,
+            "skin": "#f4c7a0",
+            "hair": "#14090a",
+            "style": "buzz",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.974,
+            "eyeColor": "#2a5a8a",
+            "number": 10,
+            "look": {
+              "seed": 1021775807,
+              "prompt": "28-year-old fictional football player, medium brown skin, buzz black hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tamb",
+          "position": "GK",
+          "rating": "63",
+          "starter": false,
+          "skill": {
+            "passing": "46",
+            "shooting": "24",
+            "tackling": "43",
+            "saving": "69",
+            "agility": "55",
+            "strength": "50",
+            "penalty_taking": "19",
+            "jumping": "63",
+            "speed": "42",
+            "marking": "29",
+            "head_game": "52",
+            "set_piece_taking": "22"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "appearance": {
+            "seed": 800503547,
+            "skin": "#3d2210",
+            "hair": "#c79b52",
+            "style": "fade",
+            "build": 0.88,
+            "beard": false,
+            "stubble": true,
+            "face": "square",
+            "heightMod": 0.972,
+            "eyeColor": "#5b3a1a",
+            "number": 11,
+            "look": {
+              "seed": 800503547,
+              "prompt": "31-year-old fictional football player, deep brown skin, fade blond hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gamb",
+          "position": "CB",
+          "rating": "66",
+          "starter": false,
+          "skill": {
+            "passing": "57",
+            "shooting": "44",
+            "tackling": "73",
+            "saving": "20",
+            "agility": "56",
+            "strength": "70",
+            "penalty_taking": "35",
+            "jumping": "68",
+            "speed": "50",
+            "marking": "70",
+            "head_game": "69",
+            "set_piece_taking": "34"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "appearance": {
+            "seed": 1476791282,
+            "skin": "#6e3e22",
+            "hair": "#14090a",
+            "style": "bald",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 1.051,
+            "eyeColor": "#555",
+            "number": 76,
+            "look": {
+              "seed": 1476791282,
+              "prompt": "31-year-old fictional football player, deep brown skin, bald head, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Amb",
+          "position": "CM",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "80",
+            "shooting": "70",
+            "tackling": "66",
+            "saving": "24",
+            "agility": "68",
+            "strength": "65",
+            "penalty_taking": "62",
+            "jumping": "59",
+            "speed": "68",
+            "marking": "63",
+            "head_game": "66",
+            "set_piece_taking": "71"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "appearance": {
+            "seed": 484290375,
+            "skin": "#8d5524",
+            "hair": "#b84040",
+            "style": "bald",
+            "build": 0.82,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.028,
+            "eyeColor": "#555",
+            "number": 86,
+            "look": {
+              "seed": 484290375,
+              "prompt": "31-year-old fictional football player, medium brown skin, bald head, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Shaor",
+          "position": "ST",
+          "rating": "72",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "74",
+            "shooting": "91",
+            "tackling": "57",
+            "saving": "29",
+            "agility": "86",
+            "strength": "78",
+            "penalty_taking": "82",
+            "jumping": "79",
+            "speed": "83",
+            "marking": "52",
+            "head_game": "79",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 28,
+          "international": false,
+          "appearance": {
+            "seed": 177278126,
+            "skin": "#f4c7a0",
+            "hair": "#d4a574",
+            "style": "fade",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.922,
+            "eyeColor": "#5b3a1a",
+            "number": 49,
+            "look": {
+              "seed": 177278126,
+              "prompt": "28-year-old fictional football player, medium brown skin, fade blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "La",
+          "position": "ST",
+          "rating": "93",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "99",
+            "tackling": "69",
+            "saving": "39",
+            "agility": "95",
+            "strength": "87",
+            "penalty_taking": "94",
+            "jumping": "90",
+            "speed": "93",
+            "marking": "57",
+            "head_game": "90",
+            "set_piece_taking": "83"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 1055742472,
+            "skin": "#8d5524",
+            "hair": "#9a9a9a",
+            "style": "long",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.022,
+            "eyeColor": "#3d2410",
+            "number": 71,
+            "look": {
+              "seed": 1055742472,
+              "prompt": "31-year-old fictional football player, medium brown skin, long grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Demb",
+          "position": "GK",
+          "rating": "72",
+          "starter": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "51",
+            "tackling": "61",
+            "saving": "75",
+            "agility": "61",
+            "strength": "56",
+            "penalty_taking": "49",
+            "jumping": "50",
+            "speed": "61",
+            "marking": "65",
+            "head_game": "56",
+            "set_piece_taking": "49"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 22,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1819855129,
+            "skin": "#f4c7a0",
+            "hair": "#8b5a2b",
+            "style": "curly",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "long",
+            "heightMod": 0.975,
+            "eyeColor": "#5b3a1a",
+            "number": 85,
+            "look": {
+              "seed": 1819855129,
+              "prompt": "22-year-old fictional football player, medium brown skin, curly brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kamiro",
+          "position": "CM",
+          "rating": "71",
+          "starter": false,
+          "skill": {
+            "passing": "52",
+            "shooting": "54",
+            "tackling": "55",
+            "saving": "41",
+            "agility": "65",
+            "strength": "65",
+            "penalty_taking": "52",
+            "jumping": "51",
+            "speed": "56",
+            "marking": "53",
+            "head_game": "58",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 19,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 721338162,
+            "skin": "#ecc6a4",
+            "hair": "#0a0605",
+            "style": "buzz",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.038,
+            "eyeColor": "#2a5a8a",
+            "number": 63,
+            "look": {
+              "seed": 721338162,
+              "prompt": "19-year-old fictional football player, light skin, buzz black hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Baud",
+        "rating": "83",
+        "style": "possession",
+        "appearance": {
+          "seed": 1443343441,
+          "skin": "#8d5524",
+          "hair": "#d4d4d4",
+          "style": "bun",
+          "face": "oval",
+          "eyeColor": "#3d2410",
+          "look": {
+            "seed": 1443343441,
+            "prompt": "28-year-old fictional football coach, medium brown skin, bun grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Sócrates",
+      "abbreviation": "PR",
+      "stadium": "Puzi Dome"
+    },
+    {
+      "name": "O Girr",
+      "colors": {
+        "primary": "#4169E1",
+        "secondary": "#FFFFFF"
+      },
+      "jersey": {
+        "home": "Royal blue body with white sleeves",
+        "away": "White body with blue sash"
+      },
+      "rating": "80",
+      "players": [
+        {
+          "name": "Bomer",
+          "position": "ST",
+          "rating": "88",
+          "starter": false,
+          "skill": {
+            "passing": "77",
+            "shooting": "95",
+            "tackling": "60",
+            "saving": "42",
+            "agility": "89",
+            "strength": "81",
+            "penalty_taking": "86",
+            "jumping": "85",
+            "speed": "90",
+            "marking": "52",
+            "head_game": "85",
+            "set_piece_taking": "82"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "appearance": {
+            "seed": 2008641666,
+            "skin": "#d9a377",
+            "hair": "#8b5a2b",
+            "style": "curly",
+            "build": 0.88,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.927,
+            "eyeColor": "#2a5a8a",
+            "number": 4,
+            "look": {
+              "seed": 2008641666,
+              "prompt": "31-year-old fictional football player, light skin, curly brown hair, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kreamelder",
+          "position": "CM",
+          "rating": "91",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "93",
+            "shooting": "87",
+            "tackling": "78",
+            "saving": "39",
+            "agility": "88",
+            "strength": "81",
+            "penalty_taking": "79",
+            "jumping": "79",
+            "speed": "80",
+            "marking": "78",
+            "head_game": "83",
+            "set_piece_taking": "84"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 29,
+          "appearance": {
+            "seed": 623057009,
+            "skin": "#3d2210",
+            "hair": "#4a2d17",
+            "style": "bun",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.949,
+            "eyeColor": "#3d2410",
+            "number": 2,
+            "look": {
+              "seed": 623057009,
+              "prompt": "29-year-old fictional football player, deep brown skin, bun brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Reso",
+          "position": "GK",
+          "rating": "96",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "79",
+            "shooting": "52",
+            "tackling": "79",
+            "saving": "98",
+            "agility": "88",
+            "strength": "75",
+            "penalty_taking": "47",
+            "jumping": "94",
+            "speed": "76",
+            "marking": "55",
+            "head_game": "95",
+            "set_piece_taking": "56"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 23,
+          "appearance": {
+            "seed": 539783008,
+            "skin": "#6e3e22",
+            "hair": "#c79b52",
+            "style": "short",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.075,
+            "eyeColor": "#3d2410",
+            "number": 29,
+            "look": {
+              "seed": 539783008,
+              "prompt": "23-year-old fictional football player, deep brown skin, short blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Oot",
+          "position": "GK",
+          "rating": "60",
+          "starter": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "55",
+            "tackling": "57",
+            "saving": "68",
+            "agility": "58",
+            "strength": "68",
+            "penalty_taking": "50",
+            "jumping": "52",
+            "speed": "61",
+            "marking": "62",
+            "head_game": "62",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 27,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 426329477,
+            "skin": "#e4b088",
+            "hair": "#d4a574",
+            "style": "fade",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.914,
+            "eyeColor": "#2a1808",
+            "number": 33,
+            "look": {
+              "seed": 426329477,
+              "prompt": "27-year-old fictional football player, light skin, fade blond hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Geilizer",
+          "position": "CB",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "56",
+            "tackling": "69",
+            "saving": "30",
+            "agility": "66",
+            "strength": "54",
+            "penalty_taking": "51",
+            "jumping": "62",
+            "speed": "66",
+            "marking": "62",
+            "head_game": "68",
+            "set_piece_taking": "54"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 2125082928,
+            "skin": "#f4c7a0",
+            "hair": "#3d2410",
+            "style": "medium",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.911,
+            "eyeColor": "#2a5a8a",
+            "number": 60,
+            "look": {
+              "seed": 2125082928,
+              "prompt": "21-year-old fictional football player, medium brown skin, medium brown hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Sard",
+          "position": "CB",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "62",
+            "shooting": "64",
+            "tackling": "63",
+            "saving": "39",
+            "agility": "69",
+            "strength": "54",
+            "penalty_taking": "47",
+            "jumping": "54",
+            "speed": "68",
+            "marking": "50",
+            "head_game": "52",
+            "set_piece_taking": "51"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1734270385,
+            "skin": "#cc9064",
+            "hair": "#4a2d17",
+            "style": "fade",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.948,
+            "eyeColor": "#2a1808",
+            "number": 77,
+            "look": {
+              "seed": 1734270385,
+              "prompt": "20-year-old fictional football player, warm brown skin, fade brown hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Manc",
+          "position": "CM",
+          "rating": "68",
+          "starter": false,
+          "skill": {
+            "passing": "57",
+            "shooting": "69",
+            "tackling": "62",
+            "saving": "34",
+            "agility": "68",
+            "strength": "63",
+            "penalty_taking": "58",
+            "jumping": "51",
+            "speed": "60",
+            "marking": "52",
+            "head_game": "51",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 26,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1649543398,
+            "skin": "#d4a373",
+            "hair": "#0a0605",
+            "style": "ponytail",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.983,
+            "eyeColor": "#555",
+            "number": 29,
+            "look": {
+              "seed": 1649543398,
+              "prompt": "26-year-old fictional football player, medium brown skin, ponytail black hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tersot",
+          "position": "CM",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "65",
+            "shooting": "56",
+            "tackling": "55",
+            "saving": "37",
+            "agility": "52",
+            "strength": "60",
+            "penalty_taking": "59",
+            "jumping": "66",
+            "speed": "66",
+            "marking": "52",
+            "head_game": "56",
+            "set_piece_taking": "47"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 623469160,
+            "skin": "#8a5230",
+            "hair": "#2b1b0f",
+            "style": "ponytail",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.935,
+            "eyeColor": "#555",
+            "number": 57,
+            "look": {
+              "seed": 623469160,
+              "prompt": "21-year-old fictional football player, deep brown skin, ponytail black hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Stickleson",
+          "position": "ST",
+          "rating": "85",
+          "starter": false,
+          "skill": {
+            "passing": "50",
+            "shooting": "55",
+            "tackling": "53",
+            "saving": "48",
+            "agility": "54",
+            "strength": "63",
+            "penalty_taking": "47",
+            "jumping": "66",
+            "speed": "56",
+            "marking": "68",
+            "head_game": "54",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 189,
+          "injured": false,
+          "age": 29,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 276998214,
+            "skin": "#f4c7a0",
+            "hair": "#9a9a9a",
+            "style": "afro",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.989,
+            "eyeColor": "#3a7050",
+            "number": 85,
+            "look": {
+              "seed": 276998214,
+              "prompt": "29-year-old fictional football player, medium brown skin, afro grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Nejoburn",
+          "position": "ST",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "55",
+            "tackling": "65",
+            "saving": "44",
+            "agility": "62",
+            "strength": "60",
+            "penalty_taking": "43",
+            "jumping": "60",
+            "speed": "64",
+            "marking": "60",
+            "head_game": "55",
+            "set_piece_taking": "54"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 171,
+          "injured": false,
+          "age": 19,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 204637156,
+            "skin": "#ecc6a4",
+            "hair": "#0a0605",
+            "style": "fade",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.999,
+            "eyeColor": "#2a5a8a",
+            "number": 49,
+            "look": {
+              "seed": 204637156,
+              "prompt": "19-year-old fictional football player, light skin, fade black hair, stocky build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Philipe",
+        "rating": "98",
+        "style": "counter-attack",
+        "appearance": {
+          "seed": 1493112564,
+          "skin": "#8d5524",
+          "hair": "#4a4a4a",
+          "style": "buzz",
+          "face": "round",
+          "eyeColor": "#3a7050",
+          "look": {
+            "seed": 1493112564,
+            "prompt": "28-year-old fictional football coach, medium brown skin, buzz grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Amaral",
+      "abbreviation": "OG",
+      "stadium": "Girr Arena"
+    },
+    {
+      "name": "Kiel Torn",
+      "colors": {
+        "primary": "#87CEEB",
+        "secondary": "#000080"
+      },
+      "jersey": {
+        "home": "Sky blue body with navy sleeves and collar",
+        "away": "Navy body with sky blue trim"
+      },
+      "rating": "75",
+      "players": [
+        {
+          "name": "Noget",
+          "position": "GK",
+          "rating": "74",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "34",
+            "tackling": "56",
+            "saving": "79",
+            "agility": "63",
+            "strength": "59",
+            "penalty_taking": "30",
+            "jumping": "71",
+            "speed": "54",
+            "marking": "36",
+            "head_game": "63",
+            "set_piece_taking": "34"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 1082527413,
+            "skin": "#c68642",
+            "hair": "#b84040",
+            "style": "long",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 1.036,
+            "eyeColor": "#2a1808",
+            "number": 71,
+            "look": {
+              "seed": 1082527413,
+              "prompt": "31-year-old fictional football player, medium brown skin, long red hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Houser",
+          "position": "CB",
+          "rating": "73",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "64",
+            "shooting": "50",
+            "tackling": "77",
+            "saving": "25",
+            "agility": "63",
+            "strength": "72",
+            "penalty_taking": "47",
+            "jumping": "80",
+            "speed": "63",
+            "marking": "76",
+            "head_game": "76",
+            "set_piece_taking": "45"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 29,
+          "appearance": {
+            "seed": 358001832,
+            "skin": "#e4b088",
+            "hair": "#a67342",
+            "style": "curly",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.95,
+            "eyeColor": "#555",
+            "number": 86,
+            "look": {
+              "seed": 358001832,
+              "prompt": "29-year-old fictional football player, light skin, curly brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Jomoren",
+          "position": "CM",
+          "rating": "81",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "90",
+            "shooting": "76",
+            "tackling": "72",
+            "saving": "30",
+            "agility": "76",
+            "strength": "70",
+            "penalty_taking": "73",
+            "jumping": "65",
+            "speed": "73",
+            "marking": "64",
+            "head_game": "63",
+            "set_piece_taking": "77"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 25,
+          "appearance": {
+            "seed": 2102770134,
+            "skin": "#6e3e22",
+            "hair": "#8b5a2b",
+            "style": "locks",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.98,
+            "eyeColor": "#3a7050",
+            "number": 73,
+            "look": {
+              "seed": 2102770134,
+              "prompt": "25-year-old fictional football player, deep brown skin, locks brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gon",
+          "position": "ST",
+          "rating": "82",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "74",
+            "shooting": "86",
+            "tackling": "54",
+            "saving": "32",
+            "agility": "83",
+            "strength": "75",
+            "penalty_taking": "87",
+            "jumping": "81",
+            "speed": "84",
+            "marking": "51",
+            "head_game": "73",
+            "set_piece_taking": "70"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 28,
+          "appearance": {
+            "seed": 1856543388,
+            "skin": "#8d5524",
+            "hair": "#c79b52",
+            "style": "long",
+            "build": 1.06,
+            "beard": false,
+            "stubble": true,
+            "face": "square",
+            "heightMod": 0.968,
+            "eyeColor": "#2a1808",
+            "number": 14,
+            "look": {
+              "seed": 1856543388,
+              "prompt": "28-year-old fictional football player, medium brown skin, long blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Hoop",
+          "position": "ST",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "78",
+            "tackling": "47",
+            "saving": "22",
+            "agility": "75",
+            "strength": "68",
+            "penalty_taking": "69",
+            "jumping": "71",
+            "speed": "78",
+            "marking": "35",
+            "head_game": "68",
+            "set_piece_taking": "62"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 25,
+          "captain": false,
+          "appearance": {
+            "seed": 1665906942,
+            "skin": "#cc9064",
+            "hair": "#4a4a4a",
+            "style": "medium",
+            "build": 0.94,
+            "beard": false,
+            "stubble": true,
+            "face": "round",
+            "heightMod": 1.089,
+            "eyeColor": "#2a5a8a",
+            "number": 58,
+            "look": {
+              "seed": 1665906942,
+              "prompt": "25-year-old fictional football player, warm brown skin, medium grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Page",
+          "position": "CB",
+          "rating": "67",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "59",
+            "shooting": "45",
+            "tackling": "70",
+            "saving": "14",
+            "agility": "56",
+            "strength": "67",
+            "penalty_taking": "40",
+            "jumping": "74",
+            "speed": "52",
+            "marking": "71",
+            "head_game": "67",
+            "set_piece_taking": "37"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 1011953243,
+            "skin": "#ecc6a4",
+            "hair": "#3d2410",
+            "style": "afro",
+            "build": 1.12,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.029,
+            "eyeColor": "#555",
+            "number": 61,
+            "look": {
+              "seed": 1011953243,
+              "prompt": "33-year-old fictional football player, light skin, afro brown hair, stocky build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Mayfert",
+          "position": "CM",
+          "rating": "76",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "72",
+            "tackling": "65",
+            "saving": "25",
+            "agility": "70",
+            "strength": "62",
+            "penalty_taking": "70",
+            "jumping": "59",
+            "speed": "67",
+            "marking": "65",
+            "head_game": "68",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 25,
+          "appearance": {
+            "seed": 686089276,
+            "skin": "#a4683d",
+            "hair": "#3d2410",
+            "style": "buzz",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.982,
+            "eyeColor": "#2a5a8a",
+            "number": 71,
+            "look": {
+              "seed": 686089276,
+              "prompt": "25-year-old fictional football player, warm brown skin, buzz brown hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Noot",
+          "position": "GK",
+          "rating": "60",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "39",
+            "shooting": "18",
+            "tackling": "37",
+            "saving": "65",
+            "agility": "49",
+            "strength": "46",
+            "penalty_taking": "18",
+            "jumping": "60",
+            "speed": "40",
+            "marking": "25",
+            "head_game": "55",
+            "set_piece_taking": "17"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 34684348,
+            "skin": "#a4683d",
+            "hair": "#6c6c6c",
+            "style": "long",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.984,
+            "eyeColor": "#3a7050",
+            "number": 7,
+            "look": {
+              "seed": 34684348,
+              "prompt": "31-year-old fictional football player, warm brown skin, long grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Yam",
+        "rating": "62",
+        "style": "balanced",
+        "appearance": {
+          "seed": 860049851,
+          "skin": "#b97b4e",
+          "hair": "#4a4a4a",
+          "style": "fade",
+          "face": "round",
+          "eyeColor": "#3d2410",
+          "look": {
+            "seed": 860049851,
+            "prompt": "28-year-old fictional football coach, warm brown skin, fade grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Hulk",
+      "abbreviation": "KT",
+      "stadium": "Kiel Stadium"
+    },
+    {
+      "name": "O Torn",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#FF8C00"
+      },
+      "jersey": {
+        "home": "White body with orange sleeves and collar",
+        "away": "Orange body with white trim"
+      },
+      "rating": "76",
+      "players": [
+        {
+          "name": "Tree",
+          "position": "CB",
+          "rating": "74",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "66",
+            "shooting": "51",
+            "tackling": "77",
+            "saving": "29",
+            "agility": "65",
+            "strength": "76",
+            "penalty_taking": "45",
+            "jumping": "74",
+            "speed": "57",
+            "marking": "79",
+            "head_game": "79",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 35,
+          "appearance": {
+            "seed": 1188290886,
+            "skin": "#c68642",
+            "hair": "#9c3424",
+            "style": "afro",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.92,
+            "eyeColor": "#2a5a8a",
+            "number": 51,
+            "look": {
+              "seed": 1188290886,
+              "prompt": "35-year-old fictional football player, medium brown skin, afro red hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kalmanoider",
+          "position": "CM",
+          "rating": "75",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "84",
+            "shooting": "72",
+            "tackling": "65",
+            "saving": "34",
+            "agility": "59",
+            "strength": "64",
+            "penalty_taking": "69",
+            "jumping": "55",
+            "speed": "59",
+            "marking": "65",
+            "head_game": "68",
+            "set_piece_taking": "75"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 37,
+          "appearance": {
+            "seed": 1651424465,
+            "skin": "#cc9064",
+            "hair": "#3d2410",
+            "style": "locks",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.074,
+            "eyeColor": "#2a5a8a",
+            "number": 78,
+            "look": {
+              "seed": 1651424465,
+              "prompt": "37-year-old fictional football player, warm brown skin, locks brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Dreed",
+          "position": "ST",
+          "rating": "82",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "84",
+            "shooting": "97",
+            "tackling": "64",
+            "saving": "44",
+            "agility": "96",
+            "strength": "89",
+            "penalty_taking": "96",
+            "jumping": "90",
+            "speed": "96",
+            "marking": "54",
+            "head_game": "84",
+            "set_piece_taking": "85"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 32,
+          "international": false,
+          "appearance": {
+            "seed": 181086802,
+            "skin": "#b97b4e",
+            "hair": "#8b5a2b",
+            "style": "short",
+            "build": 0.88,
+            "beard": true,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 0.973,
+            "eyeColor": "#2a1808",
+            "number": 72,
+            "look": {
+              "seed": 181086802,
+              "prompt": "32-year-old fictional football player, warm brown skin, short brown hair, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Boop",
+          "position": "ST",
+          "rating": "69",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "56",
+            "shooting": "73",
+            "tackling": "34",
+            "saving": "15",
+            "agility": "72",
+            "strength": "59",
+            "penalty_taking": "71",
+            "jumping": "67",
+            "speed": "71",
+            "marking": "34",
+            "head_game": "58",
+            "set_piece_taking": "62"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 859586550,
+            "skin": "#553018",
+            "hair": "#9a9a9a",
+            "style": "curly",
+            "build": 0.88,
+            "beard": false,
+            "stubble": true,
+            "face": "long",
+            "heightMod": 1.074,
+            "eyeColor": "#2a1808",
+            "number": 34,
+            "look": {
+              "seed": 859586550,
+              "prompt": "33-year-old fictional football player, deep brown skin, curly grey hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Klayde",
+          "position": "CM",
+          "rating": "75",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "89",
+            "shooting": "85",
+            "tackling": "79",
+            "saving": "41",
+            "agility": "83",
+            "strength": "71",
+            "penalty_taking": "75",
+            "jumping": "74",
+            "speed": "78",
+            "marking": "68",
+            "head_game": "79",
+            "set_piece_taking": "82"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 27,
+          "international": false,
+          "appearance": {
+            "seed": 260262346,
+            "skin": "#3d2210",
+            "hair": "#9a9a9a",
+            "style": "curly",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.044,
+            "eyeColor": "#5b3a1a",
+            "number": 2,
+            "look": {
+              "seed": 260262346,
+              "prompt": "27-year-old fictional football player, deep brown skin, curly grey hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Loop",
+          "position": "ST",
+          "rating": "81",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "69",
+            "shooting": "89",
+            "tackling": "52",
+            "saving": "33",
+            "agility": "81",
+            "strength": "69",
+            "penalty_taking": "75",
+            "jumping": "70",
+            "speed": "86",
+            "marking": "44",
+            "head_game": "70",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 28,
+          "appearance": {
+            "seed": 69942144,
+            "skin": "#e4b088",
+            "hair": "#9c3424",
+            "style": "locks",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.044,
+            "eyeColor": "#2a1808",
+            "number": 65,
+            "look": {
+              "seed": 69942144,
+              "prompt": "28-year-old fictional football player, light skin, locks red hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Deg",
+          "position": "GK",
+          "rating": "86",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "48",
+            "tackling": "65",
+            "saving": "89",
+            "agility": "81",
+            "strength": "74",
+            "penalty_taking": "41",
+            "jumping": "85",
+            "speed": "64",
+            "marking": "54",
+            "head_game": "75",
+            "set_piece_taking": "44"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 1448689694,
+            "skin": "#f4c7a0",
+            "hair": "#e8c67a",
+            "style": "ponytail",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.931,
+            "eyeColor": "#2a1808",
+            "number": 89,
+            "look": {
+              "seed": 1448689694,
+              "prompt": "31-year-old fictional football player, medium brown skin, ponytail blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Haytledge",
+          "position": "GK",
+          "rating": "72",
+          "starter": false,
+          "skill": {
+            "passing": "52",
+            "shooting": "50",
+            "tackling": "63",
+            "saving": "75",
+            "agility": "53",
+            "strength": "54",
+            "penalty_taking": "43",
+            "jumping": "63",
+            "speed": "51",
+            "marking": "54",
+            "head_game": "52",
+            "set_piece_taking": "51"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 2015946129,
+            "skin": "#f6d9bd",
+            "hair": "#14090a",
+            "style": "bald",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.027,
+            "eyeColor": "#5b3a1a",
+            "number": 89,
+            "look": {
+              "seed": 2015946129,
+              "prompt": "20-year-old fictional football player, light skin, bald head, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Padzer",
+          "position": "CB",
+          "rating": "65",
+          "starter": false,
+          "skill": {
+            "passing": "67",
+            "shooting": "55",
+            "tackling": "53",
+            "saving": "30",
+            "agility": "66",
+            "strength": "62",
+            "penalty_taking": "57",
+            "jumping": "60",
+            "speed": "56",
+            "marking": "53",
+            "head_game": "56",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 23,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 249852176,
+            "skin": "#553018",
+            "hair": "#d4d4d4",
+            "style": "locks",
+            "build": 1.12,
+            "beard": false,
+            "stubble": true,
+            "face": "round",
+            "heightMod": 1.048,
+            "eyeColor": "#2a1808",
+            "number": 68,
+            "look": {
+              "seed": 249852176,
+              "prompt": "23-year-old fictional football player, deep brown skin, locks grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Sean",
+          "position": "CM",
+          "rating": "77",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "84",
+            "shooting": "70",
+            "tackling": "66",
+            "saving": "32",
+            "agility": "73",
+            "strength": "65",
+            "penalty_taking": "65",
+            "jumping": "62",
+            "speed": "67",
+            "marking": "63",
+            "head_game": "70",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 1609742395,
+            "skin": "#8a5230",
+            "hair": "#8b5a2b",
+            "style": "buzz",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.911,
+            "eyeColor": "#2a1808",
+            "number": 10,
+            "look": {
+              "seed": 1609742395,
+              "prompt": "33-year-old fictional football player, deep brown skin, buzz brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Rod",
+        "rating": "80",
+        "style": "possession",
+        "appearance": {
+          "seed": 1164328765,
+          "skin": "#f4c7a0",
+          "hair": "#1a0e05",
+          "style": "buzz",
+          "face": "oval",
+          "eyeColor": "#3a7050",
+          "look": {
+            "seed": 1164328765,
+            "prompt": "28-year-old fictional football coach, medium brown skin, buzz black hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Coutinho",
+      "abbreviation": "OT",
+      "stadium": "Torn Grounds"
+    },
+    {
+      "name": "A C Π Labornis City",
+      "colors": {
+        "primary": "#228B22",
+        "secondary": "#FFD700"
+      },
+      "jersey": {
+        "home": "Green body with yellow sleeves and collar",
+        "away": "Yellow body with green trim"
+      },
+      "rating": "77",
+      "players": [
+        {
+          "name": "Geath",
+          "position": "GK",
+          "rating": "83",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "65",
+            "shooting": "36",
+            "tackling": "57",
+            "saving": "87",
+            "agility": "69",
+            "strength": "67",
+            "penalty_taking": "38",
+            "jumping": "90",
+            "speed": "58",
+            "marking": "47",
+            "head_game": "74",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 34,
+          "appearance": {
+            "seed": 1318820738,
+            "skin": "#f4c7a0",
+            "hair": "#14090a",
+            "style": "bald",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.936,
+            "eyeColor": "#2a1808",
+            "number": 57,
+            "look": {
+              "seed": 1318820738,
+              "prompt": "34-year-old fictional football player, medium brown skin, bald head, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Will",
+          "position": "CB",
+          "rating": "83",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "88",
+            "shooting": "70",
+            "tackling": "95",
+            "saving": "54",
+            "agility": "92",
+            "strength": "94",
+            "penalty_taking": "65",
+            "jumping": "98",
+            "speed": "82",
+            "marking": "99",
+            "head_game": "94",
+            "set_piece_taking": "68"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 33,
+          "international": false,
+          "appearance": {
+            "seed": 753089309,
+            "skin": "#8a5230",
+            "hair": "#b84040",
+            "style": "afro",
+            "build": 1,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.965,
+            "eyeColor": "#2a5a8a",
+            "number": 46,
+            "look": {
+              "seed": 753089309,
+              "prompt": "33-year-old fictional football player, deep brown skin, afro red hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Stan",
+          "position": "CM",
+          "rating": "74",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "78",
+            "shooting": "74",
+            "tackling": "58",
+            "saving": "24",
+            "agility": "69",
+            "strength": "64",
+            "penalty_taking": "61",
+            "jumping": "57",
+            "speed": "66",
+            "marking": "65",
+            "head_game": "65",
+            "set_piece_taking": "72"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 1099859047,
+            "skin": "#d4a373",
+            "hair": "#b84040",
+            "style": "locks",
+            "build": 0.94,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.927,
+            "eyeColor": "#3d2410",
+            "number": 20,
+            "look": {
+              "seed": 1099859047,
+              "prompt": "32-year-old fictional football player, medium brown skin, locks red hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Loren",
+          "position": "CM",
+          "rating": "83",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "89",
+            "shooting": "77",
+            "tackling": "70",
+            "saving": "33",
+            "agility": "78",
+            "strength": "74",
+            "penalty_taking": "74",
+            "jumping": "69",
+            "speed": "77",
+            "marking": "74",
+            "head_game": "71",
+            "set_piece_taking": "79"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 312979523,
+            "skin": "#6e3e22",
+            "hair": "#8b5a2b",
+            "style": "bald",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 1.065,
+            "eyeColor": "#3a7050",
+            "number": 2,
+            "look": {
+              "seed": 312979523,
+              "prompt": "31-year-old fictional football player, deep brown skin, bald head, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Poob",
+          "position": "ST",
+          "rating": "70",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "56",
+            "shooting": "78",
+            "tackling": "41",
+            "saving": "18",
+            "agility": "73",
+            "strength": "66",
+            "penalty_taking": "71",
+            "jumping": "61",
+            "speed": "73",
+            "marking": "35",
+            "head_game": "61",
+            "set_piece_taking": "58"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 34,
+          "appearance": {
+            "seed": 463045469,
+            "skin": "#cc9064",
+            "hair": "#e8c67a",
+            "style": "afro",
+            "build": 0.94,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.94,
+            "eyeColor": "#2a1808",
+            "number": 7,
+            "look": {
+              "seed": 463045469,
+              "prompt": "34-year-old fictional football player, warm brown skin, afro blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Crawler-Pipe",
+          "position": "ST",
+          "rating": "70",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "54",
+            "shooting": "74",
+            "tackling": "45",
+            "saving": "27",
+            "agility": "71",
+            "strength": "64",
+            "penalty_taking": "72",
+            "jumping": "64",
+            "speed": "72",
+            "marking": "42",
+            "head_game": "62",
+            "set_piece_taking": "65"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 35,
+          "appearance": {
+            "seed": 1190531150,
+            "skin": "#b97b4e",
+            "hair": "#6c6c6c",
+            "style": "curly",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.994,
+            "eyeColor": "#2a1808",
+            "number": 82,
+            "look": {
+              "seed": 1190531150,
+              "prompt": "35-year-old fictional football player, warm brown skin, curly grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kob",
+          "position": "GK",
+          "rating": "69",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "43",
+            "shooting": "24",
+            "tackling": "49",
+            "saving": "76",
+            "agility": "60",
+            "strength": "53",
+            "penalty_taking": "24",
+            "jumping": "65",
+            "speed": "44",
+            "marking": "31",
+            "head_game": "59",
+            "set_piece_taking": "24"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 27,
+          "appearance": {
+            "seed": 333229943,
+            "skin": "#8a5230",
+            "hair": "#1a0e05",
+            "style": "bald",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.993,
+            "eyeColor": "#3d2410",
+            "number": 27,
+            "look": {
+              "seed": 333229943,
+              "prompt": "27-year-old fictional football player, deep brown skin, bald head, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Hemril",
+          "position": "CB",
+          "rating": "74",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "55",
+            "tackling": "80",
+            "saving": "13",
+            "agility": "60",
+            "strength": "71",
+            "penalty_taking": "42",
+            "jumping": "81",
+            "speed": "59",
+            "marking": "77",
+            "head_game": "80",
+            "set_piece_taking": "39"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 24,
+          "appearance": {
+            "seed": 1990166576,
+            "skin": "#f6d9bd",
+            "hair": "#2b1b0f",
+            "style": "buzz",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.912,
+            "eyeColor": "#2a1808",
+            "number": 55,
+            "look": {
+              "seed": 1990166576,
+              "prompt": "24-year-old fictional football player, light skin, buzz black hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Bipsio",
+          "position": "ST",
+          "rating": "70",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "56",
+            "shooting": "76",
+            "tackling": "40",
+            "saving": "15",
+            "agility": "75",
+            "strength": "59",
+            "penalty_taking": "73",
+            "jumping": "63",
+            "speed": "74",
+            "marking": "36",
+            "head_game": "64",
+            "set_piece_taking": "60"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 26,
+          "appearance": {
+            "seed": 217391237,
+            "skin": "#a4683d",
+            "hair": "#8b5a2b",
+            "style": "ponytail",
+            "build": 0.82,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.925,
+            "eyeColor": "#3a7050",
+            "number": 43,
+            "look": {
+              "seed": 217391237,
+              "prompt": "26-year-old fictional football player, warm brown skin, ponytail brown hair, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Iklesomic",
+          "position": "CM",
+          "rating": "74",
+          "starter": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "67",
+            "tackling": "68",
+            "saving": "45",
+            "agility": "54",
+            "strength": "69",
+            "penalty_taking": "53",
+            "jumping": "65",
+            "speed": "57",
+            "marking": "56",
+            "head_game": "61",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 28,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1431902917,
+            "skin": "#b97b4e",
+            "hair": "#9a9a9a",
+            "style": "bald",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.926,
+            "eyeColor": "#3a7050",
+            "number": 22,
+            "look": {
+              "seed": 1431902917,
+              "prompt": "28-year-old fictional football player, warm brown skin, bald head, athletic build, beard",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Banner",
+        "rating": "91",
+        "style": "attacking",
+        "appearance": {
+          "seed": 1916883319,
+          "skin": "#ecc6a4",
+          "hair": "#9c3424",
+          "style": "medium",
+          "face": "oval",
+          "eyeColor": "#2a5a8a",
+          "look": {
+            "seed": 1916883319,
+            "prompt": "28-year-old fictional football coach, light skin, medium red hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Ricardinho",
+      "abbreviation": "ALC",
+      "stadium": "The Parthenon"
+    },
+    {
+      "name": "O Labornis City",
+      "colors": {
+        "primary": "#8B4513",
+        "secondary": "#90EE90"
+      },
+      "jersey": {
+        "home": "Brown body with light green sleeves",
+        "away": "Light green body with brown collar"
+      },
+      "rating": "71",
+      "players": [
+        {
+          "name": "Gibb",
+          "position": "GK",
+          "rating": "67",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "67",
+            "shooting": "50",
+            "tackling": "72",
+            "saving": "89",
+            "agility": "77",
+            "strength": "72",
+            "penalty_taking": "44",
+            "jumping": "87",
+            "speed": "68",
+            "marking": "52",
+            "head_game": "81",
+            "set_piece_taking": "49"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 33,
+          "international": false,
+          "appearance": {
+            "seed": 1189220008,
+            "skin": "#553018",
+            "hair": "#14090a",
+            "style": "fade",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 1.088,
+            "eyeColor": "#555",
+            "number": 70,
+            "look": {
+              "seed": 1189220008,
+              "prompt": "33-year-old fictional football player, deep brown skin, fade black hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kirk",
+          "position": "CB",
+          "rating": "67",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "71",
+            "shooting": "57",
+            "tackling": "83",
+            "saving": "30",
+            "agility": "67",
+            "strength": "84",
+            "penalty_taking": "49",
+            "jumping": "86",
+            "speed": "57",
+            "marking": "86",
+            "head_game": "81",
+            "set_piece_taking": "53"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 33,
+          "international": false,
+          "appearance": {
+            "seed": 1992047309,
+            "skin": "#d9a377",
+            "hair": "#c79b52",
+            "style": "short",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.033,
+            "eyeColor": "#555",
+            "number": 67,
+            "look": {
+              "seed": 1992047309,
+              "prompt": "33-year-old fictional football player, light skin, short blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Miguel",
+          "position": "CM",
+          "rating": "77",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "91",
+            "shooting": "85",
+            "tackling": "77",
+            "saving": "39",
+            "agility": "83",
+            "strength": "82",
+            "penalty_taking": "77",
+            "jumping": "71",
+            "speed": "82",
+            "marking": "70",
+            "head_game": "80",
+            "set_piece_taking": "83"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 30,
+          "international": false,
+          "appearance": {
+            "seed": 1721989223,
+            "skin": "#d9a377",
+            "hair": "#4a2d17",
+            "style": "medium",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.956,
+            "eyeColor": "#555",
+            "number": 96,
+            "look": {
+              "seed": 1721989223,
+              "prompt": "30-year-old fictional football player, light skin, medium brown hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Yope",
+          "position": "CM",
+          "rating": "81",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "85",
+            "shooting": "77",
+            "tackling": "72",
+            "saving": "25",
+            "agility": "77",
+            "strength": "74",
+            "penalty_taking": "67",
+            "jumping": "59",
+            "speed": "75",
+            "marking": "64",
+            "head_game": "74",
+            "set_piece_taking": "74"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 28,
+          "appearance": {
+            "seed": 2039134655,
+            "skin": "#553018",
+            "hair": "#14090a",
+            "style": "bald",
+            "build": 0.94,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.934,
+            "eyeColor": "#2a5a8a",
+            "number": 8,
+            "look": {
+              "seed": 2039134655,
+              "prompt": "28-year-old fictional football player, deep brown skin, bald head, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Nico",
+          "position": "ST",
+          "rating": "64",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "59",
+            "shooting": "79",
+            "tackling": "44",
+            "saving": "24",
+            "agility": "76",
+            "strength": "72",
+            "penalty_taking": "80",
+            "jumping": "72",
+            "speed": "79",
+            "marking": "49",
+            "head_game": "72",
+            "set_piece_taking": "64"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 34,
+          "international": false,
+          "appearance": {
+            "seed": 339937763,
+            "skin": "#8d5524",
+            "hair": "#a67342",
+            "style": "buzz",
+            "build": 1.12,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 0.991,
+            "eyeColor": "#555",
+            "number": 79,
+            "look": {
+              "seed": 339937763,
+              "prompt": "34-year-old fictional football player, medium brown skin, buzz brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Peppel",
+          "position": "ST",
+          "rating": "69",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "73",
+            "tackling": "40",
+            "saving": "20",
+            "agility": "71",
+            "strength": "59",
+            "penalty_taking": "70",
+            "jumping": "65",
+            "speed": "70",
+            "marking": "39",
+            "head_game": "63",
+            "set_piece_taking": "60"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 399674670,
+            "skin": "#cc9064",
+            "hair": "#9c3424",
+            "style": "ponytail",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.027,
+            "eyeColor": "#555",
+            "number": 30,
+            "look": {
+              "seed": 399674670,
+              "prompt": "32-year-old fictional football player, warm brown skin, ponytail red hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Beteb",
+          "position": "CB",
+          "rating": "69",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "48",
+            "tackling": "76",
+            "saving": "20",
+            "agility": "60",
+            "strength": "63",
+            "penalty_taking": "40",
+            "jumping": "72",
+            "speed": "56",
+            "marking": "76",
+            "head_game": "74",
+            "set_piece_taking": "37"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 27,
+          "appearance": {
+            "seed": 1099707748,
+            "skin": "#e4b088",
+            "hair": "#9a9a9a",
+            "style": "afro",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.945,
+            "eyeColor": "#3d2410",
+            "number": 72,
+            "look": {
+              "seed": 1099707748,
+              "prompt": "27-year-old fictional football player, light skin, afro grey hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Hogler",
+          "position": "CM",
+          "rating": "77",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "80",
+            "shooting": "71",
+            "tackling": "73",
+            "saving": "29",
+            "agility": "76",
+            "strength": "66",
+            "penalty_taking": "62",
+            "jumping": "60",
+            "speed": "68",
+            "marking": "62",
+            "head_game": "71",
+            "set_piece_taking": "65"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 25,
+          "appearance": {
+            "seed": 1164289905,
+            "skin": "#b97b4e",
+            "hair": "#4a4a4a",
+            "style": "fade",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 0.965,
+            "eyeColor": "#3a7050",
+            "number": 76,
+            "look": {
+              "seed": 1164289905,
+              "prompt": "25-year-old fictional football player, warm brown skin, fade grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Shtom",
+          "position": "ST",
+          "rating": "79",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "67",
+            "shooting": "85",
+            "tackling": "50",
+            "saving": "25",
+            "agility": "82",
+            "strength": "75",
+            "penalty_taking": "78",
+            "jumping": "74",
+            "speed": "79",
+            "marking": "45",
+            "head_game": "69",
+            "set_piece_taking": "72"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 30,
+          "appearance": {
+            "seed": 208050861,
+            "skin": "#3d2210",
+            "hair": "#0a0605",
+            "style": "buzz",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.949,
+            "eyeColor": "#555",
+            "number": 84,
+            "look": {
+              "seed": 208050861,
+              "prompt": "30-year-old fictional football player, deep brown skin, buzz black hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Jorn",
+        "rating": "74",
+        "style": "defensive",
+        "age": 47,
+        "appearance": {
+          "seed": 1393969399,
+          "skin": "#f4c7a0",
+          "hair": "#3d2410",
+          "style": "bald",
+          "face": "oval",
+          "eyeColor": "#5b3a1a",
+          "look": {
+            "seed": 1393969399,
+            "prompt": "47-year-old fictional football coach, medium brown skin, bald head, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Careca",
+      "abbreviation": "OLC",
+      "stadium": "Labornis Central"
+    },
+    {
+      "name": "Red Digg",
+      "colors": {
+        "primary": "#722F37",
+        "secondary": "#000000"
+      },
+      "jersey": {
+        "home": "Claret body with black sleeves and collar",
+        "away": "Black body with claret chest band"
+      },
+      "rating": "72",
+      "players": [
+        {
+          "name": "Boot",
+          "position": "GK",
+          "rating": "59",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "39",
+            "shooting": "24",
+            "tackling": "43",
+            "saving": "60",
+            "agility": "47",
+            "strength": "48",
+            "penalty_taking": "11",
+            "jumping": "59",
+            "speed": "38",
+            "marking": "21",
+            "head_game": "48",
+            "set_piece_taking": "18"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 1226655682,
+            "skin": "#cc9064",
+            "hair": "#2b1b0f",
+            "style": "bald",
+            "build": 0.82,
+            "beard": true,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.06,
+            "eyeColor": "#3d2410",
+            "number": 89,
+            "look": {
+              "seed": 1226655682,
+              "prompt": "33-year-old fictional football player, warm brown skin, bald head, slim build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Bunch",
+          "position": "CB",
+          "rating": "72",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "47",
+            "tackling": "76",
+            "saving": "24",
+            "agility": "61",
+            "strength": "74",
+            "penalty_taking": "38",
+            "jumping": "77",
+            "speed": "53",
+            "marking": "75",
+            "head_game": "77",
+            "set_piece_taking": "40"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 29,
+          "appearance": {
+            "seed": 5221136,
+            "skin": "#553018",
+            "hair": "#4a4a4a",
+            "style": "ponytail",
+            "build": 1.12,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.008,
+            "eyeColor": "#2a5a8a",
+            "number": 80,
+            "look": {
+              "seed": 5221136,
+              "prompt": "29-year-old fictional football player, deep brown skin, ponytail grey hair, stocky build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Hodero",
+          "position": "CM",
+          "rating": "67",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "70",
+            "shooting": "64",
+            "tackling": "59",
+            "saving": "18",
+            "agility": "60",
+            "strength": "57",
+            "penalty_taking": "60",
+            "jumping": "50",
+            "speed": "60",
+            "marking": "54",
+            "head_game": "59",
+            "set_piece_taking": "63"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 34,
+          "appearance": {
+            "seed": 1165512843,
+            "skin": "#d4a373",
+            "hair": "#c79b52",
+            "style": "bun",
+            "build": 1.2,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.01,
+            "eyeColor": "#555",
+            "number": 95,
+            "look": {
+              "seed": 1165512843,
+              "prompt": "34-year-old fictional football player, medium brown skin, bun blond hair, stocky build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Nelo",
+          "position": "ST",
+          "rating": "72",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "61",
+            "shooting": "80",
+            "tackling": "44",
+            "saving": "27",
+            "agility": "75",
+            "strength": "69",
+            "penalty_taking": "75",
+            "jumping": "72",
+            "speed": "75",
+            "marking": "40",
+            "head_game": "66",
+            "set_piece_taking": "64"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 189,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 335102646,
+            "skin": "#8a5230",
+            "hair": "#f0d89c",
+            "style": "short",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.053,
+            "eyeColor": "#555",
+            "number": 3,
+            "look": {
+              "seed": 335102646,
+              "prompt": "32-year-old fictional football player, deep brown skin, short blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Shleit",
+          "position": "ST",
+          "rating": "87",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "78",
+            "shooting": "98",
+            "tackling": "57",
+            "saving": "42",
+            "agility": "90",
+            "strength": "82",
+            "penalty_taking": "86",
+            "jumping": "90",
+            "speed": "87",
+            "marking": "55",
+            "head_game": "83",
+            "set_piece_taking": "79"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 229474601,
+            "skin": "#8d5524",
+            "hair": "#e8c67a",
+            "style": "ponytail",
+            "build": 1,
+            "beard": true,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.084,
+            "eyeColor": "#555",
+            "number": 68,
+            "look": {
+              "seed": 229474601,
+              "prompt": "31-year-old fictional football player, medium brown skin, ponytail blond hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gavitt",
+          "position": "CM",
+          "rating": "72",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "80",
+            "shooting": "70",
+            "tackling": "65",
+            "saving": "29",
+            "agility": "68",
+            "strength": "64",
+            "penalty_taking": "66",
+            "jumping": "60",
+            "speed": "70",
+            "marking": "62",
+            "head_game": "67",
+            "set_piece_taking": "69"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 26,
+          "appearance": {
+            "seed": 1689355587,
+            "skin": "#d9a377",
+            "hair": "#2b1b0f",
+            "style": "afro",
+            "build": 1.06,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.971,
+            "eyeColor": "#2a5a8a",
+            "number": 97,
+            "look": {
+              "seed": 1689355587,
+              "prompt": "26-year-old fictional football player, light skin, afro black hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gling",
+          "position": "GK",
+          "rating": "53",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "35",
+            "shooting": "18",
+            "tackling": "36",
+            "saving": "59",
+            "agility": "34",
+            "strength": "41",
+            "penalty_taking": "17",
+            "jumping": "45",
+            "speed": "25",
+            "marking": "18",
+            "head_game": "51",
+            "set_piece_taking": "21"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 38,
+          "appearance": {
+            "seed": 1377526515,
+            "skin": "#cc9064",
+            "hair": "#6b3e1a",
+            "style": "short",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.987,
+            "eyeColor": "#555",
+            "number": 89,
+            "look": {
+              "seed": 1377526515,
+              "prompt": "38-year-old fictional football player, warm brown skin, short brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Amand",
+          "position": "CB",
+          "rating": "57",
+          "starter": false,
+          "skill": {
+            "passing": "64",
+            "shooting": "59",
+            "tackling": "69",
+            "saving": "31",
+            "agility": "66",
+            "strength": "54",
+            "penalty_taking": "42",
+            "jumping": "60",
+            "speed": "54",
+            "marking": "51",
+            "head_game": "62",
+            "set_piece_taking": "56"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 26,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 620613275,
+            "skin": "#cc9064",
+            "hair": "#d4d4d4",
+            "style": "long",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.955,
+            "eyeColor": "#2a5a8a",
+            "number": 23,
+            "look": {
+              "seed": 620613275,
+              "prompt": "26-year-old fictional football player, warm brown skin, long grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Ilin",
+          "position": "CM",
+          "rating": "78",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "82",
+            "shooting": "74",
+            "tackling": "69",
+            "saving": "28",
+            "agility": "75",
+            "strength": "72",
+            "penalty_taking": "71",
+            "jumping": "66",
+            "speed": "72",
+            "marking": "70",
+            "head_game": "71",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 191,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 296870296,
+            "skin": "#3d2210",
+            "hair": "#a67342",
+            "style": "long",
+            "build": 1.2,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.918,
+            "eyeColor": "#3d2410",
+            "number": 31,
+            "look": {
+              "seed": 296870296,
+              "prompt": "33-year-old fictional football player, deep brown skin, long brown hair, stocky build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Keld",
+          "position": "ST",
+          "rating": "73",
+          "starter": false,
+          "skill": {
+            "passing": "62",
+            "shooting": "66",
+            "tackling": "63",
+            "saving": "33",
+            "agility": "53",
+            "strength": "68",
+            "penalty_taking": "49",
+            "jumping": "55",
+            "speed": "62",
+            "marking": "69",
+            "head_game": "54",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 29,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 918007074,
+            "skin": "#8d5524",
+            "hair": "#a67342",
+            "style": "buzz",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.968,
+            "eyeColor": "#3d2410",
+            "number": 33,
+            "look": {
+              "seed": 918007074,
+              "prompt": "29-year-old fictional football player, medium brown skin, buzz brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Bloshk",
+        "rating": "66",
+        "style": "balanced",
+        "appearance": {
+          "seed": 1912731425,
+          "skin": "#e4b088",
+          "hair": "#e8c67a",
+          "style": "curly",
+          "face": "long",
+          "eyeColor": "#3d2410",
+          "look": {
+            "seed": 1912731425,
+            "prompt": "28-year-old fictional football coach, light skin, curly blond hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Betinho",
+      "abbreviation": "RD",
+      "stadium": "Digg Field"
+    },
+    {
+      "name": "A C Π Rell",
+      "colors": {
+        "primary": "#000000",
+        "secondary": "#000080"
+      },
+      "jersey": {
+        "home": "Black body with navy sleeves",
+        "away": "Navy body with black pinstripes"
+      },
+      "rating": "75",
+      "players": [
+        {
+          "name": "Bradsea",
+          "position": "CM",
+          "rating": "75",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "81",
+            "shooting": "68",
+            "tackling": "65",
+            "saving": "19",
+            "agility": "72",
+            "strength": "60",
+            "penalty_taking": "65",
+            "jumping": "56",
+            "speed": "68",
+            "marking": "60",
+            "head_game": "64",
+            "set_piece_taking": "71"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 26,
+          "appearance": {
+            "seed": 1376377903,
+            "skin": "#f4c7a0",
+            "hair": "#6c6c6c",
+            "style": "short",
+            "build": 1,
+            "beard": true,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 0.987,
+            "eyeColor": "#3a7050",
+            "number": 37,
+            "look": {
+              "seed": 1376377903,
+              "prompt": "26-year-old fictional football player, medium brown skin, short grey hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "",
+        "rating": "50",
+        "style": "counter-attack",
+        "age": 43,
+        "appearance": {
+          "seed": 1406446453,
+          "skin": "#6e3e22",
+          "hair": "#6c6c6c",
+          "style": "bun",
+          "face": "long",
+          "eyeColor": "#555",
+          "look": {
+            "seed": 1406446453,
+            "prompt": "43-year-old fictional football coach, deep brown skin, bun grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Nenê",
+      "abbreviation": "AR",
+      "stadium": "Rell Coliseum"
+    },
+    {
+      "name": "Verayet Olympus",
+      "colors": {
+        "primary": "#C0C0C0",
+        "secondary": "#005F6B"
+      },
+      "jersey": {
+        "home": "Silver body with dark teal sleeves",
+        "away": "Dark teal body with silver trim"
+      },
+      "rating": "64",
+      "players": [
+        {
+          "name": "Nigtem",
+          "position": "CM",
+          "rating": "74",
+          "starter": true,
+          "skill": {
+            "passing": "62",
+            "shooting": "52",
+            "tackling": "51",
+            "saving": "40",
+            "agility": "54",
+            "strength": "53",
+            "penalty_taking": "54",
+            "jumping": "65",
+            "speed": "55",
+            "marking": "62",
+            "head_game": "58",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 20,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 514009371,
+            "skin": "#a4683d",
+            "hair": "#b84040",
+            "style": "long",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.051,
+            "eyeColor": "#3a7050",
+            "number": 73,
+            "look": {
+              "seed": 514009371,
+              "prompt": "20-year-old fictional football player, warm brown skin, long red hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Print",
+          "position": "GK",
+          "rating": "53",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "42",
+            "shooting": "16",
+            "tackling": "34",
+            "saving": "56",
+            "agility": "39",
+            "strength": "44",
+            "penalty_taking": "13",
+            "jumping": "48",
+            "speed": "22",
+            "marking": "20",
+            "head_game": "46",
+            "set_piece_taking": "20"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 190,
+          "injured": false,
+          "age": 40,
+          "appearance": {
+            "seed": 576477944,
+            "skin": "#ecc6a4",
+            "hair": "#c79b52",
+            "style": "bun",
+            "build": 0.94,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.015,
+            "eyeColor": "#3a7050",
+            "number": 24,
+            "look": {
+              "seed": 576477944,
+              "prompt": "40-year-old fictional football player, light skin, bun blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Keener",
+        "rating": "62",
+        "style": "defensive",
+        "age": 55,
+        "appearance": {
+          "seed": 1253933563,
+          "skin": "#c68642",
+          "hair": "#6b3e1a",
+          "style": "fade",
+          "face": "oval",
+          "eyeColor": "#2a1808",
+          "look": {
+            "seed": 1253933563,
+            "prompt": "55-year-old fictional football coach, medium brown skin, fade brown hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Obina",
+      "abbreviation": "VO",
+      "stadium": "Mount Olympus Arena"
+    },
+    {
+      "name": "A C Π Qued",
+      "colors": {
+        "primary": "#8B00FF",
+        "secondary": "#FF8C00"
+      },
+      "jersey": {
+        "home": "Violet body with orange sleeves and collar",
+        "away": "Orange body with violet trim"
+      },
+      "rating": "NaN",
+      "players": [],
+      "coach": {
+        "name": "",
+        "rating": "50",
+        "style": "attacking",
+        "age": 48,
+        "appearance": {
+          "seed": 1406461093,
+          "skin": "#f4c7a0",
+          "hair": "#e8c67a",
+          "style": "ponytail",
+          "face": "oval",
+          "eyeColor": "#3d2410",
+          "look": {
+            "seed": 1406461093,
+            "prompt": "48-year-old fictional football coach, medium brown skin, ponytail blond hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Beto",
+      "abbreviation": "AQ",
+      "stadium": "Qued Fortress"
+    },
+    {
+      "name": "L. B. Rann",
+      "colors": {
+        "primary": "#4CBB17",
+        "secondary": "#FFFFFF"
+      },
+      "jersey": {
+        "home": "Kelly green body with white sleeves",
+        "away": "White body with green collar and trim"
+      },
+      "rating": "70",
+      "players": [
+        {
+          "name": "Biar",
+          "position": "CB",
+          "rating": "74",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "50",
+            "tackling": "81",
+            "saving": "26",
+            "agility": "56",
+            "strength": "77",
+            "penalty_taking": "46",
+            "jumping": "75",
+            "speed": "58",
+            "marking": "80",
+            "head_game": "75",
+            "set_piece_taking": "49"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 180,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 736899415,
+            "skin": "#e4b088",
+            "hair": "#9a9a9a",
+            "style": "bun",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 1.026,
+            "eyeColor": "#555",
+            "number": 88,
+            "look": {
+              "seed": 736899415,
+              "prompt": "33-year-old fictional football player, light skin, bun grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tayne",
+          "position": "CM",
+          "rating": "76",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "81",
+            "shooting": "71",
+            "tackling": "66",
+            "saving": "24",
+            "agility": "69",
+            "strength": "68",
+            "penalty_taking": "69",
+            "jumping": "64",
+            "speed": "69",
+            "marking": "61",
+            "head_game": "64",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 35,
+          "appearance": {
+            "seed": 1878982050,
+            "skin": "#8a5230",
+            "hair": "#2b1b0f",
+            "style": "long",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.004,
+            "eyeColor": "#2a1808",
+            "number": 20,
+            "look": {
+              "seed": 1878982050,
+              "prompt": "35-year-old fictional football player, deep brown skin, long black hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Biln",
+          "position": "ST",
+          "rating": "72",
+          "starter": true,
+          "skill": {
+            "passing": "60",
+            "shooting": "75",
+            "tackling": "41",
+            "saving": "21",
+            "agility": "73",
+            "strength": "67",
+            "penalty_taking": "76",
+            "jumping": "66",
+            "speed": "72",
+            "marking": "37",
+            "head_game": "71",
+            "set_piece_taking": "64"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 175,
+          "injured": false,
+          "age": 37,
+          "captain": false,
+          "appearance": {
+            "seed": 185696072,
+            "skin": "#d9a377",
+            "hair": "#6b3e1a",
+            "style": "long",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.069,
+            "eyeColor": "#3d2410",
+            "number": 5,
+            "look": {
+              "seed": 185696072,
+              "prompt": "37-year-old fictional football player, light skin, long brown hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Bersot",
+          "position": "GK",
+          "rating": "57",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "44",
+            "shooting": "20",
+            "tackling": "35",
+            "saving": "62",
+            "agility": "40",
+            "strength": "46",
+            "penalty_taking": "16",
+            "jumping": "52",
+            "speed": "27",
+            "marking": "24",
+            "head_game": "54",
+            "set_piece_taking": "25"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 185,
+          "injured": false,
+          "age": 39,
+          "appearance": {
+            "seed": 1690764824,
+            "skin": "#553018",
+            "hair": "#0a0605",
+            "style": "locks",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.99,
+            "eyeColor": "#5b3a1a",
+            "number": 76,
+            "look": {
+              "seed": 1690764824,
+              "prompt": "39-year-old fictional football player, deep brown skin, locks black hair, stocky build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "coach": {
+        "name": "Doars",
+        "rating": "74",
+        "style": "balanced",
+        "appearance": {
+          "seed": 1507537482,
+          "skin": "#3d2210",
+          "hair": "#0a0605",
+          "style": "bald",
+          "face": "oval",
+          "eyeColor": "#3a7050",
+          "look": {
+            "seed": 1507537482,
+            "prompt": "28-year-old fictional football coach, deep brown skin, bald head, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Muriel",
+      "abbreviation": "LBR",
+      "stadium": "Rann Valley Stadium"
+    },
+    {
+      "name": "O Rell",
+      "colors": {
+        "primary": "#4169E1",
+        "secondary": "#FFD700"
+      },
+      "jersey": {
+        "home": "Royal blue body with gold sleeves and collar",
+        "away": "Gold body with royal blue trim"
+      },
+      "abbreviation": "OR",
+      "rating": "73",
+      "coach": {
+        "name": "Bonn",
+        "rating": "68",
+        "style": "defensive",
+        "age": 46,
+        "appearance": {
+          "seed": 818649037,
+          "skin": "#f6d9bd",
+          "hair": "#d4d4d4",
+          "style": "afro",
+          "face": "oval",
+          "eyeColor": "#2a1808",
+          "look": {
+            "seed": 818649037,
+            "prompt": "46-year-old fictional football coach, light skin, afro grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "players": [
+        {
+          "name": "Goto",
+          "position": "GK",
+          "rating": "79",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "58",
+            "shooting": "39",
+            "tackling": "59",
+            "saving": "85",
+            "agility": "69",
+            "strength": "62",
+            "penalty_taking": "34",
+            "jumping": "80",
+            "speed": "55",
+            "marking": "45",
+            "head_game": "68",
+            "set_piece_taking": "38"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 1725453091,
+            "skin": "#8a5230",
+            "hair": "#1a0e05",
+            "style": "fade",
+            "build": 1.06,
+            "beard": false,
+            "stubble": true,
+            "face": "square",
+            "heightMod": 0.999,
+            "eyeColor": "#555",
+            "number": 30,
+            "look": {
+              "seed": 1725453091,
+              "prompt": "31-year-old fictional football player, deep brown skin, fade black hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Term",
+          "position": "CB",
+          "rating": "65",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "54",
+            "shooting": "42",
+            "tackling": "67",
+            "saving": "17",
+            "agility": "55",
+            "strength": "62",
+            "penalty_taking": "36",
+            "jumping": "70",
+            "speed": "48",
+            "marking": "72",
+            "head_game": "69",
+            "set_piece_taking": "35"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 1516560972,
+            "skin": "#8a5230",
+            "hair": "#b84040",
+            "style": "bald",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "square",
+            "heightMod": 1.005,
+            "eyeColor": "#5b3a1a",
+            "number": 68,
+            "look": {
+              "seed": 1516560972,
+              "prompt": "32-year-old fictional football player, deep brown skin, bald head, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kloo",
+          "position": "CM",
+          "rating": "67",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "71",
+            "shooting": "61",
+            "tackling": "60",
+            "saving": "13",
+            "agility": "62",
+            "strength": "54",
+            "penalty_taking": "59",
+            "jumping": "51",
+            "speed": "57",
+            "marking": "50",
+            "head_game": "54",
+            "set_piece_taking": "63"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 176,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 713554303,
+            "skin": "#b97b4e",
+            "hair": "#6b3e1a",
+            "style": "buzz",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "long",
+            "heightMod": 1.064,
+            "eyeColor": "#2a5a8a",
+            "number": 46,
+            "look": {
+              "seed": 713554303,
+              "prompt": "33-year-old fictional football player, warm brown skin, buzz brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Gui",
+          "position": "ST",
+          "rating": "85",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "85",
+            "shooting": "99",
+            "tackling": "70",
+            "saving": "53",
+            "agility": "99",
+            "strength": "85",
+            "penalty_taking": "97",
+            "jumping": "93",
+            "speed": "99",
+            "marking": "63",
+            "head_game": "91",
+            "set_piece_taking": "85"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 189,
+          "injured": false,
+          "age": 28,
+          "international": false,
+          "appearance": {
+            "seed": 1195232837,
+            "skin": "#3d2210",
+            "hair": "#4a2d17",
+            "style": "fade",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.048,
+            "eyeColor": "#5b3a1a",
+            "number": 49,
+            "look": {
+              "seed": 1195232837,
+              "prompt": "28-year-old fictional football player, deep brown skin, fade brown hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Lagen",
+          "position": "ST",
+          "rating": "91",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "78",
+            "shooting": "97",
+            "tackling": "64",
+            "saving": "41",
+            "agility": "93",
+            "strength": "83",
+            "penalty_taking": "91",
+            "jumping": "90",
+            "speed": "89",
+            "marking": "57",
+            "head_game": "87",
+            "set_piece_taking": "87"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 28,
+          "appearance": {
+            "seed": 1190114757,
+            "skin": "#f4c7a0",
+            "hair": "#e8c67a",
+            "style": "fade",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.953,
+            "eyeColor": "#3d2410",
+            "number": 74,
+            "look": {
+              "seed": 1190114757,
+              "prompt": "28-year-old fictional football player, medium brown skin, fade blond hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Paddik",
+          "position": "GK",
+          "rating": "49",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "33",
+            "shooting": "15",
+            "tackling": "25",
+            "saving": "57",
+            "agility": "33",
+            "strength": "37",
+            "penalty_taking": "13",
+            "jumping": "43",
+            "speed": "21",
+            "marking": "14",
+            "head_game": "39",
+            "set_piece_taking": "11"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 191,
+          "injured": false,
+          "age": 37,
+          "appearance": {
+            "seed": 1823754541,
+            "skin": "#f6d9bd",
+            "hair": "#a67342",
+            "style": "medium",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "square",
+            "heightMod": 1.003,
+            "eyeColor": "#3a7050",
+            "number": 60,
+            "look": {
+              "seed": 1823754541,
+              "prompt": "37-year-old fictional football player, light skin, medium brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tequi",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "70",
+            "shooting": "64",
+            "tackling": "55",
+            "saving": "16",
+            "agility": "67",
+            "strength": "58",
+            "penalty_taking": "57",
+            "jumping": "49",
+            "speed": "58",
+            "marking": "53",
+            "head_game": "61",
+            "set_piece_taking": "61"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 29,
+          "appearance": {
+            "seed": 1613814100,
+            "skin": "#8a5230",
+            "hair": "#4a2d17",
+            "style": "bun",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.072,
+            "eyeColor": "#555",
+            "number": 88,
+            "look": {
+              "seed": 1613814100,
+              "prompt": "29-year-old fictional football player, deep brown skin, bun brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Jelt",
+          "position": "ST",
+          "rating": "53",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "42",
+            "shooting": "60",
+            "tackling": "20",
+            "saving": "7",
+            "agility": "53",
+            "strength": "47",
+            "penalty_taking": "58",
+            "jumping": "44",
+            "speed": "52",
+            "marking": "19",
+            "head_game": "52",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 37,
+          "appearance": {
+            "seed": 842646077,
+            "skin": "#8d5524",
+            "hair": "#9a9a9a",
+            "style": "short",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.016,
+            "eyeColor": "#2a5a8a",
+            "number": 52,
+            "look": {
+              "seed": 842646077,
+              "prompt": "37-year-old fictional football player, medium brown skin, short grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Melson",
+          "position": "CB",
+          "rating": "54",
+          "starter": true,
+          "skill": {
+            "passing": "58",
+            "shooting": "41",
+            "tackling": "72",
+            "saving": "19",
+            "agility": "55",
+            "strength": "69",
+            "penalty_taking": "39",
+            "jumping": "68",
+            "speed": "53",
+            "marking": "73",
+            "head_game": "67",
+            "set_piece_taking": "34"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1755521698,
+            "skin": "#a4683d",
+            "hair": "#0a0605",
+            "style": "locks",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.977,
+            "eyeColor": "#2a1808",
+            "number": 94,
+            "look": {
+              "seed": 1755521698,
+              "prompt": "31-year-old fictional football player, warm brown skin, locks black hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Genchi",
+          "position": "CM",
+          "rating": "65",
+          "starter": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "67",
+            "tackling": "51",
+            "saving": "34",
+            "agility": "51",
+            "strength": "54",
+            "penalty_taking": "52",
+            "jumping": "60",
+            "speed": "63",
+            "marking": "68",
+            "head_game": "63",
+            "set_piece_taking": "41"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 177,
+          "injured": false,
+          "age": 22,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1585551924,
+            "skin": "#3d2210",
+            "hair": "#0a0605",
+            "style": "short",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 1.006,
+            "eyeColor": "#2a5a8a",
+            "number": 20,
+            "look": {
+              "seed": 1585551924,
+              "prompt": "22-year-old fictional football player, deep brown skin, short black hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "stadium": "Rell Park"
+    },
+    {
+      "name": "Puzi Rann",
+      "colors": {
+        "primary": "#B0E0E6",
+        "secondary": "#40E0D0"
+      },
+      "jersey": {
+        "home": "Powder blue body with turquoise sleeves and collar",
+        "away": "Turquoise body with powder blue trim"
+      },
+      "abbreviation": "PRn",
+      "rating": "82",
+      "coach": {
+        "name": "Nojiur",
+        "rating": "88",
+        "style": "counter-attack",
+        "appearance": {
+          "seed": 371342052,
+          "skin": "#cc9064",
+          "hair": "#0a0605",
+          "style": "buzz",
+          "face": "square",
+          "eyeColor": "#2a1808",
+          "look": {
+            "seed": 371342052,
+            "prompt": "28-year-old fictional football coach, warm brown skin, buzz black hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "players": [
+        {
+          "name": "Hemkelly",
+          "position": "GK",
+          "rating": "94",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "74",
+            "shooting": "56",
+            "tackling": "74",
+            "saving": "99",
+            "agility": "82",
+            "strength": "76",
+            "penalty_taking": "46",
+            "jumping": "93",
+            "speed": "74",
+            "marking": "60",
+            "head_game": "82",
+            "set_piece_taking": "56"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 192,
+          "injured": false,
+          "age": 28,
+          "appearance": {
+            "seed": 509370254,
+            "skin": "#553018",
+            "hair": "#4a2d17",
+            "style": "short",
+            "build": 1.06,
+            "beard": false,
+            "stubble": true,
+            "face": "square",
+            "heightMod": 0.912,
+            "eyeColor": "#5b3a1a",
+            "number": 96,
+            "look": {
+              "seed": 509370254,
+              "prompt": "28-year-old fictional football player, deep brown skin, short brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Tennesseer",
+          "position": "CB",
+          "rating": "69",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "63",
+            "shooting": "46",
+            "tackling": "73",
+            "saving": "15",
+            "agility": "60",
+            "strength": "69",
+            "penalty_taking": "40",
+            "jumping": "68",
+            "speed": "51",
+            "marking": "74",
+            "head_game": "72",
+            "set_piece_taking": "40"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 1777632803,
+            "skin": "#553018",
+            "hair": "#4a2d17",
+            "style": "ponytail",
+            "build": 0.94,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.015,
+            "eyeColor": "#3d2410",
+            "number": 67,
+            "look": {
+              "seed": 1777632803,
+              "prompt": "32-year-old fictional football player, deep brown skin, ponytail brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Blockshot",
+          "position": "CM",
+          "rating": "80",
+          "starter": true,
+          "captain": true,
+          "skill": {
+            "passing": "88",
+            "shooting": "73",
+            "tackling": "67",
+            "saving": "31",
+            "agility": "72",
+            "strength": "70",
+            "penalty_taking": "70",
+            "jumping": "63",
+            "speed": "72",
+            "marking": "66",
+            "head_game": "71",
+            "set_piece_taking": "73"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 33,
+          "appearance": {
+            "seed": 294666234,
+            "skin": "#a4683d",
+            "hair": "#9a9a9a",
+            "style": "ponytail",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.084,
+            "eyeColor": "#555",
+            "number": 77,
+            "look": {
+              "seed": 294666234,
+              "prompt": "33-year-old fictional football player, warm brown skin, ponytail grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Homni",
+          "position": "CM",
+          "rating": "79",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "87",
+            "shooting": "73",
+            "tackling": "68",
+            "saving": "21",
+            "agility": "73",
+            "strength": "69",
+            "penalty_taking": "66",
+            "jumping": "65",
+            "speed": "72",
+            "marking": "68",
+            "head_game": "67",
+            "set_piece_taking": "74"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 177,
+          "injured": false,
+          "age": 31,
+          "appearance": {
+            "seed": 813315840,
+            "skin": "#ecc6a4",
+            "hair": "#d4a574",
+            "style": "afro",
+            "build": 1,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.06,
+            "eyeColor": "#3d2410",
+            "number": 25,
+            "look": {
+              "seed": 813315840,
+              "prompt": "31-year-old fictional football player, light skin, afro blond hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kerpshville",
+          "position": "ST",
+          "rating": "79",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "79",
+            "shooting": "93",
+            "tackling": "59",
+            "saving": "41",
+            "agility": "89",
+            "strength": "84",
+            "penalty_taking": "95",
+            "jumping": "86",
+            "speed": "90",
+            "marking": "52",
+            "head_game": "90",
+            "set_piece_taking": "85"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 179,
+          "injured": false,
+          "age": 31,
+          "international": false,
+          "appearance": {
+            "seed": 1109937028,
+            "skin": "#d4a373",
+            "hair": "#b84040",
+            "style": "medium",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.993,
+            "eyeColor": "#3d2410",
+            "number": 9,
+            "look": {
+              "seed": 1109937028,
+              "prompt": "31-year-old fictional football player, medium brown skin, medium red hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Likgill",
+          "position": "ST",
+          "rating": "92",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "80",
+            "shooting": "94",
+            "tackling": "67",
+            "saving": "44",
+            "agility": "94",
+            "strength": "89",
+            "penalty_taking": "92",
+            "jumping": "91",
+            "speed": "92",
+            "marking": "59",
+            "head_game": "89",
+            "set_piece_taking": "80"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 184,
+          "injured": false,
+          "age": 26,
+          "appearance": {
+            "seed": 687076049,
+            "skin": "#3d2210",
+            "hair": "#f0d89c",
+            "style": "buzz",
+            "build": 0.82,
+            "beard": false,
+            "stubble": true,
+            "face": "round",
+            "heightMod": 1.008,
+            "eyeColor": "#2a1808",
+            "number": 58,
+            "look": {
+              "seed": 687076049,
+              "prompt": "26-year-old fictional football player, deep brown skin, buzz blond hair, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Wolwek",
+          "position": "GK",
+          "rating": "44",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "31",
+            "shooting": "7",
+            "tackling": "20",
+            "saving": "51",
+            "agility": "28",
+            "strength": "33",
+            "penalty_taking": "7",
+            "jumping": "38",
+            "speed": "6",
+            "marking": "14",
+            "head_game": "34",
+            "set_piece_taking": "14"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 39,
+          "appearance": {
+            "seed": 428427016,
+            "skin": "#e4b088",
+            "hair": "#6c6c6c",
+            "style": "bald",
+            "build": 0.82,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.034,
+            "eyeColor": "#5b3a1a",
+            "number": 82,
+            "look": {
+              "seed": 428427016,
+              "prompt": "39-year-old fictional football player, light skin, bald head, slim build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Agnez",
+          "position": "CM",
+          "rating": "65",
+          "starter": true,
+          "captain": false,
+          "skill": {
+            "passing": "70",
+            "shooting": "60",
+            "tackling": "56",
+            "saving": "18",
+            "agility": "60",
+            "strength": "52",
+            "penalty_taking": "55",
+            "jumping": "50",
+            "speed": "57",
+            "marking": "54",
+            "head_game": "56",
+            "set_piece_taking": "57"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 32,
+          "appearance": {
+            "seed": 956307260,
+            "skin": "#cc9064",
+            "hair": "#b84040",
+            "style": "locks",
+            "build": 0.88,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.973,
+            "eyeColor": "#2a5a8a",
+            "number": 92,
+            "look": {
+              "seed": 956307260,
+              "prompt": "32-year-old fictional football player, warm brown skin, locks red hair, slim build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "stadium": "Puzi Rann Oval"
+    },
+    {
+      "name": "Kvarianus Bogues",
+      "abbreviation": "KB",
+      "colors": {
+        "primary": "#000000",
+        "secondary": "#008000"
+      },
+      "jersey": {
+        "home": "Custom home kit",
+        "away": "Custom away kit"
+      },
+      "rating": "74",
+      "coach": {
+        "name": "Ton",
+        "rating": "73",
+        "style": "attacking",
+        "age": 52,
+        "appearance": {
+          "seed": 241682138,
+          "skin": "#8d5524",
+          "hair": "#6c6c6c",
+          "style": "medium",
+          "face": "long",
+          "eyeColor": "#2a5a8a",
+          "look": {
+            "seed": 241682138,
+            "prompt": "52-year-old fictional football coach, medium brown skin, medium grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      "captain": "Sam Storm",
+      "players": [
+        {
+          "name": "Stevens",
+          "position": "GK",
+          "rating": "67",
+          "starter": true,
+          "skill": {
+            "passing": "51",
+            "shooting": "27",
+            "tackling": "47",
+            "saving": "73",
+            "agility": "50",
+            "strength": "54",
+            "penalty_taking": "20",
+            "jumping": "63",
+            "speed": "43",
+            "marking": "39",
+            "head_game": "59",
+            "set_piece_taking": "30"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 188,
+          "injured": false,
+          "age": 37,
+          "captain": false,
+          "appearance": {
+            "seed": 1382770187,
+            "skin": "#3d2210",
+            "hair": "#6c6c6c",
+            "style": "buzz",
+            "build": 0.94,
+            "beard": false,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 1.031,
+            "eyeColor": "#3d2410",
+            "number": 64,
+            "look": {
+              "seed": 1382770187,
+              "prompt": "37-year-old fictional football player, deep brown skin, buzz grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Kamb",
+          "position": "ST",
+          "rating": "73",
+          "starter": true,
+          "skill": {
+            "passing": "58",
+            "shooting": "79",
+            "tackling": "45",
+            "saving": "21",
+            "agility": "74",
+            "strength": "64",
+            "penalty_taking": "74",
+            "jumping": "70",
+            "speed": "73",
+            "marking": "41",
+            "head_game": "69",
+            "set_piece_taking": "62"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 186,
+          "injured": false,
+          "age": 31,
+          "captain": false,
+          "appearance": {
+            "seed": 1337706110,
+            "skin": "#b97b4e",
+            "hair": "#a67342",
+            "style": "medium",
+            "build": 1,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 0.933,
+            "eyeColor": "#5b3a1a",
+            "number": 49,
+            "look": {
+              "seed": 1337706110,
+              "prompt": "31-year-old fictional football player, warm brown skin, medium brown hair, athletic build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Crown",
+          "position": "CB",
+          "rating": "68",
+          "starter": true,
+          "skill": {
+            "passing": "67",
+            "shooting": "51",
+            "tackling": "63",
+            "saving": "43",
+            "agility": "58",
+            "strength": "52",
+            "penalty_taking": "47",
+            "jumping": "60",
+            "speed": "53",
+            "marking": "52",
+            "head_game": "69",
+            "set_piece_taking": "58"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 183,
+          "injured": false,
+          "age": 34,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1159095306,
+            "skin": "#3d2210",
+            "hair": "#6c6c6c",
+            "style": "short",
+            "build": 1.2,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.058,
+            "eyeColor": "#5b3a1a",
+            "number": 13,
+            "look": {
+              "seed": 1159095306,
+              "prompt": "34-year-old fictional football player, deep brown skin, short grey hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Loas",
+          "position": "GK",
+          "rating": "69",
+          "starter": true,
+          "skill": {
+            "passing": "68",
+            "shooting": "67",
+            "tackling": "61",
+            "saving": "61",
+            "agility": "63",
+            "strength": "55",
+            "penalty_taking": "42",
+            "jumping": "50",
+            "speed": "64",
+            "marking": "57",
+            "head_game": "66",
+            "set_piece_taking": "46"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 182,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 781560008,
+            "skin": "#b97b4e",
+            "hair": "#e8c67a",
+            "style": "fade",
+            "build": 1.06,
+            "beard": true,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 1.035,
+            "eyeColor": "#2a5a8a",
+            "number": 31,
+            "look": {
+              "seed": 781560008,
+              "prompt": "21-year-old fictional football player, warm brown skin, fade blond hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Lesh",
+          "position": "ST",
+          "rating": "89",
+          "starter": true,
+          "skill": {
+            "passing": "65",
+            "shooting": "60",
+            "tackling": "64",
+            "saving": "32",
+            "agility": "63",
+            "strength": "66",
+            "penalty_taking": "45",
+            "jumping": "64",
+            "speed": "59",
+            "marking": "53",
+            "head_game": "62",
+            "set_piece_taking": "48"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 27,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 926015553,
+            "skin": "#a4683d",
+            "hair": "#3d2410",
+            "style": "curly",
+            "build": 1.06,
+            "beard": true,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 1.059,
+            "eyeColor": "#2a5a8a",
+            "number": 50,
+            "look": {
+              "seed": 926015553,
+              "prompt": "27-year-old fictional football player, warm brown skin, curly brown hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Astronile",
+          "position": "ST",
+          "rating": "77",
+          "starter": true,
+          "skill": {
+            "passing": "60",
+            "shooting": "65",
+            "tackling": "60",
+            "saving": "48",
+            "agility": "58",
+            "strength": "55",
+            "penalty_taking": "40",
+            "jumping": "57",
+            "speed": "62",
+            "marking": "68",
+            "head_game": "65",
+            "set_piece_taking": "55"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 194,
+          "injured": false,
+          "age": 25,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1896916230,
+            "skin": "#f6d9bd",
+            "hair": "#6b3e1a",
+            "style": "long",
+            "build": 1.12,
+            "beard": false,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.962,
+            "eyeColor": "#5b3a1a",
+            "number": 52,
+            "look": {
+              "seed": 1896916230,
+              "prompt": "25-year-old fictional football player, light skin, long brown hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Beb",
+          "position": "CB",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "56",
+            "shooting": "51",
+            "tackling": "59",
+            "saving": "40",
+            "agility": "66",
+            "strength": "58",
+            "penalty_taking": "41",
+            "jumping": "53",
+            "speed": "64",
+            "marking": "69",
+            "head_game": "54",
+            "set_piece_taking": "58"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 177,
+          "injured": false,
+          "age": 28,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 2054665938,
+            "skin": "#f4c7a0",
+            "hair": "#1a0e05",
+            "style": "short",
+            "build": 0.94,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.942,
+            "eyeColor": "#5b3a1a",
+            "number": 2,
+            "look": {
+              "seed": 2054665938,
+              "prompt": "28-year-old fictional football player, medium brown skin, short black hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Leimetz",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "69",
+            "shooting": "59",
+            "tackling": "58",
+            "saving": "42",
+            "agility": "67",
+            "strength": "55",
+            "penalty_taking": "57",
+            "jumping": "60",
+            "speed": "69",
+            "marking": "59",
+            "head_game": "66",
+            "set_piece_taking": "42"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 173,
+          "injured": false,
+          "age": 21,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1263761759,
+            "skin": "#3d2210",
+            "hair": "#4a2d17",
+            "style": "bun",
+            "build": 1,
+            "beard": true,
+            "stubble": false,
+            "face": "round",
+            "heightMod": 1.07,
+            "eyeColor": "#3a7050",
+            "number": 68,
+            "look": {
+              "seed": 1263761759,
+              "prompt": "21-year-old fictional football player, deep brown skin, bun brown hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "Sholan",
+          "position": "CM",
+          "rating": "67",
+          "starter": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "56",
+            "tackling": "67",
+            "saving": "45",
+            "agility": "52",
+            "strength": "54",
+            "penalty_taking": "56",
+            "jumping": "60",
+            "speed": "67",
+            "marking": "64",
+            "head_game": "67",
+            "set_piece_taking": "50"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 171,
+          "injured": false,
+          "age": 23,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 1325565234,
+            "skin": "#d4a373",
+            "hair": "#9c3424",
+            "style": "medium",
+            "build": 1.12,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 0.986,
+            "eyeColor": "#5b3a1a",
+            "number": 13,
+            "look": {
+              "seed": 1325565234,
+              "prompt": "23-year-old fictional football player, medium brown skin, medium red hair, stocky build",
+              "portrait": null
+            }
+          }
+        },
+        {
+          "name": "kekho",
+          "position": "CM",
+          "rating": "62",
+          "starter": false,
+          "skill": {
+            "passing": "61",
+            "shooting": "58",
+            "tackling": "50",
+            "saving": "47",
+            "agility": "69",
+            "strength": "60",
+            "penalty_taking": "53",
+            "jumping": "53",
+            "speed": "55",
+            "marking": "51",
+            "head_game": "59",
+            "set_piece_taking": "43"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 187,
+          "injured": false,
+          "age": 30,
+          "captain": false,
+          "international": false,
+          "appearance": {
+            "seed": 890837909,
+            "skin": "#a4683d",
+            "hair": "#d4d4d4",
+            "style": "bun",
+            "build": 1.06,
+            "beard": false,
+            "stubble": false,
+            "face": "long",
+            "heightMod": 1.033,
+            "eyeColor": "#555",
+            "number": 43,
+            "look": {
+              "seed": 890837909,
+              "prompt": "30-year-old fictional football player, warm brown skin, bun grey hair, athletic build",
+              "portrait": null
+            }
+          }
+        }
+      ],
+      "stadium": "The Kvarianus"
+    }
+  ],
+  "hallOfFame": {
+    "players": [
+      {
+        "name": "Sleg",
+        "position": "ST",
+        "lastTeam": "Puzi Rann",
+        "rating": "60",
+        "age": 35,
+        "skill": {
+          "passing": "46",
+          "shooting": "69",
+          "tackling": "29",
+          "saving": "10",
+          "agility": "62",
+          "strength": "51",
+          "penalty_taking": "62",
+          "jumping": "54",
+          "speed": "54",
+          "marking": "27",
+          "head_game": "55",
+          "set_piece_taking": "51"
+        },
+        "height": 175,
+        "international": false,
+        "status": "retired",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1319016034,
+          "skin": "#cc9064",
+          "hair": "#4a2d17",
+          "style": "short",
+          "build": 1.12,
+          "beard": false,
+          "stubble": false,
+          "face": "long",
+          "heightMod": 1.04,
+          "eyeColor": "#2a1808",
+          "number": 34,
+          "look": {
+            "seed": 1319016034,
+            "prompt": "35-year-old fictional football player, warm brown skin, short brown hair, stocky build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Briden",
+        "position": "CM",
+        "lastTeam": "Puzi Rann",
+        "rating": "76",
+        "age": 24,
+        "skill": {
+          "passing": "84",
+          "shooting": "70",
+          "tackling": "66",
+          "saving": "16",
+          "agility": "66",
+          "strength": "63",
+          "penalty_taking": "64",
+          "jumping": "58",
+          "speed": "69",
+          "marking": "58",
+          "head_game": "67",
+          "set_piece_taking": "68"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 111892553,
+          "skin": "#f6d9bd",
+          "hair": "#8b5a2b",
+          "style": "long",
+          "build": 0.94,
+          "beard": true,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 0.916,
+          "eyeColor": "#2a1808",
+          "number": 45,
+          "look": {
+            "seed": 111892553,
+            "prompt": "24-year-old fictional football player, light skin, long brown hair, athletic build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Sam Storm",
+        "position": "GK",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "73",
+        "age": 29,
+        "skill": {
+          "passing": "71",
+          "shooting": "71",
+          "tackling": "71",
+          "saving": "77",
+          "agility": "76",
+          "strength": "71",
+          "penalty_taking": "79",
+          "jumping": "76",
+          "speed": "77",
+          "marking": "66",
+          "head_game": "73",
+          "set_piece_taking": "66"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 170357611,
+          "skin": "#a4683d",
+          "hair": "#d4d4d4",
+          "style": "fade",
+          "build": 1,
+          "beard": false,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 0.982,
+          "eyeColor": "#2a5a8a",
+          "number": 49,
+          "look": {
+            "seed": 170357611,
+            "prompt": "29-year-old fictional football player, warm brown skin, fade grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Max Shaw",
+        "position": "CB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "71",
+        "age": 27,
+        "skill": {
+          "passing": "70",
+          "shooting": "74",
+          "tackling": "74",
+          "saving": "71",
+          "agility": "73",
+          "strength": "69",
+          "penalty_taking": "67",
+          "jumping": "68",
+          "speed": "76",
+          "marking": "78",
+          "head_game": "65",
+          "set_piece_taking": "69"
+        },
+        "height": 194,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1645743734,
+          "skin": "#8a5230",
+          "hair": "#4a2d17",
+          "style": "locks",
+          "build": 1.06,
+          "beard": true,
+          "stubble": true,
+          "face": "long",
+          "heightMod": 1.049,
+          "eyeColor": "#3d2410",
+          "number": 77,
+          "look": {
+            "seed": 1645743734,
+            "prompt": "27-year-old fictional football player, deep brown skin, locks brown hair, athletic build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Teo Hart",
+        "position": "CB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "71",
+        "age": 32,
+        "skill": {
+          "passing": "68",
+          "shooting": "70",
+          "tackling": "73",
+          "saving": "74",
+          "agility": "72",
+          "strength": "66",
+          "penalty_taking": "69",
+          "jumping": "66",
+          "speed": "74",
+          "marking": "69",
+          "head_game": "77",
+          "set_piece_taking": "77"
+        },
+        "height": 179,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 996091968,
+          "skin": "#cc9064",
+          "hair": "#4a4a4a",
+          "style": "locks",
+          "build": 1,
+          "beard": false,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 1.006,
+          "eyeColor": "#555",
+          "number": 46,
+          "look": {
+            "seed": 996091968,
+            "prompt": "32-year-old fictional football player, warm brown skin, locks grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Erik Kent",
+        "position": "LB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "69",
+        "age": 21,
+        "skill": {
+          "passing": "64",
+          "shooting": "65",
+          "tackling": "74",
+          "saving": "66",
+          "agility": "64",
+          "strength": "75",
+          "penalty_taking": "74",
+          "jumping": "64",
+          "speed": "70",
+          "marking": "75",
+          "head_game": "72",
+          "set_piece_taking": "67"
+        },
+        "height": 184,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 2073629012,
+          "skin": "#8a5230",
+          "hair": "#6c6c6c",
+          "style": "fade",
+          "build": 1,
+          "beard": false,
+          "stubble": false,
+          "face": "long",
+          "heightMod": 0.97,
+          "eyeColor": "#2a5a8a",
+          "number": 86,
+          "look": {
+            "seed": 2073629012,
+            "prompt": "21-year-old fictional football player, deep brown skin, fade grey hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Teo Park",
+        "position": "RB",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "72",
+        "age": 20,
+        "skill": {
+          "passing": "70",
+          "shooting": "74",
+          "tackling": "80",
+          "saving": "81",
+          "agility": "67",
+          "strength": "70",
+          "penalty_taking": "69",
+          "jumping": "75",
+          "speed": "67",
+          "marking": "68",
+          "head_game": "74",
+          "set_piece_taking": "74"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 53177135,
+          "skin": "#d4a373",
+          "hair": "#a67342",
+          "style": "fade",
+          "build": 0.82,
+          "beard": false,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 0.916,
+          "eyeColor": "#2a5a8a",
+          "number": 49,
+          "look": {
+            "seed": 53177135,
+            "prompt": "20-year-old fictional football player, medium brown skin, fade brown hair, slim build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Pablo Storm",
+        "position": "CM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "60",
+        "age": 28,
+        "skill": {
+          "passing": "57",
+          "shooting": "61",
+          "tackling": "61",
+          "saving": "62",
+          "agility": "55",
+          "strength": "65",
+          "penalty_taking": "55",
+          "jumping": "66",
+          "speed": "61",
+          "marking": "64",
+          "head_game": "58",
+          "set_piece_taking": "60"
+        },
+        "height": 176,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 735768352,
+          "skin": "#8a5230",
+          "hair": "#2b1b0f",
+          "style": "fade",
+          "build": 0.82,
+          "beard": false,
+          "stubble": true,
+          "face": "square",
+          "heightMod": 1.02,
+          "eyeColor": "#555",
+          "number": 50,
+          "look": {
+            "seed": 735768352,
+            "prompt": "28-year-old fictional football player, deep brown skin, fade black hair, slim build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Hugo Cole",
+        "position": "CM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "75",
+        "age": 22,
+        "skill": {
+          "passing": "78",
+          "shooting": "78",
+          "tackling": "76",
+          "saving": "73",
+          "agility": "73",
+          "strength": "75",
+          "penalty_taking": "78",
+          "jumping": "75",
+          "speed": "67",
+          "marking": "76",
+          "head_game": "77",
+          "set_piece_taking": "74"
+        },
+        "height": 182,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 750040141,
+          "skin": "#e4b088",
+          "hair": "#1a0e05",
+          "style": "bald",
+          "build": 1,
+          "beard": false,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 0.942,
+          "eyeColor": "#555",
+          "number": 39,
+          "look": {
+            "seed": 750040141,
+            "prompt": "22-year-old fictional football player, light skin, bald head, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Finn Storm",
+        "position": "ST",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "67",
+        "age": 33,
+        "skill": {
+          "passing": "71",
+          "shooting": "70",
+          "tackling": "64",
+          "saving": "69",
+          "agility": "63",
+          "strength": "60",
+          "penalty_taking": "68",
+          "jumping": "67",
+          "speed": "70",
+          "marking": "72",
+          "head_game": "61",
+          "set_piece_taking": "73"
+        },
+        "height": 174,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1157184655,
+          "skin": "#f6d9bd",
+          "hair": "#e8c67a",
+          "style": "curly",
+          "build": 0.94,
+          "beard": false,
+          "stubble": true,
+          "face": "oval",
+          "heightMod": 0.965,
+          "eyeColor": "#3a7050",
+          "number": 40,
+          "look": {
+            "seed": 1157184655,
+            "prompt": "33-year-old fictional football player, light skin, curly blond hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Ben Vega",
+        "position": "AM",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "75",
+        "age": 29,
+        "skill": {
+          "passing": "68",
+          "shooting": "74",
+          "tackling": "74",
+          "saving": "76",
+          "agility": "72",
+          "strength": "81",
+          "penalty_taking": "79",
+          "jumping": "81",
+          "speed": "75",
+          "marking": "77",
+          "head_game": "68",
+          "set_piece_taking": "72"
+        },
+        "height": 182,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1275979327,
+          "skin": "#b97b4e",
+          "hair": "#9a9a9a",
+          "style": "fade",
+          "build": 1.06,
+          "beard": true,
+          "stubble": false,
+          "face": "long",
+          "heightMod": 0.967,
+          "eyeColor": "#5b3a1a",
+          "number": 28,
+          "look": {
+            "seed": 1275979327,
+            "prompt": "29-year-old fictional football player, warm brown skin, fade grey hair, athletic build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Ben Cruz",
+        "position": "LW",
+        "lastTeam": "Kvarianus Bogues",
+        "rating": "60",
+        "age": 23,
+        "skill": {
+          "passing": "61",
+          "shooting": "60",
+          "tackling": "56",
+          "saving": "62",
+          "agility": "60",
+          "strength": "61",
+          "penalty_taking": "57",
+          "jumping": "64",
+          "speed": "64",
+          "marking": "57",
+          "head_game": "54",
+          "set_piece_taking": "64"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 953095220,
+          "skin": "#6e3e22",
+          "hair": "#9c3424",
+          "style": "buzz",
+          "build": 1.06,
+          "beard": false,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 1.067,
+          "eyeColor": "#3d2410",
+          "number": 89,
+          "look": {
+            "seed": 953095220,
+            "prompt": "23-year-old fictional football player, deep brown skin, buzz red hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Braiget",
+        "position": "CB",
+        "lastTeam": "Red Digg",
+        "rating": "67",
+        "age": 25,
+        "skill": {
+          "passing": "56",
+          "shooting": "41",
+          "tackling": "72",
+          "saving": "13",
+          "agility": "58",
+          "strength": "66",
+          "penalty_taking": "31",
+          "jumping": "73",
+          "speed": "49",
+          "marking": "72",
+          "head_game": "74",
+          "set_piece_taking": "32"
+        },
+        "height": 177,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 259271935,
+          "skin": "#a4683d",
+          "hair": "#d4a574",
+          "style": "curly",
+          "build": 0.94,
+          "beard": true,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 0.979,
+          "eyeColor": "#555",
+          "number": 28,
+          "look": {
+            "seed": 259271935,
+            "prompt": "25-year-old fictional football player, warm brown skin, curly blond hair, athletic build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Jolm",
+        "position": "GK",
+        "lastTeam": "O Girr",
+        "rating": "64",
+        "age": 27,
+        "skill": {
+          "passing": "45",
+          "shooting": "26",
+          "tackling": "43",
+          "saving": "67",
+          "agility": "60",
+          "strength": "50",
+          "penalty_taking": "20",
+          "jumping": "62",
+          "speed": "40",
+          "marking": "29",
+          "head_game": "54",
+          "set_piece_taking": "25"
+        },
+        "height": 188,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1250950935,
+          "skin": "#ecc6a4",
+          "hair": "#c79b52",
+          "style": "buzz",
+          "build": 1.2,
+          "beard": true,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 1.053,
+          "eyeColor": "#5b3a1a",
+          "number": 64,
+          "look": {
+            "seed": 1250950935,
+            "prompt": "27-year-old fictional football player, light skin, buzz blond hair, stocky build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Tesh",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "66",
+        "age": 31,
+        "skill": {
+          "passing": "57",
+          "shooting": "70",
+          "tackling": "35",
+          "saving": "18",
+          "agility": "72",
+          "strength": "58",
+          "penalty_taking": "62",
+          "jumping": "62",
+          "speed": "73",
+          "marking": "30",
+          "head_game": "63",
+          "set_piece_taking": "54"
+        },
+        "height": 176,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1092032535,
+          "skin": "#b97b4e",
+          "hair": "#9a9a9a",
+          "style": "ponytail",
+          "build": 1.2,
+          "beard": false,
+          "stubble": true,
+          "face": "oval",
+          "heightMod": 1.022,
+          "eyeColor": "#555",
+          "number": 97,
+          "look": {
+            "seed": 1092032535,
+            "prompt": "31-year-old fictional football player, warm brown skin, ponytail grey hair, stocky build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Geteb",
+        "position": "CB",
+        "lastTeam": "Puzi Rell",
+        "rating": "67",
+        "age": 31,
+        "skill": {
+          "passing": "56",
+          "shooting": "40",
+          "tackling": "73",
+          "saving": "18",
+          "agility": "58",
+          "strength": "66",
+          "penalty_taking": "38",
+          "jumping": "70",
+          "speed": "52",
+          "marking": "74",
+          "head_game": "70",
+          "set_piece_taking": "34"
+        },
+        "height": 180,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 987971818,
+          "skin": "#d4a373",
+          "hair": "#d4a574",
+          "style": "buzz",
+          "build": 0.82,
+          "beard": false,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 1.007,
+          "eyeColor": "#555",
+          "number": 36,
+          "look": {
+            "seed": 987971818,
+            "prompt": "31-year-old fictional football player, medium brown skin, buzz blond hair, slim build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Barkor",
+        "position": "CM",
+        "lastTeam": "O Girr",
+        "rating": "56",
+        "age": 35,
+        "skill": {
+          "passing": "63",
+          "shooting": "50",
+          "tackling": "49",
+          "saving": "2",
+          "agility": "53",
+          "strength": "48",
+          "penalty_taking": "44",
+          "jumping": "38",
+          "speed": "49",
+          "marking": "40",
+          "head_game": "47",
+          "set_piece_taking": "47"
+        },
+        "height": 186,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1263030142,
+          "skin": "#ecc6a4",
+          "hair": "#d4a574",
+          "style": "bun",
+          "build": 1.06,
+          "beard": false,
+          "stubble": false,
+          "face": "long",
+          "heightMod": 0.985,
+          "eyeColor": "#2a1808",
+          "number": 39,
+          "look": {
+            "seed": 1263030142,
+            "prompt": "35-year-old fictional football player, light skin, bun blond hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Case",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "61",
+        "age": 35,
+        "skill": {
+          "passing": "50",
+          "shooting": "69",
+          "tackling": "29",
+          "saving": "6",
+          "agility": "59",
+          "strength": "59",
+          "penalty_taking": "59",
+          "jumping": "54",
+          "speed": "58",
+          "marking": "23",
+          "head_game": "55",
+          "set_piece_taking": "53"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 87144851,
+          "skin": "#b97b4e",
+          "hair": "#d4d4d4",
+          "style": "afro",
+          "build": 1.12,
+          "beard": false,
+          "stubble": false,
+          "face": "square",
+          "heightMod": 0.977,
+          "eyeColor": "#5b3a1a",
+          "number": 43,
+          "look": {
+            "seed": 87144851,
+            "prompt": "35-year-old fictional football player, warm brown skin, afro grey hair, stocky build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Crown",
+        "position": "CB",
+        "lastTeam": "O Girr",
+        "rating": "48",
+        "age": 39,
+        "skill": {
+          "passing": "35",
+          "shooting": "30",
+          "tackling": "53",
+          "saving": "1",
+          "agility": "29",
+          "strength": "57",
+          "penalty_taking": "19",
+          "jumping": "43",
+          "speed": "21",
+          "marking": "60",
+          "head_game": "54",
+          "set_piece_taking": "21"
+        },
+        "height": 183,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 782534822,
+          "skin": "#8a5230",
+          "hair": "#8b5a2b",
+          "style": "afro",
+          "build": 1,
+          "beard": true,
+          "stubble": false,
+          "face": "long",
+          "heightMod": 0.917,
+          "eyeColor": "#3d2410",
+          "number": 54,
+          "look": {
+            "seed": 782534822,
+            "prompt": "39-year-old fictional football player, deep brown skin, afro brown hair, athletic build, beard",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Belsak",
+        "position": "ST",
+        "lastTeam": "O Girr",
+        "rating": "50",
+        "age": 39,
+        "skill": {
+          "passing": "38",
+          "shooting": "56",
+          "tackling": "21",
+          "saving": "3",
+          "agility": "50",
+          "strength": "43",
+          "penalty_taking": "51",
+          "jumping": "42",
+          "speed": "47",
+          "marking": "16",
+          "head_game": "51",
+          "set_piece_taking": "45"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 1140958441,
+          "skin": "#553018",
+          "hair": "#9a9a9a",
+          "style": "afro",
+          "build": 1.2,
+          "beard": false,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 1.021,
+          "eyeColor": "#5b3a1a",
+          "number": 69,
+          "look": {
+            "seed": 1140958441,
+            "prompt": "39-year-old fictional football player, deep brown skin, afro grey hair, stocky build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Deloro",
+        "position": "CM",
+        "lastTeam": "O Girr",
+        "rating": "55",
+        "age": 22,
+        "skill": {
+          "passing": "58",
+          "shooting": "52",
+          "tackling": "54",
+          "saving": "35",
+          "agility": "56",
+          "strength": "53",
+          "penalty_taking": "45",
+          "jumping": "52",
+          "speed": "57",
+          "marking": "55",
+          "head_game": "50",
+          "set_piece_taking": "43"
+        },
+        "height": 178,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 298643228,
+          "skin": "#8a5230",
+          "hair": "#1a0e05",
+          "style": "short",
+          "build": 0.82,
+          "beard": false,
+          "stubble": false,
+          "face": "oval",
+          "heightMod": 1.052,
+          "eyeColor": "#555",
+          "number": 38,
+          "look": {
+            "seed": 298643228,
+            "prompt": "22-year-old fictional football player, deep brown skin, short black hair, slim build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Birdlin",
+        "position": "CM",
+        "lastTeam": "Red Digg",
+        "rating": "73",
+        "age": 33,
+        "skill": {
+          "passing": "77",
+          "shooting": "73",
+          "tackling": "66",
+          "saving": "23",
+          "agility": "73",
+          "strength": "57",
+          "penalty_taking": "63",
+          "jumping": "58",
+          "speed": "64",
+          "marking": "62",
+          "head_game": "68",
+          "set_piece_taking": "69"
+        },
+        "height": 187,
+        "international": false,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 974804315,
+          "skin": "#e4b088",
+          "hair": "#4a2d17",
+          "style": "curly",
+          "build": 1,
+          "beard": false,
+          "stubble": true,
+          "face": "oval",
+          "heightMod": 1.044,
+          "eyeColor": "#5b3a1a",
+          "number": 11,
+          "look": {
+            "seed": 974804315,
+            "prompt": "33-year-old fictional football player, light skin, curly brown hair, athletic build",
+            "portrait": null
+          }
+        }
+      }
+    ],
+    "coaches": [
+      {
+        "name": "Ferrini",
+        "lastTeam": "O Girr",
+        "rating": "65",
+        "style": "balanced",
+        "age": 52,
+        "status": "retired",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 731454488,
+          "skin": "#c68642",
+          "hair": "#b84040",
+          "style": "bun",
+          "face": "square",
+          "eyeColor": "#2a5a8a",
+          "look": {
+            "seed": 731454488,
+            "prompt": "52-year-old fictional football coach, medium brown skin, bun red hair, athletic build",
+            "portrait": null
+          }
+        }
+      },
+      {
+        "name": "Don",
+        "lastTeam": "A C Π Labornis City",
+        "rating": "91",
+        "style": "defensive",
+        "age": null,
+        "status": "abroad",
+        "seasonLeft": 15,
+        "achievements": [],
+        "appearance": {
+          "seed": 791038490,
+          "skin": "#b97b4e",
+          "hair": "#0a0605",
+          "style": "fade",
+          "face": "round",
+          "eyeColor": "#3a7050",
+          "look": {
+            "seed": 791038490,
+            "prompt": "28-year-old fictional football coach, warm brown skin, fade black hair, athletic build",
+            "portrait": null
+          }
+        }
+      }
+    ]
+  },
+  "nonLfaTeams": [
+    {
+      "name": "Extania Labornis City",
+      "createdSeason": 15,
+      "players": [
+        {
+          "name": "Bloot",
+          "position": "CB",
+          "rating": "55",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "51",
+            "shooting": "33",
+            "tackling": "57",
+            "saving": "7",
+            "agility": "38",
+            "strength": "53",
+            "penalty_taking": "30",
+            "jumping": "57",
+            "speed": "38",
+            "marking": "59",
+            "head_game": "58",
+            "set_piece_taking": "27"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 193,
+          "injured": false,
+          "age": 35,
+          "previousLfaTeam": "O Rell",
+          "leftLfaSeason": 15,
+          "appearance": {
+            "seed": 854167817,
+            "skin": "#d4a373",
+            "hair": "#9a9a9a",
+            "style": "locks",
+            "build": 1.06,
+            "beard": true,
+            "stubble": false,
+            "face": "oval",
+            "heightMod": 0.974,
+            "eyeColor": "#3d2410",
+            "number": 54,
+            "look": {
+              "seed": 854167817,
+              "prompt": "35-year-old fictional football player, medium brown skin, locks grey hair, athletic build, beard",
+              "portrait": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benzo Girr",
+      "createdSeason": 15,
+      "players": [
+        {
+          "name": "Gotuman",
+          "position": "CB",
+          "rating": "63",
+          "starter": false,
+          "captain": false,
+          "skill": {
+            "passing": "55",
+            "shooting": "40",
+            "tackling": "68",
+            "saving": "15",
+            "agility": "57",
+            "strength": "59",
+            "penalty_taking": "36",
+            "jumping": "67",
+            "speed": "51",
+            "marking": "66",
+            "head_game": "63",
+            "set_piece_taking": "34"
+          },
+          "currentPOS": [
+            200,
+            0
+          ],
+          "fitness": 100,
+          "height": 178,
+          "injured": false,
+          "age": 27,
+          "previousLfaTeam": "O Torn",
+          "leftLfaSeason": 15,
+          "appearance": {
+            "seed": 815514707,
+            "skin": "#3d2210",
+            "hair": "#9c3424",
+            "style": "ponytail",
+            "build": 1.2,
+            "beard": false,
+            "stubble": true,
+            "face": "oval",
+            "heightMod": 0.941,
+            "eyeColor": "#555",
+            "number": 32,
+            "look": {
+              "seed": 815514707,
+              "prompt": "27-year-old fictional football player, deep brown skin, ponytail red hair, stocky build",
+              "portrait": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

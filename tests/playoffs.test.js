@@ -85,7 +85,7 @@ test('playoffs: every game is a legal final, decided by winner, level games go t
     const json = JSON.stringify(po)
     for (const retired of ['shoot' + 'out', 'penalty' + 'Winner']) assert.ok(!json.includes(retired), 'playoffs still carry ' + retired)
     for (const s of po.quarterFinals) for (const g of s.games) {
-      assert.deepEqual(Object.keys(g).sort(), ['away', 'goalEvents', 'home', 'overtime', 'playerStats', 'score', 'winner'], 'QF game shape')
+      for (const key of ['away','home','score','overtime','playerStats','goalEvents','winner','method','seed','goalTraces']) assert.ok(key in g, 'QF missing ' + key)
     }
     const games = po.quarterFinals.reduce((n, s) => n + s.games.length, 0) + 3
     console.log('playoff games: ' + games + ', overtimes: ' + overtimes)
@@ -95,6 +95,10 @@ test('playoffs: every game is a legal final, decided by winner, level games go t
     let played = 0, otGame = null
     while (!otGame && played < 60) {
       resetBracket(srv.dataDir)
+      // Each season is a distinct deterministic set of fixtures.
+      const scheduleFile=path.join(srv.dataDir,'schedule.json');
+      const nextSchedule=JSON.parse(fs.readFileSync(scheduleFile)); nextSchedule.season++;
+      fs.writeFileSync(scheduleFile,JSON.stringify(nextSchedule));
       po = await post(srv.baseUrl, '/api/init-playoffs')
       for (let qi = 0; qi < 4 && !otGame && played < 60; qi++) {
         while (!po.quarterFinals[qi].winner && !otGame && played < 60) {
@@ -116,5 +120,5 @@ test('playoffs: every game is a legal final, decided by winner, level games go t
     assert.equal(winnerGoals.length, Math.max(h, a), 'goal events sum to the final (post-overtime) score')
     assert.equal(winnerGoals.filter(e => e.overtime).length, 1, 'exactly one goal event is tagged overtime')
     console.log('overtime game after ' + played + ' extra QF games: ' + JSON.stringify({ home: otGame.home, away: otGame.away, score: otGame.score, overtime: otGame.overtime, winner: otGame.winner }))
-  } finally { srv.stop() }
+  } finally { await srv.stop() }
 })

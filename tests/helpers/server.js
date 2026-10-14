@@ -8,27 +8,29 @@ const ROOT = path.resolve(__dirname, '..', '..')
 
 async function startServer(opts = {}) {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lfa-test-'))
-  fs.cpSync(path.join(ROOT, 'data'), dataDir, { recursive: true })
+  fs.cpSync(path.join(ROOT, 'tests', 'fixtures', 'runtime'), dataDir, { recursive: true })
   // Own site copy: GET / has something to serve, and once Task 9 lands the server's
   // rebuildSite() (execSync with inherited env) writes here instead of the repo.
   const siteDir = path.join(dataDir, 'site')
   fs.cpSync(path.join(ROOT, 'site'), siteDir, { recursive: true })
-  const port = opts.port || 4000 + Math.floor(Math.random() * 1000)
-  const baseUrl = `http://127.0.0.1:${port}`
+  const port = opts.port || 0
+  let baseUrl
   const child = spawn(process.execPath, [path.join(ROOT, 'serve-cards.js')], {
     cwd: ROOT,
-    env: { ...process.env, LFA_PORT: String(port), LFA_DATA_DIR: dataDir, LFA_SITE_DIR: siteDir, ...(opts.env || {}) },
-    stdio: ['ignore', 'ignore', 'inherit'],
+    env: { ...process.env, LFA_SIMULATION_METHOD: 'model', LFA_PORT: String(port), LFA_DATA_DIR: dataDir, LFA_SITE_DIR: siteDir, ...(opts.env || {}) },
+    stdio: ['ignore', 'pipe', 'inherit'],
   })
+  child.stdout.on('data',chunk=>{const m=String(chunk).match(/server: http:\/\/localhost:(\d+)/);if(m)baseUrl='http://127.0.0.1:'+m[1]})
   const exited = new Promise(resolve => child.once('exit', resolve))
 
   const deadline = Date.now() + 15000
   for (;;) {
     try {
+      if(!baseUrl)throw new Error('Starting');
       const res = await fetch(baseUrl + '/api/league')
       if (res.status === 200) break
     } catch (e) { /* not listening yet */ }
-    if (Date.now() > deadline) { child.kill(); throw new Error(`serve-cards.js did not answer on ${baseUrl} within 15 s`) }
+    if (child.exitCode!==null || Date.now() > deadline) { child.kill(); throw new Error(`serve-cards.js did not answer on ${baseUrl} within 15 s`) }
     await new Promise(r => setTimeout(r, 100))
   }
 

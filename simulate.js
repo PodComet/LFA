@@ -1,8 +1,10 @@
 const fs = require('fs')
 const path = require('path')
 const engine = require('./engine/engine')
+const { lineup } = require('./lib/lineup')
+const dataDir = process.env.LFA_DATA_DIR || path.join(__dirname, 'data')
 const { isLegalFinal, clockStop } = require('./rules')
-const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'config.json'), 'utf8'))
+const CONFIG = JSON.parse(fs.readFileSync(path.join(dataDir, 'config.json'), 'utf8'))
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -18,8 +20,8 @@ const MAX_ITERATIONS = 300000   // safety cap; the loop only stops here at a sco
 // Index order matters to the engine: players[0] is the keeper, players[4]/[5] take kick-off.
 const FORMATION = [[200, 0], [200, 60], [120, 150], [280, 150], [150, 250], [250, 250]]
 
-const pitch = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'pitch.json'), 'utf8'))
-const leaguePath = path.join(__dirname, 'data', 'league.json')
+const pitch = JSON.parse(fs.readFileSync(path.join(dataDir, 'pitch.json'), 'utf8'))
+const leaguePath = path.join(dataDir, 'league.json')
 
 // CLI match state — assigned by main() at the bottom of the file, so that
 // require('./simulate') exposes prepareTeam/applyCoachInfluence without running a match.
@@ -72,17 +74,18 @@ function prepareTeam(teamData) {
 
   // Apply coach influence to all players (starters + subs)
   const boostedPlayers = applyCoachInfluence(team.players, coach)
+  for (const p of boostedPlayers) {
+    p.skill.control ??= p.skill.agility || '50'
+    p.skill.perception ??= p.skill.marking || '50'
+  }
 
-  const gkIdx = boostedPlayers.findIndex(p => p.position === 'GK')
-  const ordered = gkIdx > 0
-    ? [boostedPlayers[gkIdx], ...boostedPlayers.filter((_, i) => i !== gkIdx)]
-    : boostedPlayers
-  const starters = ordered.slice(0, 6).map((p, i) => ({ ...p, starter: true, currentPOS: FORMATION[i].slice() }))
-  const substitutes = ordered.slice(6, 10).map(p => ({ ...p, starter: false }))
+  const chosen = lineup({ ...team, players: boostedPlayers })
+  const starters = chosen.map((p, i) => ({ ...p, starter: true, currentPOS: FORMATION[i].slice() }))
+  const substitutes = boostedPlayers.filter(p => !chosen.includes(p) && !p.injured).slice(0, 4).map(p => ({ ...p, starter: false }))
 
   // The engine team only gets the 6 starters
   const engineTeam = {
-    name: team.name,
+    id: team.id, name: team.name,
     rating: team.rating,
     players: starters
   }
@@ -136,11 +139,12 @@ function findBestSub(availableSubs, targetPosition) {
   }
 
   // Fallback: first available non-GK (unless replacing GK)
-  if (targetPosition === 'GK') return availableSubs[0] || null
-  return availableSubs.find(s => s.position !== 'GK') || availableSubs[0] || null
+  if (targetPosition === 'GK') return null
+  return availableSubs.find(s => s.position !== 'GK') || null
 }
 
 function initSubEngineFields(sub, replacedPlayer) {
+  sub.teamID = replacedPlayer.teamID
   sub.playerID = Math.floor(Math.random() * 99999999999999) + 1000000000000
   sub.originPOS = replacedPlayer.originPOS.slice()
   sub.currentPOS = (replacedPlayer.currentPOS[0] === 'NP')
@@ -150,7 +154,8 @@ function initSubEngineFields(sub, replacedPlayer) {
   sub.action = 'none'
   sub.offside = false
   sub.hasBall = false
-  sub.fitness = 100
+  sub.fitness = Number(sub.fitness ?? 100)
+  sub.captain = !!replacedPlayer.captain
   sub.injured = false
   sub.stats = {
     goals: 0,
@@ -174,7 +179,7 @@ function performSubstitutions(teamPlayers, subStateEntry, teamName, scoreStr, pa
     if (subStateEntry.subs.length === 0) break
 
     const player = teamPlayers[i]
-    if (player.fitness < 55) {
+    if (player.fitness < (player.position==='GK' ? 25 : 55) && !player.hasBall) {
       const sub = findBestSub(subStateEntry.subs, player.position)
       if (!sub) continue
 
@@ -215,12 +220,6 @@ function performSubstitutions(teamPlayers, subStateEntry, teamName, scoreStr, pa
 // ---------------------------------------------------------------------------
 // Score helpers
 // ---------------------------------------------------------------------------
-function getScoreStr(matchDetails) {
-  const koGoals = matchDetails.kickOffTeamStatistics.goals
-  const stGoals = matchDetails.secondTeamStatistics.goals
-  return `${koGoals}-${stGoals}`
-}
-
 function getGoals(matchDetails) {
   return {
     ko: matchDetails.kickOffTeamStatistics.goals,
@@ -521,125 +520,7 @@ async function runMatch() {
 
   printFinal(matchDetails, team1Name, team2Name, endedBy)
 
-  // ---- Update coach career stats and persist to league.json ----
-
-  const homeGoals = homeIsKickOff ? koGoals : stGoals
-  const awayGoals = homeIsKickOff ? stGoals : koGoals
-
-  function updateCoachCareer(teamIdx, goalsFor, goalsAgainst) {
-    const coach = league.teams[teamIdx].coach
-    if (!coach) return
-    if (!coach.career) coach.career = { matches: 0, points: 0 }
-    coach.career.matches++
-    if (goalsFor > goalsAgainst) coach.career.points += 3
-    else if (goalsFor === goalsAgainst) coach.career.points += 1
-  }
-
-  updateCoachCareer(team1Index, homeGoals, awayGoals)
-  updateCoachCareer(team2Index, awayGoals, homeGoals)
-
-  fs.writeFileSync(leaguePath, JSON.stringify(league, null, 2))
-
-  // ---- Update season history ----
-  const historyPath = path.join(__dirname, 'data', 'history.json')
-  if (fs.existsSync(historyPath)) {
-    const history = JSON.parse(fs.readFileSync(historyPath, 'utf8'))
-    const currentSeason = history.seasons.find(s => s.number === history.currentSeason)
-    if (currentSeason) {
-      // Update standings
-      function updateStanding(teamName, gf, ga) {
-        let s = currentSeason.standings.find(s => s.team === teamName)
-        if (!s) {
-          s = { team: teamName, played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, points: 0 }
-          currentSeason.standings.push(s)
-        }
-        s.played++
-        s.gf += gf; s.ga += ga
-        if (gf > ga) { s.won++; s.points += 3 }
-        else if (gf === ga) { s.drawn++; s.points += 1 }
-        else { s.lost++ }
-      }
-      updateStanding(t1Data.name, homeGoals, awayGoals)
-      updateStanding(t2Data.name, awayGoals, homeGoals)
-
-      // Sort standings
-      currentSeason.standings.sort((a, b) => {
-        if (b.points !== a.points) return b.points - a.points
-        const gdA = a.gf - a.ga, gdB = b.gf - b.ga
-        if (gdB !== gdA) return gdB - gdA
-        return b.gf - a.gf
-      })
-
-      // Update player season stats
-      function updatePlayerStats(teamName, participants, enginePlayers) {
-        for (const p of participants) {
-          const s = p.finalStats || (enginePlayers.find(cp => cp.name === p.name) || {}).stats || p.stats
-          if (!s) continue
-          let ps = currentSeason.playerSeasonStats.find(
-            ps => ps.name === p.name && ps.team === teamName
-          )
-          if (!ps) {
-            ps = {
-              team: teamName, name: p.name, position: p.position,
-              rating: p.rating, appearances: 0, goals: 0, assists: 0,
-              shots: { total: 0, on: 0, off: 0 },
-              passes: { total: 0, on: 0, off: 0 },
-              tackles: { total: 0, on: 0, off: 0, fouls: 0 }
-            }
-            if (p.position === 'GK') ps.saves = 0
-            currentSeason.playerSeasonStats.push(ps)
-          }
-          ps.appearances++
-          ps.goals += s.goals || 0
-          ps.assists += s.assists || 0
-          ps.shots.total += s.shots ? s.shots.total : 0
-          ps.shots.on += s.shots ? s.shots.on : 0
-          ps.shots.off += s.shots ? s.shots.off : 0
-          ps.passes.total += s.passes ? s.passes.total : 0
-          ps.passes.on += s.passes ? s.passes.on : 0
-          ps.passes.off += s.passes ? s.passes.off : 0
-          ps.tackles.total += s.tackles ? s.tackles.total : 0
-          ps.tackles.on += s.tackles ? s.tackles.on : 0
-          ps.tackles.off += s.tackles ? s.tackles.off : 0
-          ps.tackles.fouls += s.tackles ? s.tackles.fouls : 0
-          if (ps.saves !== undefined && s.saves !== undefined) ps.saves += s.saves
-        }
-      }
-
-      const koPlayers = matchDetails.kickOffTeam.players
-      const stPlayers = matchDetails.secondTeam.players
-      if (homeIsKickOff) {
-        updatePlayerStats(t1Data.name, allParticipants.home, koPlayers)
-        updatePlayerStats(t2Data.name, allParticipants.away, stPlayers)
-      } else {
-        updatePlayerStats(t2Data.name, allParticipants.away, koPlayers)
-        updatePlayerStats(t1Data.name, allParticipants.home, stPlayers)
-      }
-
-      // Update coach season stats
-      function updateCoachSeason(teamName, gf, ga) {
-        let cs = currentSeason.coachSeasonStats.find(c => c.team === teamName)
-        if (!cs) {
-          const team = league.teams.find(t => t.name === teamName)
-          cs = {
-            team: teamName,
-            coach: team && team.coach ? team.coach.name : 'Unknown',
-            style: team && team.coach ? team.coach.style : 'balanced',
-            played: 0, won: 0, drawn: 0, lost: 0, points: 0
-          }
-          currentSeason.coachSeasonStats.push(cs)
-        }
-        cs.played++
-        if (gf > ga) { cs.won++; cs.points += 3 }
-        else if (gf === ga) { cs.drawn++; cs.points += 1 }
-        else { cs.lost++ }
-      }
-      updateCoachSeason(t1Data.name, homeGoals, awayGoals)
-      updateCoachSeason(t2Data.name, awayGoals, homeGoals)
-
-      fs.writeFileSync(historyPath, JSON.stringify(history, null, 2))
-    }
-  }
+  console.log('Exhibition match: league records are unchanged.')
 }
 
 function updateFinalStats(currentPlayers, participants) {
@@ -655,6 +536,8 @@ function updateFinalStats(currentPlayers, participants) {
 // CLI entry: node simulate.js [team1Index=0] [team2Index=1]
 // ---------------------------------------------------------------------------
 function main() {
+  if(!process.argv.includes('--exhibition')){require('./lib/cli-match').run(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1;});return;}
+  process.argv=process.argv.filter(a=>a!=='--exhibition')
   if (!fs.existsSync(leaguePath)) {
     console.error(`Error: league.json not found at ${leaguePath}`)
     console.error('Please create data/league.json with the format: { "teams": [...] }')
@@ -697,6 +580,25 @@ function main() {
   })
 }
 
-module.exports = { prepareTeam, applyCoachInfluence, FORMATION, MAX_ITERATIONS, pitch }
+module.exports = { performSubstitutions, prepareTeam, applyCoachInfluence, FORMATION, MAX_ITERATIONS, pitch }
 
-if (require.main === module) main()
+if (require.main === module) {
+  if (process.argv.includes('--json')) {
+    ;(async () => {
+      let input;
+      if (process.argv.includes('--input-stdin')) {
+        let body = ''; for await (const chunk of process.stdin) body += chunk;
+        input = JSON.parse(body);
+      } else {
+        const data = JSON.parse(fs.readFileSync(leaguePath, 'utf8'));
+        const seedIndex = process.argv.indexOf('--seed');
+        input = { home: data.teams[Number(process.argv[2] || 0)], away: data.teams[Number(process.argv[3] || 1)], pitch,
+          seed: seedIndex >= 0 ? Number(process.argv[seedIndex + 1]) : 1, neutral: process.argv.includes('--neutral'), playoff: process.argv.includes('--playoff') };
+      }
+      if (!input.home || !input.away || input.home.name === input.away.name || !Number.isInteger(input.seed)) throw new Error('Invalid teams or seed');
+      Math.random = require('./lib/faces').mulberry32(input.seed);
+      const result = await require('./lib/engine-match').runEngineMatch(input);
+      process.stdout.write(JSON.stringify(result) + '\n');
+    })().catch(error => { console.error(error.message); process.exitCode = 1; });
+  } else main();
+}

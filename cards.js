@@ -10,6 +10,7 @@
 // ---------------------------------------------------------------------------
 const fs = require('fs')
 const path = require('path')
+const { ensureAppearance } = require('./lib/faces')
 
 const leaguePath = path.join(__dirname, 'data', 'league.json')
 const historyPath = path.join(__dirname, 'data', 'history.json')
@@ -22,31 +23,21 @@ function loadHistory() { return JSON.parse(fs.readFileSync(historyPath, 'utf8'))
 if (!fs.existsSync(cardsDir)) fs.mkdirSync(cardsDir, { recursive: true })
 
 // ---------------------------------------------------------------------------
-// SVG Profile Picture Generator (deterministic based on name + position)
+// SVG Profile Picture Generator (reads the persisted appearance record — lib/faces.js)
 // ---------------------------------------------------------------------------
-function hashStr(str) {
-  let h = 0
-  for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0
-  return Math.abs(h)
-}
+// The 12 persisted hairstyles collapse onto the 4 shapes this card draws
+const HAIR_DRAWN = { short: 'short', buzz: 'short', fade: 'short', medium: 'medium', ponytail: 'medium', bun: 'medium', locks: 'medium', long: 'medium', curly: 'curly', afro: 'curly', bald: 'bald' }
 
-function hslColor(h, s, l) { return `hsl(${h}, ${s}%, ${l}%)` }
-
-function generatePlayerAvatar(name, position, teamColors) {
-  const hash = hashStr(name)
+function generatePlayerAvatar(player, team) {
+  const app = ensureAppearance(player, 'player', team.name)
+  const hash = app.seed
+  const position = player.position
+  const teamColors = team.colors || {}
   const primary = teamColors.primary || '#333'
   const secondary = teamColors.secondary || '#666'
-  const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
-  // Skin tone variation
-  const skinHue = 25 + (hash % 20)
-  const skinSat = 40 + (hash % 30)
-  const skinLight = 55 + (hash % 25)
-  const skinColor = hslColor(skinHue, skinSat, skinLight)
-  // Hair
-  const hairStyles = ['short', 'medium', 'bald', 'curly']
-  const hairStyle = hairStyles[hash % hairStyles.length]
-  const hairHue = (hash * 7) % 360
-  const hairColor = (hash % 4 === 0) ? '#1a1a1a' : (hash % 4 === 1) ? '#4a3728' : (hash % 4 === 2) ? '#8B6914' : '#2c1810'
+  const skinColor = app.skin
+  const hairStyle = HAIR_DRAWN[app.style] || 'short'
+  const hairColor = app.hair
   // Face shape variation
   const faceWidth = 32 + (hash % 8)
   const faceHeight = 38 + (hash % 6)
@@ -99,9 +90,9 @@ function generatePlayerAvatar(name, position, teamColors) {
       <line x1="${50 - eyeSpacing - 4}" y1="${eyeY - 5}" x2="${50 - eyeSpacing + 4}" y2="${eyeY - 5.5}" stroke="${hairColor}" stroke-width="1.5" stroke-linecap="round"/>
       <line x1="${50 + eyeSpacing - 4}" y1="${eyeY - 5.5}" x2="${50 + eyeSpacing + 4}" y2="${eyeY - 5}" stroke="${hairColor}" stroke-width="1.5" stroke-linecap="round"/>
       <!-- Nose -->
-      <path d="M48,${eyeY + 5} Q50,${eyeY + 10} 52,${eyeY + 5}" fill="none" stroke="${hslColor(skinHue, skinSat, skinLight - 15)}" stroke-width="1.2"/>
+      <path d="M48,${eyeY + 5} Q50,${eyeY + 10} 52,${eyeY + 5}" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.2"/>
       <!-- Mouth -->
-      <path d="M44,${eyeY + 13} Q50,${eyeY + 16 + (hash % 3)} 56,${eyeY + 13}" fill="none" stroke="${hslColor(skinHue, skinSat, skinLight - 20)}" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44,${eyeY + 13} Q50,${eyeY + 16 + (hash % 3)} 56,${eyeY + 13}" fill="none" stroke="rgba(70,25,25,0.55)" stroke-width="1.3" stroke-linecap="round"/>
       <!-- Ears -->
       <ellipse cx="${50 - faceWidth + 1}" cy="${eyeY + 2}" rx="3" ry="5" fill="${skinColor}"/>
       <ellipse cx="${50 + faceWidth - 1}" cy="${eyeY + 2}" rx="3" ry="5" fill="${skinColor}"/>
@@ -112,16 +103,16 @@ function generatePlayerAvatar(name, position, teamColors) {
   </svg>`
 }
 
-function generateCoachAvatar(name, teamColors) {
-  const hash = hashStr(name)
+function generateCoachAvatar(coach, team) {
+  const app = ensureAppearance(coach, 'coach', team.name)
+  const hash = app.seed
+  const teamColors = team.colors || {}
   const primary = teamColors.primary || '#333'
   const secondary = teamColors.secondary || '#666'
-  const skinHue = 25 + (hash % 20)
-  const skinSat = 40 + (hash % 30)
-  const skinLight = 55 + (hash % 25)
-  const skinColor = hslColor(skinHue, skinSat, skinLight)
-  const hairColor = (hash % 3 === 0) ? '#888' : (hash % 3 === 1) ? '#555' : '#aaa'  // coaches tend gray
+  const skinColor = app.skin
+  const hairColor = app.hair
   const faceWidth = 33 + (hash % 6)
+  const hairSvg = app.style === 'bald' ? '' : `<ellipse cx="50" cy="32" rx="${faceWidth + 1}" ry="16" fill="${hairColor}"/>`
   const eyeSpacing = 8 + (hash % 4)
   const eyeY = 44 + (hash % 3)
 
@@ -145,7 +136,7 @@ function generateCoachAvatar(name, teamColors) {
       <!-- Neck -->
       <rect x="43" y="62" width="14" height="14" rx="4" fill="${skinColor}"/>
       <!-- Hair -->
-      <ellipse cx="50" cy="32" rx="${faceWidth + 1}" ry="16" fill="${hairColor}"/>
+      ${hairSvg}
       <!-- Head -->
       <ellipse cx="50" cy="45" rx="${faceWidth}" ry="38" fill="${skinColor}"/>
       <!-- Eyes -->
@@ -157,9 +148,9 @@ function generateCoachAvatar(name, teamColors) {
       <line x1="${50 - eyeSpacing - 4}" y1="${eyeY - 5}" x2="${50 - eyeSpacing + 4}" y2="${eyeY - 5.5}" stroke="${hairColor}" stroke-width="1.8" stroke-linecap="round"/>
       <line x1="${50 + eyeSpacing - 4}" y1="${eyeY - 5.5}" x2="${50 + eyeSpacing + 4}" y2="${eyeY - 5}" stroke="${hairColor}" stroke-width="1.8" stroke-linecap="round"/>
       <!-- Nose -->
-      <path d="M48,${eyeY + 5} Q50,${eyeY + 10} 52,${eyeY + 5}" fill="none" stroke="${hslColor(skinHue, skinSat, skinLight - 15)}" stroke-width="1.2"/>
+      <path d="M48,${eyeY + 5} Q50,${eyeY + 10} 52,${eyeY + 5}" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.2"/>
       <!-- Mouth -->
-      <path d="M44,${eyeY + 13} Q50,${eyeY + 15} 56,${eyeY + 13}" fill="none" stroke="${hslColor(skinHue, skinSat, skinLight - 20)}" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44,${eyeY + 13} Q50,${eyeY + 15} 56,${eyeY + 13}" fill="none" stroke="rgba(70,25,25,0.55)" stroke-width="1.3" stroke-linecap="round"/>
       <!-- Ears -->
       <ellipse cx="${50 - faceWidth + 1}" cy="${eyeY + 2}" rx="3" ry="5" fill="${skinColor}"/>
       <ellipse cx="${50 + faceWidth - 1}" cy="${eyeY + 2}" rx="3" ry="5" fill="${skinColor}"/>
@@ -431,7 +422,7 @@ function generatePlayerCard(playerName) {
 
   const isCaptain = team.captain === player.name
   const isStarter = team.players.indexOf(player) < 6
-  const avatar = generatePlayerAvatar(player.name, player.position, team.colors || {})
+  const avatar = generatePlayerAvatar(player, team)
 
   // Collect career stats
   const seasonRows = []
@@ -608,7 +599,7 @@ function generateCoachCard(teamIdx) {
   const coach = team.coach
   if (!coach) { console.error(`Team ${team.name} has no coach`); return null }
 
-  const avatar = generateCoachAvatar(coach.name, team.colors || {})
+  const avatar = generateCoachAvatar(coach, team)
 
   // Career stats
   let totalW = 0, totalD = 0, totalL = 0, totalP = 0, titles = 0
@@ -721,12 +712,9 @@ function generateAwardsPage(seasonNum) {
   if (!season || !season.awards) { console.error(`No awards for season ${seasonNum}`); return null }
 
   const a = season.awards
-  const league = loadLeague()
 
   function awardCard(title, recipient, subtitle, color, icon) {
     if (!recipient) return ''
-    const team = league.teams.find(t => t.name === recipient.team)
-    const colors = team ? team.colors || {} : {}
     return `
     <div class="award-card" style="border-left: 4px solid ${color};">
       <div class="award-icon" style="color:${color};">${icon}</div>
