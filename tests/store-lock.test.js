@@ -25,6 +25,8 @@ const claimed = (dir) => {
   createStore(dir, { exclusive: true });
   assert.equal(lockOf(dir).pid, process.pid);
   assert.match(lockOf(dir).startedAt, /^\d{4}-\d{2}-\d{2}T/);
+  assert.ok(Date.now() - Date.parse(lockOf(dir).startedAt) < 10000, 'the lock carries the new owner\'s own start time');
+  assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.claim')), [], 'no claim marker is left');
 };
 const refused = (dir) => assert.throws(() => createStore(dir, { exclusive: true }), /already open/);
 
@@ -67,6 +69,7 @@ test('a live pid whose recorded port accepts but never answers is refused (a bus
 
 test('a live pid with a fresh lock is refused while its server is still starting', async () => {
   const dir = tmp(); writeLock(dir, { pid: process.pid, startedAt: now() }); refused(dir);
+  const mid = tmp(); writeLock(mid, { pid: process.pid, startedAt: new Date(Date.now() - 20000).toISOString() }); refused(mid);
   // A .server.json left by an earlier run points at a closed port: it is still the new owner's startup window.
   const stale = tmp(); writeLock(stale, { pid: process.pid, startedAt: now() }); writeServer(stale, { pid: 999999, port: await closedPort() });
   refused(stale);
@@ -84,6 +87,7 @@ test('a running server keeps its lock, and a server for another league does not'
   const srv = await startServer();
   try {
     refused(srv.dataDir);
+    assert.throws(() => createStore(srv.dataDir, { exclusive: true }), (e) => !/delete/.test(e.message));
     const info = JSON.parse(fs.readFileSync(serverFile(srv.dataDir), 'utf8'));
     assert.match(info.startedAt, /^\d{4}-\d{2}-\d{2}T/);
     assert.equal(lockOf(srv.dataDir).pid, info.pid);
@@ -145,6 +149,49 @@ test('an EPERM pid whose recorded port accepts but never answers is refused', as
     refused(dir);
     assert.deepEqual(lockOf(dir), { pid: 4, startedAt: OLD }, 'the lock is untouched');
   } finally { silent.close(); }
+});
+
+test('a claim marker for the stale lock blocks the takeover', () => {
+  const dir = tmp(); writeLock(dir, { pid: 999999, startedAt: OLD });
+  const raw = fs.readFileSync(lockFile(dir), 'utf8');
+  const hash = require('crypto').createHash('sha256').update(raw + fs.statSync(lockFile(dir)).mtimeMs).digest('hex').slice(0, 12);
+  fs.writeFileSync(lockFile(dir) + '.' + hash + '.claim', '1');
+  let error;
+  try { createStore(dir, { exclusive: true }); } catch (e) { error = e; }
+  assert.match(error?.message || '', /already open/);
+  assert.ok(error.message.includes('delete ' + lockFile(dir)), error.message);
+  assert.deepEqual(lockOf(dir), { pid: 999999, startedAt: OLD }, 'the lock is untouched');
+});
+
+test('a server that answers with the lock pid keeps the lock even when it names its directory differently', async () => {
+  const dir = tmp();
+  const fake = require('http').createServer((req, res) => res.end(JSON.stringify({ pid: process.pid, dataDir: path.join(dir, 'elsewhere') })));
+  await new Promise((resolve) => fake.listen(0, '127.0.0.1', resolve));
+  try {
+    writeLock(dir, { pid: process.pid, startedAt: OLD }); writeServer(dir, { pid: process.pid, port: fake.address().port });
+    // The claimant runs in a child: the synchronous probe would block this process, and the fake could not answer.
+    const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON')}catch(e){console.log('LOST '+e.message)}";
+    const out = await new Promise((resolve) => {
+      let text = '';
+      const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
+      child.stdout.on('data', (chunk) => { text += chunk; });
+      child.once('exit', () => resolve(text.trim()));
+    });
+    assert.match(out, /^LOST .*already open.*port \d+\)\.$/, out);
+    assert.deepEqual(lockOf(dir), { pid: process.pid, startedAt: OLD }, 'the lock is untouched');
+  } finally { fake.close(); }
+});
+
+test('a lock that appears between the look and the first create is not overwritten', () => {
+  const dir = tmp();
+  const theirs = JSON.stringify({ pid: process.pid, startedAt: now() });
+  const read = fs.readFileSync;
+  // The first look finds no lock; another server creates one before this one does.
+  fs.readFileSync = (file, ...rest) => {
+    try { return read(file, ...rest); } catch (e) { if (file === lockFile(dir)) fs.writeFileSync(file, theirs); throw e; }
+  };
+  try { refused(dir); } finally { fs.readFileSync = read; }
+  assert.equal(read(lockFile(dir), 'utf8'), theirs, 'the other server keeps its lock');
 });
 
 test('samePath ignores case and slash direction on Windows only', () => {
