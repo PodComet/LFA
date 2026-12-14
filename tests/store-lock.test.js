@@ -101,7 +101,9 @@ test('a running server keeps its lock, and a server for another league does not'
 });
 
 test('six servers claiming one stale lock at the same instant: exactly one wins', async () => {
-  const dir = tmp(); writeLock(dir, { pid: 999999, startedAt: OLD });
+  // The old .server.json on a closed port makes every claimant spend the probe time between judging the lock and
+  // replacing it, so the claimants overlap; without it each one is done in about 1 ms and they rarely meet.
+  const dir = tmp(); writeLock(dir, { pid: 999999, startedAt: OLD }); writeServer(dir, { pid: 999999, port: await closedPort() });
   const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON');setTimeout(()=>{},1500)}catch(e){console.log('LOST '+e.message)}";
   const outputs = await Promise.all(Array.from({ length: 6 }, () => new Promise((resolve) => {
     let out = '';
@@ -111,6 +113,38 @@ test('six servers claiming one stale lock at the same instant: exactly one wins'
   })));
   assert.equal(outputs.filter((o) => o === 'WON').length, 1, outputs.join(' | '));
   for (const o of outputs.filter((o) => o !== 'WON')) assert.match(o, /^LOST .*already open/, o);
+});
+
+test('a lock that changes while it is being judged is not overwritten', async () => {
+  const dir = tmp();
+  const theirs = JSON.stringify({ pid: process.pid, startedAt: now() });
+  // The recorded port drops every connection after swapping the lock: another server took it over meanwhile.
+  const swap = net.createServer((socket) => { fs.writeFileSync(lockFile(dir), theirs); socket.destroy(); });
+  await new Promise((resolve) => swap.listen(0, '127.0.0.1', resolve));
+  try {
+    writeLock(dir, { pid: 999999, startedAt: OLD }); writeServer(dir, { pid: 999999, port: swap.address().port });
+    const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON')}catch(e){console.log('LOST '+e.message)}";
+    const out = await new Promise((resolve) => {
+      let text = '';
+      const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
+      child.stdout.on('data', (chunk) => { text += chunk; });
+      child.once('exit', () => resolve(text.trim()));
+    });
+    assert.match(out, /^LOST .*already open/);
+    assert.equal(fs.readFileSync(lockFile(dir), 'utf8'), theirs, 'the other server keeps its lock');
+    assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.claim')), [], 'no claim marker is left');
+  } finally { swap.close(); }
+});
+
+test('an EPERM pid whose recorded port accepts but never answers is refused', async () => {
+  const dir = tmp();
+  const silent = net.createServer(() => {});
+  await new Promise((resolve) => silent.listen(0, '127.0.0.1', resolve));
+  try {
+    writeLock(dir, { pid: 4, startedAt: OLD }); writeServer(dir, { pid: 4, port: silent.address().port });
+    refused(dir);
+    assert.deepEqual(lockOf(dir), { pid: 4, startedAt: OLD }, 'the lock is untouched');
+  } finally { silent.close(); }
 });
 
 test('samePath ignores case and slash direction on Windows only', () => {
