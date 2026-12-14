@@ -1,0 +1,121 @@
+// tests/store-lock.test.js
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs'), os = require('os'), path = require('path'), net = require('net');
+const { spawn } = require('child_process');
+const STORE = path.join(__dirname, '..', 'lib', 'store.js');
+const { createStore } = require(STORE);
+const { samePath } = require('../lib/owner-probe');
+const { startServer } = require('./helpers/server');
+
+const made = [];
+const tmp = () => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lfa-lock-')); made.push(dir); return dir; };
+test.after(() => { for (const dir of made) fs.rmSync(dir, { recursive: true, force: true }); });
+process.setMaxListeners(0); // every store claimed in this file adds one exit listener
+const lockFile = (dir) => path.join(dir, '.writer.lock');
+const serverFile = (dir) => path.join(dir, '.server.json');
+const lockOf = (dir) => JSON.parse(fs.readFileSync(lockFile(dir), 'utf8'));
+const OLD = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+const now = () => new Date().toISOString();
+const writeLock = (dir, lock) => fs.writeFileSync(lockFile(dir), typeof lock === 'string' ? lock : JSON.stringify(lock));
+const writeServer = (dir, info) => fs.writeFileSync(serverFile(dir), JSON.stringify(info));
+const backdate = (file) => { const t = new Date(Date.now() - 10 * 60 * 1000); fs.utimesSync(file, t, t); };
+const closedPort = () => new Promise((resolve) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => resolve(p)); }); });
+const claimed = (dir) => {
+  createStore(dir, { exclusive: true });
+  assert.equal(lockOf(dir).pid, process.pid);
+  assert.match(lockOf(dir).startedAt, /^\d{4}-\d{2}-\d{2}T/);
+};
+const refused = (dir) => assert.throws(() => createStore(dir, { exclusive: true }), /already open/);
+
+test('a dead pid (ESRCH) is reclaimed, whether the lock is old or fresh', () => {
+  for (const startedAt of [OLD, now()]) { const dir = tmp(); writeLock(dir, { pid: 999999, startedAt }); claimed(dir); }
+});
+
+test('a lock without startedAt (the shape before 2.5) uses the file time', () => {
+  const old = tmp(); writeLock(old, { pid: process.pid }); backdate(lockFile(old)); claimed(old);
+  const fresh = tmp(); writeLock(fresh, { pid: process.pid }); refused(fresh);
+});
+
+test('an EPERM pid is reclaimed, with or without a .server.json on a closed port', async () => {
+  const bare = tmp(); writeLock(bare, { pid: 4, startedAt: OLD }); claimed(bare);   // pid 4 = System on Windows
+  const dir = tmp(); writeLock(dir, { pid: 4, startedAt: OLD }); writeServer(dir, { pid: 4, port: await closedPort() });
+  claimed(dir);
+  assert.equal(fs.existsSync(serverFile(dir)), false, 'the stale .server.json is removed');
+});
+
+test('a live pid with an old lock is reclaimed when nothing listens on its recorded port (Windows reused the pid)', async () => {
+  const dir = tmp(); writeLock(dir, { pid: process.pid, startedAt: OLD }); writeServer(dir, { pid: process.pid, port: await closedPort() });
+  claimed(dir);
+  const bare = tmp(); writeLock(bare, { pid: process.pid, startedAt: OLD }); claimed(bare);
+});
+
+test('a live pid whose recorded port accepts but never answers is refused (a busy owner keeps its lock)', async () => {
+  const dir = tmp();
+  const silent = net.createServer(() => {});
+  await new Promise((resolve) => silent.listen(0, '127.0.0.1', resolve));
+  try {
+    writeLock(dir, { pid: process.pid, startedAt: OLD }); writeServer(dir, { pid: process.pid, port: silent.address().port });
+    let error;
+    try { createStore(dir, { exclusive: true }); } catch (e) { error = e; }
+    assert.match(error?.message || '', /already open/);
+    assert.ok(error.message.includes('delete ' + lockFile(dir)), error.message);
+    assert.deepEqual(lockOf(dir), { pid: process.pid, startedAt: OLD }, 'the lock is untouched');
+    assert.equal(fs.existsSync(serverFile(dir)), true);
+  } finally { silent.close(); }
+});
+
+test('a live pid with a fresh lock is refused while its server is still starting', async () => {
+  const dir = tmp(); writeLock(dir, { pid: process.pid, startedAt: now() }); refused(dir);
+  // A .server.json left by an earlier run points at a closed port: it is still the new owner's startup window.
+  const stale = tmp(); writeLock(stale, { pid: process.pid, startedAt: now() }); writeServer(stale, { pid: 999999, port: await closedPort() });
+  refused(stale);
+  assert.equal(fs.existsSync(serverFile(stale)), true);
+});
+
+test('an unreadable lock is judged by its file time', () => {
+  for (const content of ['', '{"pid":', { pid: 0 }, { pid: 'x' }]) {
+    const dir = tmp(); writeLock(dir, content); backdate(lockFile(dir)); claimed(dir);
+  }
+  const fresh = tmp(); writeLock(fresh, ''); refused(fresh);
+});
+
+test('a running server keeps its lock, and a server for another league does not', async () => {
+  const srv = await startServer();
+  try {
+    refused(srv.dataDir);
+    const info = JSON.parse(fs.readFileSync(serverFile(srv.dataDir), 'utf8'));
+    assert.match(info.startedAt, /^\d{4}-\d{2}-\d{2}T/);
+    assert.equal(lockOf(srv.dataDir).pid, info.pid);
+    // Past the startup window the health answer alone must keep it: first by pid, then by directory.
+    writeLock(srv.dataDir, { pid: info.pid, startedAt: OLD }); refused(srv.dataDir);
+    writeLock(srv.dataDir, { pid: process.pid, startedAt: OLD }); refused(srv.dataDir);
+    if (process.platform === 'win32') {
+      const d = srv.dataDir;
+      refused(d[0] === d[0].toUpperCase() ? d[0].toLowerCase() + d.slice(1) : d[0].toUpperCase() + d.slice(1));
+    }
+    // The same live server recorded in ANOTHER league's .server.json confirms nothing there.
+    const other = tmp(); writeLock(other, { pid: process.pid, startedAt: OLD }); writeServer(other, { pid: info.pid, port: info.port });
+    claimed(other);
+  } finally { await srv.stop(); }
+});
+
+test('six servers claiming one stale lock at the same instant: exactly one wins', async () => {
+  const dir = tmp(); writeLock(dir, { pid: 999999, startedAt: OLD });
+  const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON');setTimeout(()=>{},1500)}catch(e){console.log('LOST '+e.message)}";
+  const outputs = await Promise.all(Array.from({ length: 6 }, () => new Promise((resolve) => {
+    let out = '';
+    const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
+    child.stdout.on('data', (chunk) => { out += chunk; });
+    child.once('exit', () => resolve(out.trim()));
+  })));
+  assert.equal(outputs.filter((o) => o === 'WON').length, 1, outputs.join(' | '));
+  for (const o of outputs.filter((o) => o !== 'WON')) assert.match(o, /^LOST .*already open/, o);
+});
+
+test('samePath ignores case and slash direction on Windows only', () => {
+  assert.equal(samePath(os.tmpdir(), os.tmpdir() + path.sep), true);
+  assert.equal(samePath(os.tmpdir(), path.join(os.tmpdir(), 'x')), false);
+  if (process.platform === 'win32') assert.equal(samePath('C:\\Leagues\\Data', 'c:/leagues/data'), true);
+  else assert.equal(samePath('/Leagues/Data', '/leagues/data'), false);
+});

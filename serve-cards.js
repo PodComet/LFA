@@ -1667,4 +1667,4 @@ store.transaction(()=>{
   const original=readJSON('league.json'),league=IDS.ensureLeague(structuredClone(original));
   if(JSON.stringify(league)!==JSON.stringify(original))writeJSON('league.json',league);
   for(const name of ['schedule.json','history.json','history-archive-s1-s13.json']) if(fs.existsSync(path.join(dataDir,name))) {const before=readJSON(name),after=IDS.linkRecords(structuredClone(before),league);if(JSON.stringify(before)!==JSON.stringify(after))writeJSON(name,after);}
-}).then(()=>server.listen(PORT,'127.0.0.1',()=>{persistence.writeJSON(path.join(dataDir,'.server.json'),{pid:process.pid,port:server.address().port});console.log(CONFIG.league.shortName+' server: http://localhost:'+server.address().port)})).catch(e=>{console.error(e);process.exitCode=1;});
+}).then(()=>server.listen(PORT,'127.0.0.1',()=>{persistence.writeJSON(path.join(dataDir,'.server.json'),{pid:process.pid,port:server.address().port,startedAt:new Date().toISOString()});console.log(CONFIG.league.shortName+' server: http://localhost:'+server.address().port)})).catch(e=>{console.error(e);process.exitCode=1;});

@@ -11,7 +11,7 @@ data.bak-*/
 *.log
 data/photo-jobs/
 
-data/.writer.lock
+data/.writer.lock*
 data/.server.json
 data/.transaction.json
 data/.revision.json
