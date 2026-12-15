@@ -11,7 +11,6 @@ const { startServer } = require('./helpers/server');
 const made = [];
 const tmp = () => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lfa-lock-')); made.push(dir); return dir; };
 test.after(() => { for (const dir of made) fs.rmSync(dir, { recursive: true, force: true }); });
-process.setMaxListeners(0); // every store claimed in this file adds one exit listener
 const lockFile = (dir) => path.join(dir, '.writer.lock');
 const serverFile = (dir) => path.join(dir, '.server.json');
 const lockOf = (dir) => JSON.parse(fs.readFileSync(lockFile(dir), 'utf8'));
@@ -29,6 +28,12 @@ const claimed = (dir) => {
   assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.claim')), [], 'no claim marker is left');
 };
 const refused = (dir) => assert.throws(() => createStore(dir, { exclusive: true }), /already open/);
+const child = (script, env) => new Promise((resolve) => {
+  let text = '';
+  const c = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, ...env }, stdio: ['ignore', 'pipe', 'inherit'] });
+  c.stdout.on('data', (chunk) => { text += chunk; });
+  c.once('exit', () => resolve(text.trim()));
+});
 
 test('a dead pid (ESRCH) is reclaimed, whether the lock is old or fresh', () => {
   for (const startedAt of [OLD, now()]) { const dir = tmp(); writeLock(dir, { pid: 999999, startedAt }); claimed(dir); }
@@ -192,6 +197,69 @@ test('a lock that appears between the look and the first create is not overwritt
   };
   try { refused(dir); } finally { fs.readFileSync = read; }
   assert.equal(read(lockFile(dir), 'utf8'), theirs, 'the other server keeps its lock');
+});
+
+test('another program that answers on the recorded port does not keep a stale lock', async () => {
+  const dir = tmp();
+  const other = require('http').createServer((req, res) => res.end('<html>not LFA</html>'));
+  await new Promise((resolve) => other.listen(0, '127.0.0.1', resolve));
+  try {
+    writeLock(dir, { pid: process.pid, startedAt: OLD }); writeServer(dir, { pid: process.pid, port: other.address().port });
+    // The claimant runs in a child: the synchronous probe would block this process, and the other program could not answer.
+    const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON '+require('fs').readFileSync(require('path').join(process.env.DIR,'.writer.lock'),'utf8'))}catch(e){console.log('LOST '+e.message)}";
+    const out = await child(script, { DIR: dir });
+    assert.match(out, /^WON \{"pid":\d+,"startedAt":"/, out);
+    assert.equal(fs.existsSync(serverFile(dir)), false, 'the stale .server.json is removed');
+  } finally { other.close(); }
+});
+
+test('at exit a server leaves its lock in place, and never touches a lock another server has taken over', async () => {
+  const own = tmp();
+  const pid = Number(await child("require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log(process.pid)", { DIR: own }));
+  assert.equal(lockOf(own).pid, pid, 'the lock is still there and names the server that exited');
+  claimed(own);   // a dead pid is taken over at once, although the lock is seconds old
+  const taken = tmp();
+  const theirs = JSON.stringify({ pid: process.pid, startedAt: now() });
+  await child("require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});require('fs').writeFileSync(require('path').join(process.env.DIR,'.writer.lock'),process.env.THEIRS)", { DIR: taken, THEIRS: theirs });
+  assert.equal(fs.readFileSync(lockFile(taken), 'utf8'), theirs, 'the new owner keeps its lock');
+});
+
+test('a running server keeps its league when the lock file was deleted', async () => {
+  const srv = await startServer();
+  try {
+    fs.rmSync(lockFile(srv.dataDir));
+    let error;
+    try { createStore(srv.dataDir, { exclusive: true }); } catch (e) { error = e; }
+    assert.match(error?.message || '', /already open/);
+    assert.ok(!/delete/.test(error.message), error.message);
+    assert.equal(fs.existsSync(lockFile(srv.dataDir)), false, 'the claimant created no lock');
+  } finally { await srv.stop(); }
+});
+
+test('without a lock, a recorded port that accepts but never answers refuses and names .server.json', async () => {
+  const dir = tmp();
+  const silent = net.createServer(() => {});
+  await new Promise((resolve) => silent.listen(0, '127.0.0.1', resolve));
+  try {
+    writeServer(dir, { pid: 999999, port: silent.address().port });
+    let error;
+    try { createStore(dir, { exclusive: true }); } catch (e) { error = e; }
+    assert.match(error?.message || '', /already open/);
+    assert.ok(error.message.includes('delete ' + serverFile(dir)), error.message);
+    assert.equal(fs.existsSync(lockFile(dir)), false, 'no lock is created');
+    assert.equal(fs.existsSync(serverFile(dir)), true);
+  } finally { silent.close(); }
+});
+
+test('a fresh create removes the .server.json of the previous owner', async () => {
+  const dir = tmp(); writeServer(dir, { pid: 999999, port: await closedPort() });
+  claimed(dir);
+  assert.equal(fs.existsSync(serverFile(dir)), false, 'the old .server.json is removed');
+});
+
+test('a lock dated in the future is judged by its owner, not as starting', () => {
+  const dir = tmp(); writeLock(dir, { pid: process.pid, startedAt: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
+  claimed(dir);
 });
 
 test('samePath ignores case and slash direction on Windows only', () => {
