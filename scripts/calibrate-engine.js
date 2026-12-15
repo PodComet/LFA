@@ -5,8 +5,8 @@ const { engineChild } = require('../lib/web-simulation');
 const { isLegalFinal } = require('../rules');
 const { parseCalibrationArgs } = require('../lib/calibration-args');
 const root = path.join(__dirname, '..');
-const league = JSON.parse(fs.readFileSync(path.join(root, 'data/league.json'), 'utf8'));
-const pitch = JSON.parse(fs.readFileSync(path.join(root, 'data/pitch.json'), 'utf8'));
+const league = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/runtime/league.json'), 'utf8'));
+const pitch = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/runtime/pitch.json'), 'utf8'));
 const { values, workers, outputDefaulted } = parseCalibrationArgs(
   process.argv.slice(2),
   [
@@ -54,17 +54,21 @@ for (const scenario of cases)
         a.coach.style = 'attacking';
         b.coach.style = 'defensive';
       }
+      // direction: A stays home in the first slot and the second arm exchanges ends
+      const swap = scenario === 'direction' ? 0 : swapped;
       fixtures.push({
         scenario,
         pair,
         swapped,
+        swap,
         input: {
-          home: swapped ? b : a,
-          away: swapped ? a : b,
+          home: swap ? b : a,
+          away: swap ? a : b,
           pitch,
           seed: 41000 + pair,
           neutral: true,
-          homeFirst: scenario === 'direction' ? !!swapped : true,
+          homeFirst: true,
+          mirrorPitch: scenario === 'direction' && !!swapped,
           recordTraces: false,
         },
       });
@@ -86,7 +90,9 @@ function summary() {
     pairsPerScenario: pairs,
     total: fixtures.length,
     completed: rows.length,
-    note: 'Mirrored synthetic rosters, neutral venue; Wilson intervals for A win rate. Paired results are correlated; intervals are descriptive, not a real-world realism certificate. Failed workers are reported, never replaced by model results.',
+    note: 'Mirrored synthetic rosters, neutral venue; Wilson intervals for A win rate. Paired results are correlated; intervals are descriptive, not a real-world realism certificate. Failed workers are reported, never replaced by model results. ' +
+      'The direction scenario keeps A in the first slot and exchanges ends; ' +
+      'every other scenario exchanges home and away.',
     scenarios: Object.fromEntries(
       cases.map((s) => {
         const all = rows.filter((r) => r.scenario === s),
@@ -125,8 +131,8 @@ async function worker() {
       if (!isLegalFinal(...m.score)) throw new Error('Illegal score');
       row = {
         ...row,
-        aGoals: m.score[f.swapped ? 1 : 0],
-        bGoals: m.score[f.swapped ? 0 : 1],
+        aGoals: m.score[f.swap ? 1 : 0],
+        bGoals: m.score[f.swap ? 0 : 1],
         iterations: m.iterations,
         substitutions: m.timeline.filter((e) => e.type === 'sub').length,
         shots: m.observedStats.map((ps) => ps.reduce((n, p) => n + (p.stats.shots?.total || 0), 0)),
