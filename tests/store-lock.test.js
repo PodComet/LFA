@@ -32,7 +32,7 @@ const child = (script, env) => new Promise((resolve) => {
   let text = '';
   const c = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, ...env }, stdio: ['ignore', 'pipe', 'inherit'] });
   c.stdout.on('data', (chunk) => { text += chunk; });
-  c.once('exit', () => resolve(text.trim()));
+  c.once('close', () => resolve(text.trim()));
 });
 
 test('a dead pid (ESRCH) is reclaimed, whether the lock is old or fresh', () => {
@@ -118,7 +118,7 @@ test('six servers claiming one stale lock at the same instant: exactly one wins'
     let out = '';
     const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
     child.stdout.on('data', (chunk) => { out += chunk; });
-    child.once('exit', () => resolve(out.trim()));
+    child.once('close', () => resolve(out.trim()));
   })));
   assert.equal(outputs.filter((o) => o === 'WON').length, 1, outputs.join(' | '));
   for (const o of outputs.filter((o) => o !== 'WON')) assert.match(o, /^LOST .*already open/, o);
@@ -137,7 +137,7 @@ test('a lock that changes while it is being judged is not overwritten', async ()
       let text = '';
       const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
       child.stdout.on('data', (chunk) => { text += chunk; });
-      child.once('exit', () => resolve(text.trim()));
+      child.once('close', () => resolve(text.trim()));
     });
     assert.match(out, /^LOST .*already open/);
     assert.equal(fs.readFileSync(lockFile(dir), 'utf8'), theirs, 'the other server keeps its lock');
@@ -180,7 +180,7 @@ test('a server that answers with the lock pid keeps the lock even when it names 
       let text = '';
       const child = spawn(process.execPath, ['-e', script], { env: { ...process.env, STORE, DIR: dir }, stdio: ['ignore', 'pipe', 'inherit'] });
       child.stdout.on('data', (chunk) => { text += chunk; });
-      child.once('exit', () => resolve(text.trim()));
+      child.once('close', () => resolve(text.trim()));
     });
     assert.match(out, /^LOST .*already open.*port \d+\)\.$/, out);
     assert.deepEqual(lockOf(dir), { pid: process.pid, startedAt: OLD }, 'the lock is untouched');
@@ -260,6 +260,22 @@ test('a fresh create removes the .server.json of the previous owner', async () =
 test('a lock dated in the future is judged by its owner, not as starting', () => {
   const dir = tmp(); writeLock(dir, { pid: process.pid, startedAt: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
   claimed(dir);
+});
+
+test('the probe asks the recorded port itself, not a proxy named in the environment', async () => {
+  const dir = tmp();
+  let asked = 0;
+  const proxy = require('http').createServer((req, res) => { asked++; res.writeHead(502); res.end('<html>Bad gateway</html>'); });
+  const live = require('http').createServer((req, res) => res.end(JSON.stringify({ pid: process.pid, dataDir: dir })));
+  await Promise.all([proxy, live].map((server) => new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))));
+  try {
+    writeLock(dir, { pid: process.pid, startedAt: OLD }); writeServer(dir, { pid: process.pid, port: live.address().port });
+    const script = "try{require(process.env.STORE).createStore(process.env.DIR,{exclusive:true});console.log('WON')}catch(e){console.log('LOST '+e.message)}";
+    const out = await child(script, { DIR: dir, NODE_USE_ENV_PROXY: '1', HTTP_PROXY: 'http://127.0.0.1:' + proxy.address().port });
+    assert.match(out, /^LOST .*already open.*port \d+\)\.$/, out);
+    assert.equal(asked, 0, 'the proxy was not asked');
+    assert.deepEqual(lockOf(dir), { pid: process.pid, startedAt: OLD }, 'the lock is untouched');
+  } finally { proxy.close(); live.close(); }
 });
 
 test('samePath ignores case and slash direction on Windows only', () => {
