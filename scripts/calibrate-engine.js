@@ -3,11 +3,24 @@ const fs = require('fs'),
   path = require('path');
 const { engineChild } = require('../lib/web-simulation');
 const { isLegalFinal } = require('../rules');
+const { parseCalibrationArgs } = require('../lib/calibration-args');
 const root = path.join(__dirname, '..');
 const league = JSON.parse(fs.readFileSync(path.join(root, 'data/league.json'), 'utf8'));
 const pitch = JSON.parse(fs.readFileSync(path.join(root, 'data/pitch.json'), 'utf8'));
-const output = process.argv[2] || path.join(root, 'docs/calibration-results.json');
-const pairs = Number(process.argv[3] || 20);
+const { values, workers, outputDefaulted } = parseCalibrationArgs(
+  process.argv.slice(2),
+  [
+    { name: 'output', default: null },
+    { name: 'pairs', default: '20' },
+  ],
+  { defaultWorkers: 2 }
+);
+const output = values.output || path.join(root, 'docs/calibration-results.json');
+if (outputDefaulted)
+  console.warn(
+    'Writing results into the tracked default ' + output + ' - pass an output path to keep the repo clean'
+  );
+const pairs = Number(values.pairs);
 const cases = ['equal', 'direction', 'rating-gap', 'keeper', 'coach-rating', 'coach-style'];
 const fixtures = [];
 function squad(label) {
@@ -129,7 +142,7 @@ async function worker() {
     if (rows.length % 20 === 0) console.log(rows.length + '/' + fixtures.length + ' fixtures measured');
   }
 }
-Promise.all([worker(), worker()])
+Promise.all(Array.from({ length: workers }, () => worker()))
   .then(() => console.log('Calibration complete: ' + output))
   .catch((e) => {
     console.error(e);

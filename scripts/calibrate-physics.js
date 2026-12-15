@@ -2,9 +2,12 @@
 const fs=require('fs'),path=require('path');
 const {engineChild}=require('../lib/web-simulation');
 const {isLegalFinal}=require('../rules');
-const root=path.resolve(process.argv[2] || path.join(__dirname,'..'));
-const output=path.resolve(process.argv[3] || path.join(root,'docs/physics-calibration.json'));
-const count=Number(process.argv[4] || 32),seedStart=Number(process.argv[5] || 73000);
+const {parseCalibrationArgs}=require('../lib/calibration-args');
+const {values,workers,outputDefaulted}=parseCalibrationArgs(process.argv.slice(2),[{name:'root',default:path.join(__dirname,'..')},{name:'output',default:null},{name:'count',default:'32'},{name:'seedStart',default:'73000'}],{defaultWorkers:4});
+const root=path.resolve(values.root);
+const output=path.resolve(values.output || path.join(root,'docs/physics-calibration.json'));
+if(outputDefaulted)console.warn('Writing results into the tracked default '+output+' - pass an output path to keep the repo clean');
+const count=Number(values.count),seedStart=Number(values.seedStart);
 if(!Number.isInteger(count)||count<2||!Number.isInteger(seedStart))throw Error('Use an integer seed count >=2 and seed start');
 const source=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/runtime/league.json'),'utf8'));
 const pitch=JSON.parse(fs.readFileSync(path.join(root,'data/pitch.json'),'utf8'));
@@ -30,4 +33,4 @@ function summary(){
   return {seedStart,seeds:count,planned:cases.length,completed:rows.length,failures:rows.filter(r=>r.error).length,note:'Equal squads except A keeper saving. Same seeds, both ends, same kickoff owner. Direction measures change in A goal difference for attacking down versus up. Kickoff measures mean kickoff-team goal difference, averaged over both ends. Positive keeper benefit means fewer goals conceded with saving 90 than 55. Approximate intervals cluster the mirrored comparisons by seed. Synthetic sensitivity check, not a real-world realism claim.',tiers,keeperBenefit:interval(keeper),directionEffect:interval(direction),kickoffEffect:interval(kickoff),rows};
 }
 async function worker(){while(cursor<cases.length){const c=cases[cursor++],start=Date.now();let row={index:c.index,seed:c.input.seed,saving:c.saving,mirrorPitch:c.mirrorPitch};try{const m=await engineChild(c.input,{root,timeout:60000});if(!isLegalFinal(...m.score))throw Error('Illegal score');row={...row,score:m.score,iterations:m.iterations,saves:m.observedStats.map(ps=>ps.reduce((n,p)=>n+(p.stats.saves||0),0)),shots:m.observedStats.map(ps=>ps.reduce((n,p)=>n+(p.stats.shots?.total||0),0)),homeAttacksDown:m.homeAttacksDown};}catch(e){row.error=e.message.slice(0,300);}row.seconds=(Date.now()-start)/1000;rows.push(row);fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(summary(),null,2));if(rows.length%24===0)console.log(rows.length+'/'+cases.length);}}
-Promise.all(Array.from({length:4},()=>worker())).then(()=>{console.log(JSON.stringify({...summary(),rows:undefined},null,2));if(rows.some(r=>r.error))process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
+Promise.all(Array.from({length:workers},()=>worker())).then(()=>{console.log(JSON.stringify({...summary(),rows:undefined},null,2));if(rows.some(r=>r.error))process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
