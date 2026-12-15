@@ -120,3 +120,29 @@ test('kickoffs do not return an inactive player to play or give them the ball',a
   assertReady(match,match.kickOffTeam);assert.deepEqual(match.kickOffTeam.players[5].currentPOS,['NP','NP']);
   assert.equal(match.ball.Player,match.kickOffTeam.players[4].playerID);
 });
+
+const { applyOpeningKickoff } = require('../lib/engine-match');
+
+test('the opening kickoff can be handed to the second slot', async () => {
+  const match = await fixture();
+  assert.equal(applyOpeningKickoff(match, 'second'), match);
+  assertReady(match, match.secondTeam);
+  const holder = [match.kickOffTeam, match.secondTeam].flatMap((t) => t.players).find((p) => p.hasBall);
+  assert.ok(match.secondTeam.players.includes(holder), 'the holder belongs to the second slot');
+});
+
+test('the default opening kickoff is untouched and draws nothing; an unknown value throws', async () => {
+  const match = await fixture();
+  const before = JSON.stringify(transient(match));
+  const random = Math.random;
+  let draws = 0;
+  Math.random = () => { draws++; return 0.5; };
+  try {
+    applyOpeningKickoff(match, undefined);
+    applyOpeningKickoff(match, 'first');
+  } finally { Math.random = random; }
+  assert.equal(draws, 0);
+  assert.equal(JSON.stringify(transient(match)), before);
+  assertReady(match, match.kickOffTeam);
+  for (const bad of ['Second', null, '']) assert.throws(() => applyOpeningKickoff(match, bad), /openingKickoff must be 'first' or 'second'/);
+});
