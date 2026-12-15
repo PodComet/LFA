@@ -243,7 +243,7 @@ for (const size of [4, 7, 10, 15])
   });
 
 test('goalkeeper substitution requires a goalkeeper; captain and fitness follow replacements', () => {
-  const team = read(path.join(__dirname, '../data'), 'league.json').teams[0],
+  const team = read(path.join(__dirname, 'fixtures/runtime'), 'league.json').teams[0],
     prep = prepareTeam(team),
     players = prep.engineTeam.players;
   players[0].fitness = 0;
