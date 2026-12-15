@@ -17,7 +17,8 @@
     "format": "prettier --write \"lib/*.js\" \"site-src/*\" build-site.js serve-cards.js",
     "verify:engine": "node scripts/verify-engine.js 20",
     "calibrate": "node scripts/calibrate-engine.js",
-    "calibrate:physics": "node scripts/calibrate-physics.js"
+    "calibrate:physics": "node scripts/calibrate-physics.js",
+    "calibrate:kickoff": "node scripts/calibrate-kickoff.js"
   },
   "keywords": [
     "football",
