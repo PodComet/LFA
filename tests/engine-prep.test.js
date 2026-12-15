@@ -36,7 +36,7 @@ test('prepareTeam puts the GK first at [200,0] and gives the 6 starters distinct
 })
 
 test('prepareTeam on every real roster with >= 6 players: GK first when the roster has one', () => {
-  const league = require('../data/league.json')
+  const league = require('./fixtures/runtime/league.json')
   for (const team of league.teams.filter(t => t.players.length >= 6)) {
     const { engineTeam, substitutes } = prepareTeam(team)
     assert.equal(engineTeam.players.length, 6, team.name)

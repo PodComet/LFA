@@ -342,7 +342,7 @@ test('a chosen canonical portrait is reused after a name change without invoking
   try {
     fs.mkdirSync(path.join(dir, 'media/portraits'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'media/portraits/chosen.png'), 'fixture');
-    const player = structuredClone(require('../data/league.json').teams[0].players[0]);
+    const player = structuredClone(require('./fixtures/runtime/league.json').teams[0].players[0]);
     require('../lib/press-photos').ensureLook(player, { name: 'A' });
     player.appearance.look.portrait = '/media/portraits/chosen.png';
     player.name = 'Renamed';

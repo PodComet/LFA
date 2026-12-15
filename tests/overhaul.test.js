@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const game=require('../lib/gameplay'),reports=require('../lib/reports'),{lineup}=require('../lib/lineup');
 const {startServer}=require('./helpers/server');
-const league=require('../data/league.json');
+const league=require('./fixtures/runtime/league.json');
 test('round robin supports 4–15 teams, byes, unique fixtures and balanced home advantage',()=>{
   for(let n=4;n<=15;n++){
     const names=Array.from({length:n},(_,i)=>'Team '+i),top=new Set(names.slice(0,Math.ceil(n/2))),days=game.roundRobin(names,top),games=days.flatMap(d=>d.matches);
@@ -18,7 +18,7 @@ test('lineup respects selection and injuries, and youth intake repairs a short r
 });
 test('engine gives starters and substitutes their team identity and keeps the ball with a dribbler',async()=>{
   const engine=require('../engine/engine'),{prepareTeam,performSubstitutions}=require('../simulate'),movement=require('../engine/lib/playerMovement');
-  const a=prepareTeam(league.teams[0]),b=prepareTeam(league.teams[1]);const md=await engine.initiateGame(a.engineTeam,b.engineTeam,require('../data/pitch.json'));
+  const a=prepareTeam(league.teams[0]),b=prepareTeam(league.teams[1]);const md=await engine.initiateGame(a.engineTeam,b.engineTeam,require('./fixtures/runtime/pitch.json'));
   for(const t of [md.kickOffTeam,md.secondTeam])assert.ok(t.players.every(p=>p.teamID===t.teamID));
   const p=md.kickOffTeam.players.find(p=>p.hasBall),before=p.currentPOS.slice();movement.movePlayers([{player:p,action:'run',move:[1,1]}],md.kickOffTeam,md.secondTeam,md);assert.deepEqual(md.ball.position.slice(0,2),[before[0]+1,before[1]+1]);
   const starter=md.kickOffTeam.players.find(p=>!p.hasBall);starter.fitness=30;
@@ -26,7 +26,7 @@ test('engine gives starters and substitutes their team identity and keeps the ba
 });
 test('kick power reaches the ball simulation, rather than making every keeper save automatic',async()=>{
   const {prepareTeam}=require('../simulate'),engine=require('../engine/engine'),ball=require('../engine/lib/ballMovement');
-  const md=await engine.initiateGame(prepareTeam(league.teams[0]).engineTeam,prepareTeam(league.teams[1]).engineTeam,require('../data/pitch.json'));
+  const md=await engine.initiateGame(prepareTeam(league.teams[0]).engineTeam,prepareTeam(league.teams[1]).engineTeam,require('./fixtures/runtime/pitch.json'));
   ball.calcBallMovementOverTime(md,180,[200,590],md.kickOffTeam.players[5],'shot');assert.equal(md.ball.power,180);
 });
 test('archived seasons feed rivalries and careers without duplicates',()=>{

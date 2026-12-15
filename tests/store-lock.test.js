@@ -268,3 +268,10 @@ test('samePath ignores case and slash direction on Windows only', () => {
   if (process.platform === 'win32') assert.equal(samePath('C:\\Leagues\\Data', 'c:/leagues/data'), true);
   else assert.equal(samePath('/Leagues/Data', '/leagues/data'), false);
 });
+
+test('only the two deliberate sweeps read the live league', () => {
+  const LIVE = /\.\.\/data\/|'\.\.',\s*'data'|ROOT,\s*'data'/;
+  const offenders = fs.readdirSync(__dirname).filter((f) => f.endsWith('.test.js'))
+    .filter((f) => LIVE.test(fs.readFileSync(path.join(__dirname, f), 'utf8')));
+  assert.deepEqual(offenders, ['rules.test.js', 'stills.test.js']);
+});

@@ -49,7 +49,7 @@ test('raceScore draw rate with scoreProb inputs is 8-18%', () => {
     const base = 0.42 + (teamRating - oppRating) / 250 + homeBonus / 10 + (offBoost || 0) / 5 - (defPenalty || 0) / 5
     return Math.max(0.15, Math.min(0.70, base))
   }
-  const league = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'league.json'), 'utf8'))
+  const league = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'runtime', 'league.json'), 'utf8'))
   const ratings = league.teams.map(t => parseInt(t.rating, 10)).filter(Number.isInteger)
   assert.ok(ratings.length >= 2)
 

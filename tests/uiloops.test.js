@@ -12,7 +12,7 @@ test('build-site.js against a zeroed season: seasonPlayed semantics + Not starte
   try {
     const dataDir = path.join(tmp, 'data')
     const siteDir = path.join(tmp, 'site')
-    fs.cpSync(path.join(ROOT, 'data'), dataDir, { recursive: true })
+    fs.cpSync(path.join(ROOT, 'tests', 'fixtures', 'runtime'), dataDir, { recursive: true })
 
     // Reset-like data: zero season 14 in place (membership kept, nothing played)
     const hist = JSON.parse(fs.readFileSync(path.join(dataDir, 'history.json'), 'utf8'))
