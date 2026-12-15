@@ -39,3 +39,5 @@ Each entry is the mean and approximate 95% interval. The independent unit is a s
 | Kickoff-team goal difference, averaged over both ends | -0.13 (-0.66 to 0.41) | -0.81 (-1.51 to -0.11) |
 
 All 192 fixtures completed in each version. Physics 2.3 also passed 100 automated tests, 20 website-run matches with legal results and complete goal traces, one exact seeded replay comparison, and desktop/mobile replay-control checks. A finite sample cannot prove zero directional or kickoff advantage. Save totals are not directly comparable across versions: the previous engine counted some pass collections as saves.
+
+Note, 2026-12-14: the kickoff and direction figures above are superseded, for the current engine, by docs/PHYSICS-2.5.md, which separates slot, opening kickoff and end on an independent seed block.

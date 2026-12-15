@@ -10,8 +10,9 @@ Open **LFA.bat** to build and start the simulator. Its window stops only the ser
 - Matchday reports are saved. Open the existing report without generating it again; **Regenerate** explicitly replaces it. Local reports are free and deterministic. Claude reports require `ANTHROPIC_API_KEY`; their interviews are fictional and validated against the roster.
 - Version 2.2 adds varied match stories and player/coach interviews, table movement, next fixtures, clearly labelled partial editions and **Print / Save PDF**. Report facts stay anchored to the selected matchday. See `docs/REPORTS-2.2.md`.
 - Version 2.3 improves goalkeeper positioning and saves, shares decisions between pitch directions, and fixes possession, tackle, rebound and restart behavior. New physics results record the engine version. See `docs/PHYSICS-2.3.md` for the paired comparison and limits.
-- Version 2.3.1 gives opening, post-goal and second-half kickoffs one consistent reset of positions, movement targets, possession and temporary state. See `docs/KICKOFF-RESTARTS-2.3.1.md`.
+- Version 2.3.1 gives opening, post-goal and second-half kickoffs one consistent reset of positions, movement targets, possession and temporary state. See `docs/KICKOFF-RESTARTS-2.3.1.md`. (Note, 2026-12-14: web matches have no second half; see `docs/PHYSICS-2.5.md`.)
 - Version 2.4 adds all 45 home, away and third kit designs. Open **Statistics → Teams → a club** for complete strips, front/back views and **Download kit**. See `docs/KITS-2.4.md`.
+- Version 2.5 measures slot, opening-kickoff and end-of-pitch balance on 2,240 fresh matches and pins seeded outcomes to the engine version. See `docs/PHYSICS-2.5.md`.
 - Team profiles contain **Choose lineup and captain**. Choose six available players including a goalkeeper and a captain. Short teams can request a youth intake up to ten players.
 - Complete the league, playoffs and awards before applying development. Development ages players once. Starting the next season does not age them again. The previous schedule is archived in `data/seasons/`.
 - Four- to seven-team competitions use four playoff qualifiers; eight or more use eight. Odd team counts have round-robin byes. Corrections after playoffs begin require explicitly reopening the season, clearing its playoffs and awards. After development, restore a checkpoint from before development first.
@@ -38,7 +39,7 @@ The downloaded FLUX.2 klein 4B model runs through `C:\Tools\lfa-img\Scripts\pyth
 
 ## Development
 
-Use `npm run build`, `npm run serve`, `npm test`, and `npm run lint`. `npm run dev` watches application code, rebuilds the page and restarts the server without watching live data. `npm run verify:engine` runs twenty matches on a throwaway copy of the league. `npm run calibrate` runs 240 seeded synthetic fixtures and writes a comparison report without changing league data. `npm run calibrate:physics` runs 192 paired fixtures focused on goalkeeper saving, end-of-pitch balance and kickoff ownership.
+Use `npm run build`, `npm run serve`, `npm test`, and `npm run lint`. `npm run dev` watches application code, rebuilds the page and restarts the server without watching live data. `npm run verify:engine` runs twenty matches on a throwaway copy of the league. `npm run calibrate` runs 240 seeded synthetic fixtures and writes a comparison report without changing league data. `npm run calibrate:physics` runs 192 paired fixtures focused on goalkeeper saving, end-of-pitch balance and kickoff ownership. `npm run calibrate:kickoff` separates slot, opening kickoff and end of the pitch on fresh seeds.
 
 `npm start` and `node simulate.js [homeIndex awayIndex]` play a pending scheduled fixture through the same transaction service as the website. Use `--exhibition` for an unsaved friendly. Command-line edits also use the server. Only one server may own a data directory.
 
