@@ -11,6 +11,7 @@ const {
   mirrorCase,
   complementY,
   reflectedDifference,
+  resultDifference,
   adapterPair,
 } = require('../scripts/mirror-lockstep');
 const league = require('./fixtures/runtime/league.json');
@@ -97,6 +98,27 @@ test('a y off the 2^-20 grid is reported', async () => {
   );
 });
 
+test('a draw that bypasses the helpers is caught by the Math.random count', async () => {
+  const base = await startMatch(99500, { league, pitch });
+  const extra = (m, w) => {
+    if (w.mirrored) Math.random();
+  };
+  assert.equal(mirrorCase(base, 99500, extra).difference, 'Math.random calls 0 against 1');
+});
+
+test('an async act or setup is refused, since what runs after an await is unhooked', async () => {
+  const saved = hooks();
+  const base = await startMatch(99500, { league, pitch });
+  const late = async (m, w) => {
+    await null;
+    m.ball.position[1] = w.y(100) + common.getRandomNumber(-5, 5);
+  };
+  assert.throws(() => mirrorCase(base, 99500, late), /act must be synchronous/);
+  const setup = async () => {};
+  await assert.rejects(lockstep(99500, { league, pitch, maxSteps: 10, setup }), /setup must be synchronous/);
+  assert.deepEqual(hooks(), saved);
+});
+
 test('an error inside a world surfaces and every hook is put back', async () => {
   const saved = hooks();
   const setup = () => common.getRandomNumberY(5, 1);
@@ -147,6 +169,107 @@ test('adapterPair on engine 2.3.1 reports a difference as one line and puts its 
   const r = await adapterPair(input);
   assert.match(r.difference, /^seed 99500: step \d+, .+$/);
   assert.deepEqual(hooks(), saved);
+});
+
+// A stand-in engine, symmetric in play: nobody moves and the kick-off slot scores every step, so the pair runs
+// past every step to the tail and the result comparison. inB changes world B only (mirrorMatch turns half 1 to 2).
+async function stubPair(inB) {
+  const original = engine.playIteration;
+  engine.playIteration = async (m) => {
+    m.kickOffTeamStatistics.goals++;
+    m.iterationLog = [`Goal Scored by - ${m.kickOffTeam.players[1].name} - (${m.kickOffTeam.name})`];
+    if (m.half === 2) inB(m);
+    return m;
+  };
+  try {
+    return await adapterPair({
+      home: equalSquad(league, 'A'),
+      away: equalSquad(league, 'B'),
+      pitch,
+      seed: 99500,
+      homeFirst: true,
+      neutral: true,
+    });
+  } finally {
+    engine.playIteration = original;
+  }
+}
+
+// The mirror image of a finished result, written independently of the harness: y from the other end, heat-map
+// rows in reverse order, the other end attacked.
+function imageOf(r, height) {
+  const y = (v) => (typeof v === 'number' ? height - v : v);
+  const point = (p) => (p ? [p[0], y(p[1])] : p);
+  const reversedRows = (g) =>
+    Array.from({ length: 12 }, (_, row) => g.slice((11 - row) * 8, (12 - row) * 8)).flat();
+  const image = structuredClone(r);
+  image.homeAttacksDown = !r.homeAttacksDown;
+  for (const e of image.timeline) if ('y' in e) e.y = y(e.y);
+  for (const t of image.goalTraces) {
+    for (const f of t.frames)
+      Object.assign(f, { ball: point(f.ball), ko: f.ko.map(point), st: f.st.map(point) });
+  }
+  for (const side of image.heatmaps) for (const n of Object.keys(side)) side[n] = reversedRows(side[n]);
+  return image;
+}
+
+test('through the adapter, what differs only in the result or in a name is reported, and hooks are put back', async () => {
+  const saved = hooks();
+  const stats = await stubPair((m) => {
+    m.kickOffTeam.players[1].stats.stub = 1;
+  });
+  assert.ok(stats.results[1], 'world B played its whole match');
+  assert.match(
+    stats.difference,
+    /^seed 99500: step \d+, results\.observedStats\[0\]\[1\]\.stats\.stub: undefined against 1$/
+  );
+  const named = await stubPair((m) => {
+    m.kickOffTeam.players[2].name = 'Changed';
+  });
+  assert.match(
+    named.difference,
+    /^seed 99500: step 1, kickOffTeam\.players\[2\]\.name: A Player \d+ against Changed$/
+  );
+  assert.deepEqual(hooks(), saved);
+});
+
+test('resultDifference: a mirror image holds; an unturned row, a moved y or territory, or an unflipped end does not', async () => {
+  const plain = (await stubPair(() => {})).results[0];
+  const H = pitch.pitchHeight;
+  assert.equal(resultDifference(plain, imageOf(plain, H), H), null);
+  const poke = (change) => {
+    const image = imageOf(plain, H);
+    change(image);
+    return resultDifference(plain, image, H);
+  };
+  assert.match(
+    poke((b) => (b.heatmaps = structuredClone(plain.heatmaps))),
+    /^results\.heatmaps\[0\]\["A Player \d+"\]\[\d+\]: /
+  );
+  assert.match(
+    poke((b) => (b.timeline[0].y += 0.1)),
+    /^results\.timeline\[0\]\.y: /
+  );
+  assert.match(
+    poke((b) => (b.goalTraces[0].frames[0].ko[0][1] += 1e-8)),
+    /^results\.goalTraces\[0\]\.frames\[0\]\.ko\[0\]\[1\]: /
+  );
+  assert.equal(
+    poke((b) => (b.goalTraces[0].frames[0].ko[0][1] += 1e-10)),
+    null
+  );
+  assert.match(
+    poke((b) => (b.territory[0].homeTerritory += 1e-8)),
+    /^results\.territory\[0\]\.homeTerritory: /
+  );
+  assert.equal(
+    poke((b) => (b.homeAttacksDown = plain.homeAttacksDown)),
+    `results.homeAttacksDown: ${plain.homeAttacksDown} against ${!plain.homeAttacksDown}`
+  );
+  assert.match(
+    poke((b) => (b.score = [9, 9])),
+    /^results\.score\[0\]: /
+  );
 });
 
 test('the CLI prints a line per seed and a SUMMARY last, and rejects a bad mode', () => {

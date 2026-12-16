@@ -220,6 +220,14 @@ function stepDifference(a, b, height, reflected) {
   );
 }
 
+// act and setup must finish inside their world: anything after an await would run unhooked, after the
+// comparison, and a one-sided draw there would read as held.
+function synchronous(value, what) {
+  if (value && typeof value.then === 'function')
+    throw new Error(`${what} must be synchronous: it returned a promise`);
+  return value;
+}
+
 function mirrorCase(match, dice, act) {
   const height = match.pitchSize[1];
   const runs = [false, true].map((mirrored) => {
@@ -227,8 +235,9 @@ function mirrorCase(match, dice, act) {
     if (mirrored) mirrorMatch(m);
     const w = world(mirrored, height);
     const random = typeof dice === 'function' ? dice() : mulberry32(dice);
-    return { ...inWorld(w, random, () => act(m, w)), state: m };
+    return { ...inWorld(w, random, () => synchronous(act(m, w), 'act')), state: m };
   });
+  // returned is not compared here: a caller that tests a returned value compares it itself.
   return { difference: stepDifference(runs[0], runs[1], height, true), returned: runs.map((r) => r.value) };
 }
 
@@ -255,7 +264,7 @@ async function lockstep(
     return d && `seed ${seed}: step ${n}, ${d}`;
   };
   const zero = [0, 1].map((k) => ({
-    ...inWorld(worlds[k], randoms[k], () => setup?.(matches[k], worlds[k])),
+    ...inWorld(worlds[k], randoms[k], () => synchronous(setup?.(matches[k], worlds[k]), 'setup')),
     state: matches[k],
   }));
   const returned = zero.map((r) => r.value);
@@ -277,6 +286,7 @@ async function lockstep(
 
 // What the adapter path records per step: the fields the rules cover, never the whole match.
 const player = (p) => ({
+  name: p.name,
   currentPOS: p.currentPOS,
   originPOS: p.originPOS,
   intentPOS: p.intentPOS,
@@ -470,7 +480,16 @@ async function main(args) {
   if (held < count) process.exitCode = 1;
 }
 
-module.exports = { complementY, squads, startMatch, mirrorCase, lockstep, adapterPair, reflectedDifference };
+module.exports = {
+  complementY,
+  squads,
+  startMatch,
+  mirrorCase,
+  lockstep,
+  adapterPair,
+  reflectedDifference,
+  resultDifference,
+};
 
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => {
