@@ -7,12 +7,12 @@ Version 2.5.1 (engine 2.3.2) makes every engine rule along the pitch its own mir
 On the league's pitch, reflecting the pitch changes nothing. A match replayed on a reflected pitch, with each draw along the pitch counted from the other end, is the exact mirror image of the original at every step. So both ends of the pitch give the same chances.
 
 - It is exact, not statistical. Stored positions are compared with zero tolerance. Counting a draw from the other end is a one-to-one relabelling that keeps every probability.
-- It is about ends, not slots. The mirrored replay keeps the slots where they are, so it cannot see a rule keyed on the slot. Four such rules remain (see "What is not covered").
+- It is about ends, not slots. The mirrored replay keeps the slots where they are, so it cannot see a rule keyed on the slot. Four such rules remain; they are listed under "What is not covered".
 - It is for the league's 600-long pitch.
 
 ## What was wrong
 
-The first slot attacks down toward y = 600. These rules treated the two ends differently: the throw-in layout, the throw-in limit, the depth of the attacking third, rounding of exact halves, draws on fractional ranges, floating-point noise in a few comparisons, and how positions are recorded and counted in heat maps. The throw-in layout was the root cause. The engine changes make each of them follow the direction of attack.
+The first slot attacks down toward y = 600. These rules treated the two ends differently: the throw-in layout, the throw-in limit, the depth of the attacking third, rounding of exact halves, draws on fractional ranges, floating-point noise in a few comparisons, and how positions are recorded and counted in heat maps. The design's exploration measurement found the throw-in layout to be the root cause: the direction effect fell once the layout followed the direction of attack. That is the design's finding, not a measurement of this release. The engine changes make each of them follow the direction of attack.
 
 ## Replay result (measured)
 
@@ -35,7 +35,7 @@ The runs took 3,572 s on three processes, and the playoff rerun 523 s.
 
 This repeats the 2.5.0 measurement on engine 2.3.2. Four matches per seed between two equal squads: the opening kickoff goes to slot 1 or slot 2, and the ends are normal or mirrored. The response is slot 1's goal difference, with clustered 95% intervals, as in `docs/PHYSICS-2.5.md`.
 
-The command was `node scripts/calibrate-kickoff.js . docs/end-symmetry-2.5.1-kickoff.json 560 100000 --workers 8`. One block was run: seeds 100000 to 100559, 2,240 matches. All 2,240 completed with a legal final and there were no failures. It took 2,065 s. The verdict is **balanced**: all three judged intervals lie inside plus or minus 0.5 goals and each half-width is at most 0.25 (the largest is 0.25). No second block was needed. The summary and one row per match are in `docs/end-symmetry-2.5.1-kickoff.json`.
+The command was `node scripts/calibrate-kickoff.js . docs/end-symmetry-2.5.1-kickoff.json 560 100000 --workers 8`. One block was run: seeds 100000 to 100559, 2,240 matches. All 2,240 completed with a legal final and there were no failures. It took 2,065 s. The verdict is **balanced**: all three judged intervals lie inside plus or minus 0.5 goals and each half-width is at most 0.25 (the largest is 0.22, for the opening kickoff and the direction). No second block was needed. The summary and one row per match are in `docs/end-symmetry-2.5.1-kickoff.json`.
 
 | Effect | 2.5.1 (engine 2.3.2) | 2.5.0 (engine 2.3.1) |
 |---|---:|---:|
@@ -46,7 +46,7 @@ The command was `node scripts/calibrate-kickoff.js . docs/end-symmetry-2.5.1-kic
 
 The direction effect went from 0.45 to -0.09, and its interval now includes zero.
 
-The interaction interval excludes zero, and we say so plainly. It is reported and not judged, as in 2.5.0. The factorial's mirrored ends go through the same `mirrorPitch` path that the replay proved exact for both kickoff arms, so the end effect is zero within each arm by construction. We read the interaction as sampling variation: it is one of four contrasts reported, so about one in 20 would be expected to exclude zero by chance. This is a reading, not a measurement. We do not claim more than that.
+The interaction interval excludes zero, and we say so plainly. It is reported and not judged, as in 2.5.0. The factorial's mirrored ends go through the same `mirrorPitch` path that the replay proved exact for both kickoff arms, so the end effect is zero within each arm by construction. The interaction also changed sign from 2.5.0, from -0.15 to 0.29. We read it as sampling variation: any single contrast has about a 1 in 20 chance of excluding zero by chance alone, and with four contrasts reported the chance that at least one does is about 1 in 5. This is a reading, not a measurement. We do not claim more than that.
 
 Mean goal difference of slot 1, 560 matches each: slot 1 kicks off with normal ends 0.16; slot 1 kicks off with mirrored ends -0.04; slot 2 kicks off with normal ends -0.13; slot 2 kicks off with mirrored ends 0.24.
 
@@ -98,7 +98,14 @@ To check that the tests can fail, 27 deliberate breaks were put into the engine 
 
 ## What is not covered
 
-- Slot effects. The two slots are still processed in a fixed order. The effect was 0.06 (-0.02 to 0.14) in the design and is 0.06 (-0.05 to 0.17) in this factorial. It is reported and not changed.
+- Slot effects. The two slots are still processed in a fixed order, and four rules keyed on the slot remain:
+  - movement order alternates by iteration parity, starting with the first slot;
+  - an exact closest-player tie goes to the first slot on odd iterations;
+  - `checkOffside` handles the first slot first;
+  - `switchSide` resets fitness for the second slot's starters only.
+
+  Their sum is bounded by the factorial's slot effect, 0.06 (-0.05 to 0.17).
+  The slot effect was 0.06 (-0.02 to 0.14) in the design and is 0.06 (-0.05 to 0.17) in this factorial. It is reported and not changed.
 - Other pitch lengths. The proof is for the 600 pitch.
 - Left-right (x) symmetry.
 
