@@ -1,6 +1,6 @@
 {
   "name": "lfa",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Football league simulator with substitutions and customizable jerseys (configure league name, teams, and awards in data/config.json)",
   "main": "simulate.js",
   "scripts": {

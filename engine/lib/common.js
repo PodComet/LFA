@@ -65,7 +65,7 @@ function getBallTrajectory(thisPOS, newPOS, power, type, pitchHeight) {
     const x = thisPOS[0] + dx * t
     const y = thisPOS[1] + dy * t
     const z = 4 * maxHeight * t * (1 - t)
-    trajectory.push([round(x, 0), round(y, 0), round(z, 0)])
+    trajectory.push([round(x, 0), roundY(y), round(z, 0)])
   }
   return trajectory
 }
@@ -121,14 +121,14 @@ function getRandomTopPenaltyPosition(matchDetails) {
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   let boundaryX = [(pitchWidth / 2.5) + 6, (pitchWidth - (pitchWidth / 2.5) - 6)]
   let boundaryY = [0, (pitchHeight / 20) + 4]
-  return [getRandomNumber(boundaryX[0], boundaryX[1]), getRandomNumber(boundaryY[0], boundaryY[1])]
+  return [getRandomNumber(boundaryX[0], boundaryX[1]), module.exports.getRandomNumberY(boundaryY[0], boundaryY[1])]
 }
 
 function getRandomBottomPenaltyPosition(matchDetails) {
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   let boundaryX = [(pitchWidth / 2.5) + 6, (pitchWidth - (pitchWidth / 2.5) - 6)]
   let boundaryY = [pitchHeight - (pitchHeight / 20) - 4, pitchHeight]
-  return [getRandomNumber(boundaryX[0], boundaryX[1]), getRandomNumber(boundaryY[0], boundaryY[1])]
+  return [getRandomNumber(boundaryX[0], boundaryX[1]), module.exports.getRandomNumberY(boundaryY[0], boundaryY[1])]
 }
 
 function removeBallFromAllPlayers(matchDetails) {

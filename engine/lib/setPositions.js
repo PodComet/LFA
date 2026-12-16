@@ -135,7 +135,7 @@ function setLeftKickOffTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = kickOffTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, kickOffTeam)
@@ -159,7 +159,7 @@ function setRightKickOffTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = kickOffTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, kickOffTeam)
@@ -183,7 +183,7 @@ function setLeftSecondTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = secondTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, secondTeam)
@@ -207,7 +207,7 @@ function setRightSecondTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = secondTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, secondTeam)
@@ -235,31 +235,35 @@ function ballThrowInPosition(matchDetails, attack) {
 }
 
 function attackLeftThrowInPlayerPosition(pitchHeight, attack, place) {
+  const k = (attack.players[0].originPOS[1] > pitchHeight / 2) ? 1 : -1
   attack.players[4].currentPOS = [15, place]
-  attack.players[3].currentPOS = [10, common.upToMax(place + 10, pitchHeight)]
-  attack.players[5].currentPOS = [10, common.upToMin(place - 10, 0)]
+  attack.players[3].currentPOS = [10, Math.min(pitchHeight, Math.max(0, place + 10 * k))]
+  attack.players[5].currentPOS = [10, Math.min(pitchHeight, Math.max(0, place - 10 * k))]
   attack.players[3].hasBall = true
 }
 
 function defenceLeftThrowInPlayerPosition(pitchHeight, defence, place) {
+  const k = (defence.players[0].originPOS[1] > pitchHeight / 2) ? -1 : 1
   defence.players[3].currentPOS = [20, place]
-  defence.players[4].currentPOS = [30, common.upToMax(place + 5, pitchHeight)]
-  defence.players[5].currentPOS = [25, common.upToMin(place - 15, 0)]
+  defence.players[4].currentPOS = [30, Math.min(pitchHeight, Math.max(0, place + 5 * k))]
+  defence.players[5].currentPOS = [25, Math.min(pitchHeight, Math.max(0, place - 15 * k))]
 }
 
 function attackRightThrowInPlayerPosition(pitchSize, attack, place) {
   const [pitchWidth, pitchHeight] = pitchSize
+  const k = (attack.players[0].originPOS[1] > pitchHeight / 2) ? 1 : -1
   attack.players[4].currentPOS = [pitchWidth - 15, place]
-  attack.players[3].currentPOS = [pitchWidth - 10, common.upToMax(place + 10, pitchHeight)]
-  attack.players[5].currentPOS = [pitchWidth - 10, common.upToMin(place - 10, 0)]
+  attack.players[3].currentPOS = [pitchWidth - 10, Math.min(pitchHeight, Math.max(0, place + 10 * k))]
+  attack.players[5].currentPOS = [pitchWidth - 10, Math.min(pitchHeight, Math.max(0, place - 10 * k))]
   attack.players[3].hasBall = true
 }
 
 function defenceRightThrowInPlayerPosition(pitchSize, defence, place) {
   const [pitchWidth, pitchHeight] = pitchSize
+  const k = (defence.players[0].originPOS[1] > pitchHeight / 2) ? -1 : 1
   defence.players[3].currentPOS = [pitchWidth - 20, place]
-  defence.players[4].currentPOS = [pitchWidth - 30, common.upToMax(place + 5, pitchHeight)]
-  defence.players[5].currentPOS = [pitchWidth - 25, common.upToMin(place - 15, 0)]
+  defence.players[4].currentPOS = [pitchWidth - 30, Math.min(pitchHeight, Math.max(0, place + 5 * k))]
+  defence.players[5].currentPOS = [pitchWidth - 25, Math.min(pitchHeight, Math.max(0, place - 15 * k))]
 }
 
 function setBottomGoalKick(matchDetails) {

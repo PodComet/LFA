@@ -113,7 +113,7 @@ function getBottomKickedPosition(direction, position, power) {
 function newKickedPosition(pos, lowX, highX, lowY, highY) {
   let newPosition = [0, 0]
   newPosition[0] = pos[0] + common.getRandomNumber(lowX, highX)
-  newPosition[1] = pos[1] + common.getRandomNumber(lowY, highY)
+  newPosition[1] = pos[1] + common.getRandomNumberY(lowY, highY)
   return newPosition
 }
 
@@ -143,12 +143,8 @@ function shotMade(matchDetails, team, player) {
     matchDetails.iterationLog.push(`Volley Shot by: ${player.name}`)
     shotPower *= 0.9
   }
-  let shotReachGoal
-  if (player.originPOS[1] > pitchHeight / 2) {
-    shotReachGoal = !(((PlyPos[1] - shotPower) > 0))
-  } else {
-    shotReachGoal = !(((PlyPos[1] + shotPower) < pitchHeight))
-  }
+  const toGoalLine = (player.originPOS[1] > pitchHeight / 2) ? PlyPos[1] : pitchHeight - PlyPos[1]
+  let shotReachGoal = !((toGoalLine - shotPower) > 0)
   let shootingRoll = common.getRandomNumber(0, 40)
   if (isVolley) shootingRoll += 5
   if (isHeader) shootingRoll += 3
@@ -269,7 +265,7 @@ function throughBall(matchDetails, team, player) {
     return d <= maxDist
   })
   const positionY = matchDetails.ball.position[1]
-  let attackingThird = aTop ? positionY < pitchHeight * 0.33 : positionY > pitchHeight * 0.66
+  let attackingThird = aTop ? positionY < pitchHeight * 0.33 : positionY > pitchHeight - pitchHeight * 0.33
   if (candidates.length === 0) {
     if (attackingThird && common.getRandomNumber(0, 100) < 50) return ballKicked(matchDetails, team, player)
     return ballPassed(matchDetails, team, player)
@@ -284,7 +280,7 @@ function throughBall(matchDetails, team, player) {
   const spread = maxDist * 0.20 * accuracyFactor
   finalTarget = [
     common.round(finalTarget[0] + common.getRandomNumber(-spread, spread), 0),
-    common.round(finalTarget[1] + common.getRandomNumber(-spread, spread), 0)
+    common.roundY(finalTarget[1] + common.getRandomNumberY(-spread, spread))
   ]
   matchDetails.ball.lastTouch.bodyPart = setAttackBodyPart([0, 0, 0], 100)
   return calcBallMovementOverTime(matchDetails, power, finalTarget, player, 'through')
@@ -500,10 +496,10 @@ function setDeflectBodyPart(thisPOS, calcHeight) {
 function setDeflectionDirectionPos(direction, defPosition, newPower) {
   let tempPosition = [0, 0, 0]
   if (direction === `east` || direction === `northeast` || direction === `southeast`) {
-    if (direction === `east`) tempPosition[1] = common.getRandomNumber(defPosition[1] - 3, defPosition[1] + 3)
+    if (direction === `east`) tempPosition[1] = defPosition[1] + common.getRandomNumberY(-3, 3)
     tempPosition[0] = defPosition[0] - (newPower / 2)
   } else if (direction === `west` || direction === `northwest` || direction === `southwest`) {
-    if (direction === `west`) tempPosition[1] = common.getRandomNumber(defPosition[1] - 3, defPosition[1] + 3)
+    if (direction === `west`) tempPosition[1] = defPosition[1] + common.getRandomNumberY(-3, 3)
     tempPosition[0] = defPosition[0] + (newPower / 2)
   }
   if (direction === `north` || direction === `northeast` || direction === `northwest`) {
@@ -515,7 +511,7 @@ function setDeflectionDirectionPos(direction, defPosition, newPower) {
   }
   if (direction === `wait`) {
     tempPosition[0] = defPosition[0] + common.getRandomNumber(-newPower / 2, newPower / 2)
-    tempPosition[1] = defPosition[1] + common.getRandomNumber(-newPower / 2, newPower / 2)
+    tempPosition[1] = defPosition[1] + common.getRandomNumberY(-newPower / 2, newPower / 2)
   }
   return tempPosition
 }
@@ -611,8 +607,8 @@ function ballPassed(matchDetails, team, player) {
   const spread = maxDist * 0.15 * accuracyFactor
 
   const targetX = targetPlayer.position[0] + common.getRandomNumber(-spread, spread)
-  const targetY = targetPlayer.position[1] + common.getRandomNumber(-spread, spread)
-  const finalTarget = [common.round(targetX, 0), common.round(targetY, 0)]
+  const targetY = targetPlayer.position[1] + common.getRandomNumberY(-spread, spread)
+  const finalTarget = [common.round(targetX, 0), common.roundY(targetY)]
   const calcHeight = parseInt(player.height, 10) + parseInt((player.skill.jumping || 0), 10)
   const bodyPart = setAttackBodyPart(matchDetails.ball.position, calcHeight)
   matchDetails.ball.lastTouch.bodyPart = bodyPart
@@ -680,7 +676,7 @@ function ballCrossed(matchDetails, team, player) {
   const aTop = player.originPOS[1] > (pitchHeight / 2)
   let lowerPitch = pitchHeight * 0.2
   let upperPitch = pitchHeight * 0.8
-  let targetY = aTop ? common.getRandomNumber(0, lowerPitch) : common.getRandomNumber(upperPitch, pitchHeight)
+  let targetY = aTop ? common.getRandomNumberY(0, lowerPitch) : common.getRandomNumberY(upperPitch, pitchHeight)
   let targetX
   if (player.currentPOS[0] < (pitchWidth / 2)) targetX = common.getRandomNumber(pitchWidth * 0.4, pitchWidth * 0.9)
   else targetX = common.getRandomNumber(pitchWidth * 0.1, pitchWidth * 0.6)
@@ -701,7 +697,7 @@ function ballCrossed(matchDetails, team, player) {
   const spread = maxDistance * 0.25 * accuracyFactor
   finalTarget = [
     common.round(finalTarget[0] + common.getRandomNumber(-spread, spread), 0),
-    common.round(finalTarget[1] + common.getRandomNumber(-spread, spread), 0)
+    common.roundY(finalTarget[1] + common.getRandomNumberY(-spread, spread))
   ]
   const bodyPart = setAttackBodyPart([0, 0, 0], 100)
   matchDetails.ball.lastTouch.bodyPart = bodyPart

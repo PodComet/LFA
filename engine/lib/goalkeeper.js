@@ -26,7 +26,7 @@ function trySave(match,keeper,team,from,to){
   const t=length?clamp(((x-from[0])*dx+(y-from[1])*dy)/length,0,1):0;
   const point=[from[0]+t*dx,from[1]+t*dy,(Number(from[2])||0)+t*((Number(to[2])||0)-(Number(from[2])||0))];
   const reachX=6+skill(keeper,'agility')*0.08,reachY=3+skill(keeper,'agility')*0.025;
-  const distanceRatio=Math.hypot((point[0]-x)/reachX,(point[1]-y)/reachY);
+  const distanceRatio=Math.hypot((point[0]-x)/reachX,((from[1]-y)+t*dy)/reachY);
   const reachHeight=(Number(keeper.height)||180)/10+skill(keeper,'jumping')/20;
   if(distanceRatio>1 || point[2]>reachHeight || point[2]<0)return false;
   ball.saveAttempts ||= [];
@@ -44,16 +44,19 @@ function trySave(match,keeper,team,from,to){
 function movement(match,keeper){
   const [width,height,goalWidth]=match.pitchSize,ball=match.ball;
   const top=keeper.originPOS[1]<height/2,depth=height/20+5;
-  const targetY=top?Math.min(depth-2,8+Math.max(0,ball.position[1])*0.025):height-Math.min(depth-2,8+Math.max(0,height-ball.position[1])*0.025);
+  const own=v=>top?v:height-v,grid=v=>Math.round(v*1048576)/1048576;
+  const ballD=own(ball.position[1]),curD=own(keeper.currentPOS[1]);
+  const targetD=Math.min(depth-2,8+Math.max(0,ballD)*0.025);
   let targetX=width/2+(ball.position[0]-width/2)*0.35;
   const last=ball.ballOverIterations?.at(-1);
   if(isGoalThreat(match,keeper)&&last){
-    const dy=last[1]-ball.position[1],t=dy?(targetY-ball.position[1])/dy:-1;
+    const dD=own(last[1])-ballD,t=dD?(targetD-ballD)/dD:-1;
     if(t>=0&&t<=1)targetX=ball.position[0]+t*(last[0]-ball.position[0]);
   }
   targetX=clamp(targetX,width/2-goalWidth/2+2,width/2+goalWidth/2-2);
   const step=1+skill(keeper,'agility')/100;
   if(keeper.fitness>20)keeper.fitness=common.round(keeper.fitness-0.003,6);
-  return [clamp(targetX-keeper.currentPOS[0],-step,step),clamp(targetY-keeper.currentPOS[1],-step,step)];
+  const moveD=grid(curD+clamp(targetD-curD,-step,step))-curD;
+  return [clamp(targetX-keeper.currentPOS[0],-step,step),top?moveD:-moveD];
 }
 module.exports={saveChance,trySave,movement,isGoalThreat};

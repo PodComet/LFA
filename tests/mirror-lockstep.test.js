@@ -126,9 +126,10 @@ test('an error inside a world surfaces and every hook is put back', async () => 
   assert.deepEqual(hooks(), saved);
 });
 
-test('on engine 2.3.1 a mirrored pair reports its first difference as one line', async () => {
+test('on engine 2.3.2 a mirrored pair holds for 600 steps', async () => {
   const r = await lockstep(97000, { league, pitch, maxSteps: 600 });
-  assert.match(r.difference, /^seed 97000: step \d+, .+$/); // 2.3.1 diverges within its first steps
+  assert.equal(r.difference, null);
+  assert.equal(r.steps, 600);
 });
 
 test('the same call twice gives the same answer', async () => {
@@ -154,21 +155,6 @@ test('reflectedDifference reflects y, turns the direction, skips half and the lo
     reflectedDifference({ intentPOS: [1, 100] }, { intentPOS: [1, 500 + 1e-8] }, 600),
     /^intentPOS\[1\]: 100 against 99\.99/
   );
-});
-
-test('adapterPair on engine 2.3.1 reports a difference as one line and puts its hooks back', async () => {
-  const saved = hooks();
-  const input = {
-    home: equalSquad(league, 'A'),
-    away: equalSquad(league, 'B'),
-    pitch,
-    seed: 99500,
-    homeFirst: true,
-    neutral: true,
-  };
-  const r = await adapterPair(input);
-  assert.match(r.difference, /^seed 99500: step \d+, .+$/);
-  assert.deepEqual(hooks(), saved);
 });
 
 // A stand-in engine, symmetric in play: nobody moves and the kick-off slot scores every step, so the pair runs
