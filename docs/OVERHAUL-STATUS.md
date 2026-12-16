@@ -34,7 +34,7 @@ Players now receive their team identifier, and substitutes inherit it. Dribbling
 ## Deliberate limits and further work
 
 - Supporting player statistics and grades are still estimated; only engine goals/assists and spatial observations are presented as engine-derived. The spatial display does not claim calibrated expected goals.
-- The historical engine has asymmetric tactical routines. Random kickoff orientation avoids permanently assigning one direction to the home team; a larger mirrored-roster calibration should measure and reduce remaining directional and role biases.
+- The historical engine has asymmetric tactical routines. Random kickoff orientation avoids permanently assigning one direction to the home team; a larger mirrored-roster calibration should measure and reduce remaining directional and role biases. (Note, 2026-12-16: the end-of-pitch rules were made symmetric in 2.5.1; slot order is not changed. See `docs/END-SYMMETRY-2.5.1.md`.)
 - Physics remains bounded by an iteration limit and a worker timeout; a failure produces a clearly marked quick-model result.
 - Heavy media operations share the server's mutation queue. Other writes can wait while photos or videos render. Reads remain available. A persistent background job queue with cancellation is the next reliability improvement.
 - Automatic photos remain disabled. The canonical portrait approach improves continuity but does not guarantee exact hair, number or kit colours in every generated scene. SVG and replay graphics remain the deterministic representations.

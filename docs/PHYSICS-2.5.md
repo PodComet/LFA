@@ -27,6 +27,8 @@ All three judged intervals are precise: each half-width is at most 0.25. The slo
 
 The known bias is the end of the pitch. A side attacking down does better than the same side attacking up: the first slot's goal difference is 0.45 goals higher with normal ends than with mirrored ends (0.22 to 0.67). A derived reading, secondary to that measured figure: the contrast compares two configurations in which the same end advantage changes sides, so it counts one club's advantage twice. The club attacking down therefore gains about half of 0.45, or 0.22 goals of goal difference a match, and half the interval runs from 0.11 to 0.33. This reading assumes the end is worth the same to either slot, which this design cannot separate; it is also an average over both kickoff arms (the interaction interval includes zero but does not rule out a difference). The same halving puts the opening kickoff at -0.10 goals for the side that kicks off (-0.22 to 0.01), an interval that includes zero.
 
+(Note, 2026-12-16: version 2.5.1 removed the rules behind this end effect. On engine 2.3.2 the direction effect is -0.09 (-0.31 to 0.13). See `docs/END-SYMMETRY-2.5.1.md`.)
+
 The four configurations gave these mean goal differences for slot 1, over 560 matches each: first kickoff with normal ends 0.05 (244 wins, 85 draws, 231 losses); first kickoff with mirrored ends -0.24 (231, 65, 264); second kickoff with normal ends 0.41 (275, 81, 204); second kickoff with mirrored ends -0.19 (230, 75, 255). The first is the configuration the default web path plays: no `openingKickoff` and no mirrored pitch. Its per-match interval, computed from the rows of the result file, is -0.17 to 0.28.
 
 ## The 2.3 figure, read again
