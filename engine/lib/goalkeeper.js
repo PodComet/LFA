@@ -32,7 +32,7 @@ function trySave(match,keeper,team,from,to){
   ball.saveAttempts ||= [];
   if(ball.saveAttempts.includes(keeper.playerID))return false;
   ball.saveAttempts.push(keeper.playerID);
-  if(Math.random()>=saveChance(keeper,Number(ball.power)||0,distanceRatio,point[2]/reachHeight))return false;
+  if(!common.chance(saveChance(keeper,Number(ball.power)||0,distanceRatio,point[2]/reachHeight)))return false;
   common.removeBallFromAllPlayers(match);
   require('./setPositions').setGoalieHasBall(match,keeper);
   keeper.stats.saves=(keeper.stats.saves||0)+1;

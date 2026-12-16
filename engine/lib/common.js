@@ -10,6 +10,25 @@ function round(value, decimals) {
   return Number(`${Math.round(`${value}e${decimals}`)}e-${decimals}`)
 }
 
+// Rounds a y coordinate alike from both ends: noise under 1e-6 is dropped and exact halves go to the even
+// integer, so roundY(H - y) === H - roundY(y) on a pitch of even length H. The + 0 turns -0 into 0.
+function roundY(value) {
+  const snapped = Math.round(value * 1e6) / 1e6
+  const rounded = Math.round(snapped)
+  return (rounded - snapped === 0.5 && rounded % 2 !== 0 ? rounded - 1 : rounded) + 0
+}
+
+// A draw along the pitch length, on whole-number bounds: both ends then draw from the same number of
+// values, and the draw counted from the other bound (max - k for min + k) is its mirror image.
+function getRandomNumberY(min, max) {
+  return getRandomNumber(roundY(min), roundY(max))
+}
+
+// A probability roll, kept in one place so a test can compare the odds of every roll.
+function chance(p) {
+  return Math.random() < p
+}
+
 function isBetween(num, low, high) {
   return num > low && num < high
 }
@@ -152,6 +171,9 @@ function distance(pos1, pos2) {
 
 module.exports = {
   getRandomNumber,
+  roundY,
+  getRandomNumberY,
+  chance,
   round,
   isInjured,
   matchInjury,
