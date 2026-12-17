@@ -27,6 +27,8 @@ The replay plays a match and its mirror from the same seed and compares them ste
 | Adapter, playoff | 40 from 102460 | 40 of 40 | 1,596,234 |
 | Adapter, playoff overtime | 1 (seed 99505) | 1 of 1 | 69,970 |
 
+14 of the 360 raw-engine matches (1 real, 13 varied) reached the 150,000-step cap without a finish; they held for every step played, so their finishes are not covered.
+
 In the adapter run the matches covered a clock-stop in 1, an extended match in 8, and a second-slot kickoff in 8; none reached overtime. The playoff run covered a clock-stop in 2 and an extended match in 4, and also none reached overtime. The plan forbids seeds past 102499, so the overtime case comes from the design-exploration block. A search of playoff matches with real squads over seeds 99500 to 99999 found six that reached overtime (99505, 99552, 99587, 99602, 99623, 99942). All six held when mirrored. Seed 99505 is the one replayed in the last row: it held for 69,970 steps, 6 to 5, with overtime covered.
 
 The runs took 3,572 s on three processes, and the playoff rerun 523 s.
@@ -46,7 +48,7 @@ The command was `node scripts/calibrate-kickoff.js . docs/end-symmetry-2.5.1-kic
 
 The direction effect went from 0.45 to -0.09, and its interval now includes zero.
 
-The interaction interval excludes zero, and we say so plainly. It is reported and not judged, as in 2.5.0. The factorial's mirrored ends go through the same `mirrorPitch` path that the replay proved exact for both kickoff arms, so the end effect is zero within each arm by construction. The interaction also changed sign from 2.5.0, from -0.15 to 0.29. We read it as sampling variation: any single contrast has about a 1 in 20 chance of excluding zero by chance alone, and with four contrasts reported the chance that at least one does is about 1 in 5. This is a reading, not a measurement. We do not claim more than that.
+The interaction interval excludes zero, and we say so plainly. It is reported and not judged, as in 2.5.0. The factorial's mirrored ends go through the same `mirrorPitch` path that the replay proved exact for both kickoff arms, so the expected end effect is zero within each arm. The measured per-arm differences (+0.20 and -0.37) are sampling variation. The interaction also changed sign from 2.5.0, from -0.15 to 0.29. We read it as sampling variation: any single contrast has about a 1 in 20 chance of excluding zero by chance alone, and with four contrasts reported the chance that at least one does is about 1 in 5. This is a reading, not a measurement. We do not claim more than that.
 
 Mean goal difference of slot 1, 560 matches each: slot 1 kicks off with normal ends 0.16; slot 1 kicks off with mirrored ends -0.04; slot 2 kicks off with normal ends -0.13; slot 2 kicks off with mirrored ends 0.24.
 
