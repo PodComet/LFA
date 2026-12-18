@@ -1,0 +1,373 @@
+{
+  "engineVersion": "2.3.2",
+  "seeds": [
+    95000,
+    95001,
+    95002
+  ],
+  "cases": [
+    {
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 28617,
+      "goalEvents": {
+        "home": [
+          {
+            "scorer": "A Player 4",
+            "scorerId": "A-4",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 3024,
+            "overtime": false,
+            "score": [
+              1,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 3",
+            "scorerId": "A-3",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 3956,
+            "overtime": false,
+            "score": [
+              2,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 3",
+            "scorerId": "A-3",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 5990,
+            "overtime": false,
+            "score": [
+              3,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 14978,
+            "overtime": false,
+            "score": [
+              4,
+              1
+            ]
+          },
+          {
+            "scorer": "A Player 4",
+            "scorerId": "A-4",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 28617,
+            "overtime": false,
+            "score": [
+              5,
+              2
+            ]
+          }
+        ],
+        "away": [
+          {
+            "scorer": "B Player 4",
+            "scorerId": "B-4",
+            "assister": null,
+            "team": "B",
+            "teamId": "calibration-B",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 6397,
+            "overtime": false,
+            "score": [
+              3,
+              1
+            ]
+          },
+          {
+            "scorer": "B Player 6",
+            "scorerId": "B-6",
+            "assister": null,
+            "team": "B",
+            "teamId": "calibration-B",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 17591,
+            "overtime": false,
+            "score": [
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      "tracesDigest": "8fbf998572a4266f361558f00659c2119e8b83bc323215fd8ced3b55b67dd9a5"
+    },
+    {
+      "score": [
+        5,
+        2
+      ],
+      "iterations": 16537,
+      "goalEvents": {
+        "home": [
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 2232,
+            "overtime": false,
+            "score": [
+              1,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 3749,
+            "overtime": false,
+            "score": [
+              2,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": "A Player 4",
+            "assisterId": "A-4",
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 7979,
+            "overtime": false,
+            "score": [
+              3,
+              0
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 15120,
+            "overtime": false,
+            "score": [
+              4,
+              2
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 16537,
+            "overtime": false,
+            "score": [
+              5,
+              2
+            ]
+          }
+        ],
+        "away": [
+          {
+            "scorer": "B Player 3",
+            "scorerId": "B-3",
+            "assister": null,
+            "team": "B",
+            "teamId": "calibration-B",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 12436,
+            "overtime": false,
+            "score": [
+              3,
+              1
+            ]
+          },
+          {
+            "scorer": "B Player 3",
+            "scorerId": "B-3",
+            "assister": null,
+            "team": "B",
+            "teamId": "calibration-B",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 13492,
+            "overtime": false,
+            "score": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "tracesDigest": "2f9bdc1b9f9dc7858850c6708aeab4ef87b2c2742a2ca6af6ef57fa56abbba43"
+    },
+    {
+      "score": [
+        5,
+        1
+      ],
+      "iterations": 41950,
+      "goalEvents": {
+        "home": [
+          {
+            "scorer": "A Player 4",
+            "scorerId": "A-4",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 22408,
+            "overtime": false,
+            "score": [
+              1,
+              1
+            ]
+          },
+          {
+            "scorer": "A Player 6",
+            "scorerId": "A-6",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 29727,
+            "overtime": false,
+            "score": [
+              2,
+              1
+            ]
+          },
+          {
+            "scorer": "A Player 9",
+            "scorerId": "A-9",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 36796,
+            "overtime": false,
+            "score": [
+              3,
+              1
+            ]
+          },
+          {
+            "scorer": "A Player 9",
+            "scorerId": "A-9",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 39123,
+            "overtime": false,
+            "score": [
+              4,
+              1
+            ]
+          },
+          {
+            "scorer": "A Player 9",
+            "scorerId": "A-9",
+            "assister": null,
+            "team": "A",
+            "teamId": "calibration-A",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 41950,
+            "overtime": false,
+            "score": [
+              5,
+              1
+            ]
+          }
+        ],
+        "away": [
+          {
+            "scorer": "B Player 4",
+            "scorerId": "B-4",
+            "assister": null,
+            "team": "B",
+            "teamId": "calibration-B",
+            "og": false,
+            "penalty": false,
+            "missed": false,
+            "iteration": 2836,
+            "overtime": false,
+            "score": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "tracesDigest": "dd35c8ca85d75467fb500e9172af7343ef498d3ea6a4250aa6c98703f8ca380a"
+    }
+  ]
+}

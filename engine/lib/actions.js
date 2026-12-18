@@ -40,8 +40,8 @@ function topTeamPlayerHasBall(matchDetails, player, team, opposition) {
     if (oppositionNearPlayer(playerInformation, 10, 10)) return [30, 20, 20, 10, 0, 0, 0, 20, 0, 0, 0]
     return [70, 10, 10, 0, 0, 0, 0, 10, 0, 0, 0]
   } else if (common.isBetween(currentPOS[1], (pitchHeight / 3), (pitchHeight - (pitchHeight / 3)))) {
-    if (oppositionNearPlayer(playerInformation, 10, 10)) return [0, 20, 30, 20, 0, 0, 20, 0, 0, 0, 10]
-    else if (skill.shooting > 85) return [10, 10, 30, 0, 0, 0, 50, 0, 0, 0, 0]
+    if (oppositionNearPlayer(playerInformation, 10, 10)) return [0, 20, 30, 20, 0, 0, 0, 20, 0, 0, 10]
+    else if (skill.shooting > 85) return [10, 10, 30, 0, 0, 0, 0, 50, 0, 0, 0]
     else if (position === 'LM' || position === 'CM' || position === 'RM') return [0, 10, 10, 10, 0, 0, 0, 30, 40, 0, 0]
     else if (position === 'ST') return [0, 0, 0, 0, 0, 0, 0, 50, 50, 0, 0]
     return [0, 0, 10, 0, 0, 0, 0, 60, 20, 0, 10]
@@ -88,69 +88,24 @@ function topTeamPlayerHasBallInBottomPenaltyBox(matchDetails, player, team, oppo
   return [70, 0, 20, 0, 0, 0, 0, 10, 0, 0, 0]
 }
 
-function bottomTeamPlayerHasBall(matchDetails, player, team, opposition) {
-  let playerInformation = setPositions.closestPlayerToPosition(player, opposition, player.currentPOS)
-  const [pitchWidth, pitchHeight] = matchDetails.pitchSize
-  let {
-    position, currentPOS, skill
-  } = player
-  if (position === 'GK' && oppositionNearPlayer(playerInformation, 10, 25)) return [0, 0, 10, 0, 0, 0, 0, 10, 0, 40, 40]
-  else if (position === 'GK') return [0, 0, 50, 0, 0, 0, 0, 10, 0, 20, 20]
-  else if (onTopCornerBoundary(currentPOS, pitchWidth)) return [0, 0, 20, 80, 0, 0, 0, 0, 0, 0, 0]
-  else if (checkPositionInTopPenaltyBox(currentPOS, pitchWidth, pitchHeight)) {
-    return bottomTeamPlayerHasBallInTopPenaltyBox(matchDetails, player, team, opposition)
-  } else if (common.isBetween(currentPOS[1], (pitchHeight / 6) - 5, pitchHeight / 3)) {
-    if (oppositionNearPlayer(playerInformation, 10, 10)) return [30, 20, 20, 10, 0, 0, 0, 20, 0, 0, 0]
-    return [70, 10, 10, 0, 0, 0, 0, 10, 0, 0, 0]
-  } else if (common.isBetween(currentPOS[1], (pitchHeight / 3), (2 * (pitchHeight / 3)))) {
-    return bottomTeamPlayerHasBallInMiddle(playerInformation, position, skill)
-  } else if (oppositionNearPlayer(playerInformation, 10, 10)) return [0, 0, 0, 0, 0, 0, 0, 10, 0, 70, 20]
-  else if (position === 'LM' || position === 'CM' || position === 'RM') return [0, 0, 30, 0, 0, 0, 0, 30, 40, 0, 0]
-  else if (position === 'ST') return [0, 0, 0, 0, 0, 0, 0, 50, 50, 0, 0]
-  return [0, 0, 30, 0, 0, 0, 0, 50, 0, 10, 10]
+// Use the same decision table from either end of the pitch.
+function reflectedAttack(match,player,team,opposition,handler) {
+  const height=match.pitchSize[1];
+  const reflect=p=>({...p,currentPOS:[p.currentPOS[0],height-p.currentPOS[1]],originPOS:[p.originPOS[0],height-p.originPOS[1]]});
+  return handler(match,reflect(player),{...team,players:team.players.map(reflect)},{...opposition,players:opposition.players.map(reflect)});
 }
-
-function bottomTeamPlayerHasBallInMiddle(playerInformation, position, skill) {
-  if (oppositionNearPlayer(playerInformation, 10, 10)) return [0, 20, 30, 20, 0, 0, 0, 20, 0, 0, 10]
-  else if (skill.shooting > 85) return [10, 10, 30, 0, 0, 0, 0, 50, 0, 0, 0]
-  else if (position === 'LM' || position === 'CM' || position === 'RM') return [0, 10, 10, 10, 0, 0, 0, 30, 40, 0, 0]
-  else if (position === 'ST') return [0, 0, 0, 0, 0, 0, 0, 50, 50, 0, 0]
-  return [0, 0, 10, 0, 0, 0, 0, 60, 20, 0, 10]
+function bottomTeamPlayerHasBall(matchDetails,player,team,opposition) {
+  return reflectedAttack(matchDetails,player,team,opposition,topTeamPlayerHasBall);
 }
-
-function bottomTeamPlayerHasBallInTopPenaltyBox(matchDetails, player, team, opposition) {
-  let playerInformation = setPositions.closestPlayerToPosition(player, opposition, player.currentPOS)
-  let ownPlayerInformation = setPositions.closestPlayerToPosition(player, team, player.currentPOS)
-  let tmateProximity = [Math.abs(ownPlayerInformation.proxPOS[0]), Math.abs(ownPlayerInformation.proxPOS[1])]
-  let closePlayerPosition = playerInformation.thePlayer.currentPOS
-  const [pitchWidth, pitchHeight] = matchDetails.pitchSize
-  let {
-    currentPOS, skill
-  } = player
-  if (checkPositionInTopPenaltyBoxClose(currentPOS, pitchWidth, pitchHeight)) {
-    if (oppositionNearPlayer(playerInformation, 20, 20)) {
-      if (checkOppositionAhead(closePlayerPosition, currentPOS)) {
-        if (checkTeamMateSpaceClose(tmateProximity, -10, 10, -10, 10)) return [20, 0, 70, 0, 0, 0, 0, 10, 0, 0, 0]
-        else if (common.isBetween(currentPOS[1], 0, (skill.shooting / 2))) return [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-        else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [70, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0]
-        return [20, 0, 0, 0, 0, 0, 0, 40, 20, 0, 0]
-      } else if (checkTeamMateSpaceClose(tmateProximity, -10, 10, -4, 10)) {
-        if (common.isBetween(currentPOS[1], 0, (skill.shooting / 2))) return [90, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
-        else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [50, 0, 20, 0, 0, 0, 0, 30, 0, 0, 0]
-        return [20, 0, 30, 0, 0, 0, 0, 30, 20, 0, 0]
-      } else if (common.isBetween(currentPOS[1], 0, (skill.shooting / 2))) return [90, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
-      else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [70, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0]
-      return [20, 0, 0, 0, 0, 0, 0, 50, 30, 0, 0]
-    } else if (checkTeamMateSpaceClose(tmateProximity, -10, 10, -4, 10)) {
-      if (common.isBetween(currentPOS[1], 0, (skill.shooting / 2))) return [90, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
-      else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [50, 0, 20, 0, 0, 0, 0, 30, 0, 0, 0]
-      return [20, 0, 30, 0, 0, 0, 0, 30, 20, 0, 0]
-    } else if (common.isBetween(currentPOS[1], 0, (skill.shooting / 2))) return [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [60, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0]
-    return [30, 0, 0, 0, 0, 0, 0, 40, 30, 0, 0]
-  } else if (common.isBetween(currentPOS[1], 0, skill.shooting)) return [50, 0, 20, 0, 0, 0, 0, 30, 0, 0, 0]
-  else if (checkOppositionAhead(closePlayerPosition, currentPOS)) return [20, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0]
-  return [50, 0, 20, 20, 0, 0, 0, 10, 0, 0, 0]
+function bottomTeamPlayerHasBallInTopPenaltyBox(matchDetails,player,team,opposition) {
+  return reflectedAttack(matchDetails,player,team,opposition,topTeamPlayerHasBallInBottomPenaltyBox);
+}
+function bottomTeamPlayerHasBallInMiddle(playerInformation,position,skill) {
+  if (oppositionNearPlayer(playerInformation,10,10)) return [0,20,30,20,0,0,0,20,0,0,10];
+  if (skill.shooting>85) return [10,10,30,0,0,0,0,50,0,0,0];
+  if (['LM','CM','RM'].includes(position)) return [0,10,10,10,0,0,0,30,40,0,0];
+  if (position==='ST') return [0,0,0,0,0,0,0,50,50,0,0];
+  return [0,0,10,0,0,0,0,60,20,0,10];
 }
 
 function oppositionNearPlayer(oppositionPlayer, spaceX, spaceY) {
@@ -226,36 +181,37 @@ function noBallNotGK2CloseBall(matchDetails, currentPOS, originPOS, pitchWidth, 
 function noBallNotGK2CloseBallBottomTeam(matchDetails, currentPOS, pitchWidth, pitchHeight) {
   if (checkPositionInBottomPenaltyBox(currentPOS, pitchWidth, pitchHeight)) {
     if (matchDetails.ball.withPlayer === false) return [0, 0, 0, 0, 0, 0, 0, 20, 80, 0, 0]
-    return [0, 0, 0, 0, 50, 0, 10, 20, 20, 0, 0]
+    return [0, 0, 0, 0, 40, 0, 20, 10, 30, 0, 0]
   }
   if (matchDetails.ball.withPlayer === false) return [0, 0, 0, 0, 0, 0, 0, 20, 80, 0, 0]
   return [0, 0, 0, 0, 70, 10, 20, 0, 0, 0, 0]
 }
 
 function checkPositionInBottomPenaltyBox(position, pitchWidth, pitchHeight) {
-  let yPos = common.isBetween(position[0], (pitchWidth / 3) - 5, pitchWidth - (pitchWidth / 3) + 5)
-  let xPos = common.isBetween(position[1], pitchHeight - (pitchHeight / 12) + 5, pitchHeight)
+  // Small 6v6 penalty box matching common.js
+  let yPos = common.isBetween(position[0], (pitchWidth / 2.5) + 5, pitchWidth - (pitchWidth / 2.5) - 5)
+  let xPos = common.isBetween(position[1], pitchHeight - (pitchHeight / 20) - 5, pitchHeight)
   if (yPos && xPos) return true
   return false
 }
 
 function checkPositionInBottomPenaltyBoxClose(position, pitchWidth, pitchHeight) {
-  let yPos = common.isBetween(position[0], (pitchWidth / 2.5) - 5, pitchWidth - (pitchWidth / 2.5) + 5)
-  let xPos = common.isBetween(position[1], (pitchHeight - (pitchHeight / 20) + 5), pitchHeight)
+  let yPos = common.isBetween(position[0], (pitchWidth / 2.2) - 5, pitchWidth - (pitchWidth / 2.2) + 5)
+  let xPos = common.isBetween(position[1], (pitchHeight - (pitchHeight / 30) + 3), pitchHeight)
   if (yPos && xPos) return true
   return false
 }
 
 function checkPositionInTopPenaltyBox(position, pitchWidth, pitchHeight) {
-  let xPos = common.isBetween(position[0], (pitchWidth / 3) - 5, pitchWidth - (pitchWidth / 3) + 5)
-  let yPos = common.isBetween(position[1], 0, (pitchHeight / 12) - 5)
+  let xPos = common.isBetween(position[0], (pitchWidth / 2.5) + 5, pitchWidth - (pitchWidth / 2.5) - 5)
+  let yPos = common.isBetween(position[1], 0, (pitchHeight / 20) + 5)
   if (yPos && xPos) return true
   return false
 }
 
 function checkPositionInTopPenaltyBoxClose(position, pitchWidth, pitchHeight) {
-  let xPos = common.isBetween(position[0], (pitchWidth / 2.5) - 5, pitchWidth - (pitchWidth / 2.5) + 5)
-  let yPos = common.isBetween(position[1], 0, (pitchHeight / 20) - 5)
+  let xPos = common.isBetween(position[0], (pitchWidth / 2.2) - 5, pitchWidth - (pitchWidth / 2.2) + 5)
+  let yPos = common.isBetween(position[1], 0, (pitchHeight / 30) - 3)
   if (yPos && xPos) return true
   return false
 }
@@ -337,14 +293,14 @@ function resolveTackle(player, team, opposition, matchDetails) {
     return thisPlayer.playerID === matchDetails.ball.Player
   })
   let thatPlayer
-  if (index) thatPlayer = opposition.players[index]
+  if (index >= 0) thatPlayer = opposition.players[index]
   else return false
   player.stats.tackles.total++
-  if (wasFoul(10, 18)) {
+  if (wasFoul(20, 18)) {
     setFoul(matchDetails, team, player, thatPlayer)
     return true
   }
-  if (calcTackleScore(player.skill.tackling, 5) > calcRetentionScore(thatPlayer.skill.tackling, 5)) {
+  if (calcTackleScore(player.skill, 5) > calcRetentionScore(thatPlayer.skill, 5)) {
     setSuccessTackle(matchDetails, team, opposition, player, thatPlayer, tackleDetails)
     return false
   }
@@ -363,14 +319,14 @@ function resolveSlide(player, team, opposition, matchDetails) {
     return thisPlayer.playerID === matchDetails.ball.Player
   })
   let thatPlayer
-  if (index) thatPlayer = opposition.players[index]
+  if (index >= 0) thatPlayer = opposition.players[index]
   else return false
   player.stats.tackles.total++
-  if (wasFoul(11, 20)) {
+  if (wasFoul(22, 20)) {
     setFoul(matchDetails, team, player, thatPlayer)
     return true
   }
-  if (calcTackleScore(player.skill.tackling, 5) > calcRetentionScore(thatPlayer.skill.tackling, 5)) {
+  if (calcTackleScore(player.skill, 5) > calcRetentionScore(thatPlayer.skill, 5)) {
     setSuccessTackle(matchDetails, team, opposition, player, thatPlayer, tackleDetails)
     return false
   }
@@ -402,6 +358,7 @@ function calcRetentionScore(skill, diff) {
 }
 
 function setPostTackleBall(matchDetails, team, opposition, player) {
+  common.removeBallFromAllPlayers(matchDetails)
   player.hasBall = true
   matchDetails.ball.lastTouch.playerName = player.name
   matchDetails.ball.lastTouch.playerID = player.playerID
@@ -431,15 +388,8 @@ function setPostTacklePosition(matchDetails, winningPlyr, losePlayer, increment)
   }
 }
 
-function setInjury(matchDetails, thatPlayer, player, tackledInjury, tacklerInjury) {
-  if (common.isInjured(tackledInjury)) {
-    thatPlayer.injured = true
-    matchDetails.iterationLog.push(`Player Injured - ${thatPlayer.name}`)
-  }
-  if (common.isInjured(tacklerInjury)) {
-    player.injured = true
-    matchDetails.iterationLog.push(`Player Injured - ${player.name}`)
-  }
+function setInjury() {
+  // Injuries disabled for LFA 6v6 first-to-5 format
 }
 
 function setFoul(matchDetails, team, player, thatPlayer) {

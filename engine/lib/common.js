@@ -10,6 +10,25 @@ function round(value, decimals) {
   return Number(`${Math.round(`${value}e${decimals}`)}e-${decimals}`)
 }
 
+// Rounds a y coordinate alike from both ends: noise under 1e-6 is dropped and exact halves go to the even
+// integer, so roundY(H - y) === H - roundY(y) on a pitch of even length H. The + 0 turns -0 into 0.
+function roundY(value) {
+  const snapped = Math.round(value * 1e6) / 1e6
+  const rounded = Math.round(snapped)
+  return (rounded - snapped === 0.5 && rounded % 2 !== 0 ? rounded - 1 : rounded) + 0
+}
+
+// A draw along the pitch length, on whole-number bounds: both ends then draw from the same number of
+// values, and the draw counted from the other bound (max - k for min + k) is its mirror image.
+function getRandomNumberY(min, max) {
+  return getRandomNumber(roundY(min), roundY(max))
+}
+
+// A probability roll, kept in one place so a test can compare the odds of every roll.
+function chance(p) {
+  return Math.random() < p
+}
+
 function isBetween(num, low, high) {
   return num > low && num < high
 }
@@ -46,7 +65,7 @@ function getBallTrajectory(thisPOS, newPOS, power, type, pitchHeight) {
     const x = thisPOS[0] + dx * t
     const y = thisPOS[1] + dy * t
     const z = 4 * maxHeight * t * (1 - t)
-    trajectory.push([round(x, 0), round(y, 0), round(z, 0)])
+    trajectory.push([round(x, 0), roundY(y), round(z, 0)])
   }
   return trajectory
 }
@@ -83,32 +102,33 @@ function readFile(filePath) {
 
 function inTopPenalty(matchDetails, item) {
   const [matchWidth, matchHeight] = matchDetails.pitchSize
-  let ballInPenalyBoxX = isBetween(item[0], (matchWidth / 3) + 5, matchWidth - (matchWidth / 3) - 5)
-  let ballInTopPenalyBoxY = isBetween(item[1], -1, (matchHeight / 12) + 7)
+  // Small 6v6 penalty box: ~80 wide, ~30 deep
+  let ballInPenalyBoxX = isBetween(item[0], (matchWidth / 2.5) + 5, matchWidth - (matchWidth / 2.5) - 5)
+  let ballInTopPenalyBoxY = isBetween(item[1], -1, (matchHeight / 20) + 5)
   if (ballInPenalyBoxX && ballInTopPenalyBoxY) return true
   return false
 }
 
 function inBottomPenalty(matchDetails, item) {
   const [matchWidth, matchHeight] = matchDetails.pitchSize
-  let ballInPenalyBoxX = isBetween(item[0], (matchWidth / 3) + 5, matchWidth - (matchWidth / 3) - 5)
-  let ballInBottomPenalyBoxY = isBetween(item[1], matchHeight - (matchHeight / 12) - 7, matchHeight + 1)
+  let ballInPenalyBoxX = isBetween(item[0], (matchWidth / 2.5) + 5, matchWidth - (matchWidth / 2.5) - 5)
+  let ballInBottomPenalyBoxY = isBetween(item[1], matchHeight - (matchHeight / 20) - 5, matchHeight + 1)
   if (ballInPenalyBoxX && ballInBottomPenalyBoxY) return true
   return false
 }
 
 function getRandomTopPenaltyPosition(matchDetails) {
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
-  let boundaryX = [(pitchWidth / 3) + 6, (pitchWidth - (pitchWidth / 3) - 6)]
-  let boundaryY = [0, (pitchHeight / 12) + 6]
-  return [getRandomNumber(boundaryX[0], boundaryX[1]), getRandomNumber(boundaryY[0], boundaryY[1])]
+  let boundaryX = [(pitchWidth / 2.5) + 6, (pitchWidth - (pitchWidth / 2.5) - 6)]
+  let boundaryY = [0, (pitchHeight / 20) + 4]
+  return [getRandomNumber(boundaryX[0], boundaryX[1]), module.exports.getRandomNumberY(boundaryY[0], boundaryY[1])]
 }
 
 function getRandomBottomPenaltyPosition(matchDetails) {
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
-  let boundaryX = [(pitchWidth / 3) + 6, (pitchWidth - (pitchWidth / 3) - 6)]
-  let boundaryY = [pitchHeight - (pitchHeight / 12) + 6, pitchHeight]
-  return [getRandomNumber(boundaryX[0], boundaryX[1]), getRandomNumber(boundaryY[0], boundaryY[1])]
+  let boundaryX = [(pitchWidth / 2.5) + 6, (pitchWidth - (pitchWidth / 2.5) - 6)]
+  let boundaryY = [pitchHeight - (pitchHeight / 20) - 4, pitchHeight]
+  return [getRandomNumber(boundaryX[0], boundaryX[1]), module.exports.getRandomNumberY(boundaryY[0], boundaryY[1])]
 }
 
 function removeBallFromAllPlayers(matchDetails) {
@@ -131,13 +151,8 @@ function isInjured(x) {
   return getRandomNumber(0, x) == 23
 }
 
-function matchInjury(matchDetails, team) {
-  const player = team.players[getRandomNumber(0, team.players.length - 1)]
-
-  if (isInjured(40000)) {
-    player.injured = true
-    matchDetails.iterationLog.push(`Player Injured - ${player.name}`)
-  }
+function matchInjury() {
+  // Injuries disabled for LFA 6v6 first-to-5 format
 }
 
 function isEven(n) {
@@ -156,6 +171,9 @@ function distance(pos1, pos2) {
 
 module.exports = {
   getRandomNumber,
+  roundY,
+  getRandomNumberY,
+  chance,
   round,
   isInjured,
   matchInjury,

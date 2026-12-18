@@ -1,6 +1,7 @@
 const common = require(`../lib/common`)
 const setPositions = require(`../lib/setPositions`)
 const actions = require(`../lib/actions`)
+const goalkeeper = require('./goalkeeper')
 
 function moveBall(matchDetails) {
   const { ball } = matchDetails
@@ -18,12 +19,12 @@ function moveBall(matchDetails) {
   if (matchDetails.endIteration === true) return matchDetails
   // ball.ballOverIterations.shift()
 
-  const safeEndPos = [Number(endPos[0] || currentPos[0]), Number(endPos[1] || currentPos[1]), Number(endPos[2] || 0)]
+  const safeEndPos = [Number(endPos[0] ?? currentPos[0]), Number(endPos[1] ?? currentPos[1]), Number(endPos[2] ?? 0)]
   ball.position = safeEndPos
   matchDetails.iterationLog.push(`ball still moving from previous kick: ${safeEndPos}`)
   // checkGoalScored(matchDetails)
   let lastTeam = matchDetails.ball.lastTouch.teamID
-  matchDetails = setPositions.keepInBoundaries(matchDetails, lastTeam.name, safeEndPos)
+  matchDetails = setPositions.keepInBoundaries(matchDetails, lastTeam, safeEndPos)
   return matchDetails
 }
 
@@ -75,7 +76,8 @@ function ballKicked(matchDetails, team, player) {
   const isVolley = ['stomach', 'back', 'chest', 'shoulder'].includes(bodyPart)
   if (isHeader) {
     matchDetails.iterationLog.push(`Header made by: ${player.name}`)
-    power *= 0.7
+    let headSkill = parseInt(player.skill.head_game || 50, 10)
+    power *= (0.5 + (headSkill / 200))
   } else if (isVolley) {
     matchDetails.iterationLog.push(`Volley kick made by: ${player.name}`)
     power *= 0.9
@@ -91,7 +93,7 @@ function ballKicked(matchDetails, team, player) {
 }
 
 function getTopKickedPosition(direction, position, power) {
-  if (direction === `wait`) return newKickedPosition(position, 0, (power / 2), 0, (power / 2))
+  if (direction === `wait`) return newKickedPosition(position, 0, (power / 2), -(power / 2), 0)
   else if (direction === `north`) return newKickedPosition(position, -20, 20, -power, -(power / 2))
   else if (direction === `east`) return newKickedPosition(position, (power / 2), power, -20, 20)
   else if (direction === `west`) return newKickedPosition(position, -power, -(power / 2), -20, 20)
@@ -111,12 +113,12 @@ function getBottomKickedPosition(direction, position, power) {
 function newKickedPosition(pos, lowX, highX, lowY, highY) {
   let newPosition = [0, 0]
   newPosition[0] = pos[0] + common.getRandomNumber(lowX, highX)
-  newPosition[1] = pos[1] + common.getRandomNumber(lowY, highY)
+  newPosition[1] = pos[1] + common.getRandomNumberY(lowY, highY)
   return newPosition
 }
 
 function shotMade(matchDetails, team, player) {
-  const [pitchWidth, pitchHeight] = matchDetails.pitchSize
+  const [pitchWidth, pitchHeight, goalWidth] = matchDetails.pitchSize
   matchDetails.iterationLog.push(`Shot Made by: ${player.name}`)
   matchDetails.ball.lastTouch.playerName = player.name
   matchDetails.ball.lastTouch.playerID = player.playerID
@@ -125,10 +127,7 @@ function shotMade(matchDetails, team, player) {
   let shotPosition = [0, 0]
   let shotPower = common.calculatePower(player.skill.strength, pitchHeight)
   let PlyPos = player.currentPOS
-  let thisTeamStats
-  if (common.isEven(matchDetails.half)) thisTeamStats = matchDetails.kickOffTeamStatistics
-  else if (common.isOdd(matchDetails.half)) thisTeamStats = matchDetails.secondTeamStatistics
-  else throw new Error(`You cannot supply 0 as a half`)
+  const thisTeamStats = team.teamID === matchDetails.kickOffTeam.teamID ? matchDetails.kickOffTeamStatistics : matchDetails.secondTeamStatistics
   thisTeamStats.shots.total++
   player.stats.shots.total++
   const calcHeight = parseInt(player.height, 10) + parseInt((player.skill.jumping || 0), 10)
@@ -138,24 +137,27 @@ function shotMade(matchDetails, team, player) {
   const isVolley = ['stomach', 'back', 'chest', 'shoulder'].includes(bodyPart)
   if (isHeader) {
     matchDetails.iterationLog.push(`Header Shot by: ${player.name}`)
-    shotPower *= 0.7
+    let headSkill = parseInt(player.skill.head_game || 50, 10)
+    shotPower *= (0.5 + (headSkill / 200))
   } else if (isVolley) {
     matchDetails.iterationLog.push(`Volley Shot by: ${player.name}`)
     shotPower *= 0.9
   }
-  let shotReachGoal
-  if (player.originPOS[1] > pitchHeight / 2) {
-    shotReachGoal = !(((PlyPos[1] - shotPower) > 0))
-  } else {
-    shotReachGoal = !(((PlyPos[1] + shotPower) < pitchHeight))
-  }
+  const toGoalLine = (player.originPOS[1] > pitchHeight / 2) ? PlyPos[1] : pitchHeight - PlyPos[1]
+  let shotReachGoal = !((toGoalLine - shotPower) > 0)
   let shootingRoll = common.getRandomNumber(0, 40)
   if (isVolley) shootingRoll += 5
   if (isHeader) shootingRoll += 3
-  if (shotReachGoal && player.skill.shooting > shootingRoll) {
+  let effectiveShootingSkill = matchDetails.ball.restart === 'freeKick' ? Number(player.skill.set_piece_taking || player.skill.shooting) : player.skill.shooting
+  delete matchDetails.ball.restart
+  player.action = 'none'
+  if (isHeader) {
+    effectiveShootingSkill = parseInt(player.skill.head_game || player.skill.shooting, 10)
+  }
+  if (shotReachGoal && effectiveShootingSkill > shootingRoll) {
     thisTeamStats.shots.on++
     player.stats.shots.on++
-    shotPosition[0] = common.getRandomNumber((pitchWidth / 2) - 50, (pitchWidth / 2) + 50)
+    shotPosition[0] = common.getRandomNumber((pitchWidth - goalWidth) / 2 + 1, (pitchWidth + goalWidth) / 2 - 1)
     matchDetails.iterationLog.push(`Shot On Target at X Position ${shotPosition[0]}`)
     if (player.originPOS[1] > pitchHeight / 2) shotPosition[1] = -1
     else shotPosition[1] = pitchHeight + 1
@@ -163,8 +165,8 @@ function shotMade(matchDetails, team, player) {
     thisTeamStats.shots.off++
     player.stats.shots.off++
     let left = (common.getRandomNumber(0, 10) > 5)
-    let leftPos = common.getRandomNumber(0, (pitchWidth / 2) - 55)
-    let rightPOS = common.getRandomNumber((pitchWidth / 2) + 55, pitchWidth)
+    let leftPos = common.getRandomNumber(0, (pitchWidth - goalWidth) / 2 - 5)
+    let rightPOS = common.getRandomNumber((pitchWidth + goalWidth) / 2 + 5, pitchWidth)
     shotPosition[0] = (left) ? leftPos : rightPOS
     matchDetails.iterationLog.push(`Shot Off Target at X Position ${shotPosition[0]}`)
     if (player.originPOS[1] > pitchHeight / 2) shotPosition[1] = PlyPos[1] - shotPower
@@ -177,7 +179,7 @@ function shotMade(matchDetails, team, player) {
 }
 
 function penaltyTaken(matchDetails, team, player) {
-  const [pitchWidth, pitchHeight] = matchDetails.pitchSize
+  const [pitchWidth, pitchHeight, goalWidth] = matchDetails.pitchSize
   player.action = `none`
   matchDetails.iterationLog.push(`Penalty Taken by: ${player.name}`)
   matchDetails.ball.lastTouch.playerName = player.name
@@ -190,29 +192,26 @@ function penaltyTaken(matchDetails, team, player) {
   let shotPosition = [0, 0]
   let shotPower = common.calculatePower(player.skill.strength, pitchHeight)
   let PlyPos = player.currentPOS
-  let thisTeamStats
-  if (common.isEven(matchDetails.half)) thisTeamStats = matchDetails.kickOffTeamStatistics
-  else if (common.isOdd(matchDetails.half)) thisTeamStats = matchDetails.secondTeamStatistics
-  else throw new Error(`You cannot supply 0 as a half`)
+  const thisTeamStats = team.teamID === matchDetails.kickOffTeam.teamID ? matchDetails.kickOffTeamStatistics : matchDetails.secondTeamStatistics
   thisTeamStats.shots.total++
   player.stats.shots.total++
   if (player.skill.penalty_taking > common.getRandomNumber(0, 100)) {
     thisTeamStats.shots.on++
     player.stats.shots.on++
-    shotPosition[0] = common.getRandomNumber((pitchWidth / 2) - 50, (pitchWidth / 2) + 50)
+    shotPosition[0] = common.getRandomNumber((pitchWidth - goalWidth) / 2 + 1, (pitchWidth + goalWidth) / 2 - 1)
     matchDetails.iterationLog.push(`Shot On Target at X Position ${shotPosition[0]}`)
   } else {
     thisTeamStats.shots.off++
     player.stats.shots.off++
     let left = (common.getRandomNumber(0, 10) > 5)
-    let leftPos = common.getRandomNumber(0, (pitchWidth / 2) - 55)
-    let rightPOS = common.getRandomNumber((pitchWidth / 2) + 55, pitchWidth)
+    let leftPos = common.getRandomNumber(0, (pitchWidth - goalWidth) / 2 - 5)
+    let rightPOS = common.getRandomNumber((pitchWidth + goalWidth) / 2 + 5, pitchWidth)
     shotPosition[0] = (left) ? leftPos : rightPOS
     matchDetails.iterationLog.push(`Shot Off Target at X Position ${shotPosition[0]}`)
   }
   if (player.originPOS[1] > pitchHeight / 2) shotPosition[1] = PlyPos[1] - shotPower
   else shotPosition[1] = PlyPos[1] + shotPower
-  let endPos = calcBallMovementOverTime(matchDetails, player.skill.strength, shotPosition, player, 'shot')
+  let endPos = calcBallMovementOverTime(matchDetails, shotPower, shotPosition, player, 'shot')
   if (matchDetails.endIteration == true) return endPos
   checkGoalScored(matchDetails)
   return endPos
@@ -223,37 +222,14 @@ function checkGoalScored(matchDetails) {
     ball, half, kickOffTeam, secondTeam
   } = matchDetails
   const [pitchWidth, pitchHeight, goalWidth] = matchDetails.pitchSize
-  const ballZ = ball.position[2] || 0
   const centreGoal = pitchWidth / 2
   const goalEdge = goalWidth / 2
   const goalX = common.isBetween(ball.position[0], centreGoal - goalEdge, centreGoal + goalEdge)
-  let KOGoalie = kickOffTeam.players[0]
-  let STGoalie = secondTeam.players[0]
-  let ballProx = 8
-  let [ballX, ballY] = ball.position
-  let nearKOGoalieX = common.isBetween(ballX, KOGoalie.currentPOS[0] - ballProx, KOGoalie.currentPOS[0] + ballProx)
-  let nearKOGoalieY = common.isBetween(ballY, KOGoalie.currentPOS[1] - ballProx, KOGoalie.currentPOS[1] + ballProx)
-  let nearSTGoalieX = common.isBetween(ballX, STGoalie.currentPOS[0] - ballProx, STGoalie.currentPOS[0] + ballProx)
-  let nearSTGoalieY = common.isBetween(ballY, STGoalie.currentPOS[1] - ballProx, STGoalie.currentPOS[1] + ballProx)
-  let KOrHeight = KOGoalie.height + KOGoalie.skill.jumping
-  let STrHeight = STGoalie.height + STGoalie.skill.jumping
-  let KTGSaving = KOGoalie.skill.saving
-  let STGSaving = STGoalie.skill.saving
-  if (nearKOGoalieX && nearKOGoalieY && ballZ < KOrHeight && KTGSaving > common.getRandomNumber(0, 100)) {
-    matchDetails = setPositions.setGoalieHasBall(matchDetails, KOGoalie)
-    if (common.inTopPenalty(matchDetails, ball.position) || common.inBottomPenalty(matchDetails, ball.position)) {
-      matchDetails.iterationLog.push(`ball saved by ${KOGoalie.name} possesion to ${kickOffTeam.name}`)
-      KOGoalie.stats.saves++
-    }
-    matchDetails.endIteration = true
-  } else if (nearSTGoalieX && nearSTGoalieY && ballZ < STrHeight && STGSaving > common.getRandomNumber(0, 100)) {
-    matchDetails = setPositions.setGoalieHasBall(matchDetails, STGoalie)
-    if (common.inTopPenalty(matchDetails, ball.position) || common.inBottomPenalty(matchDetails, ball.position)) {
-      matchDetails.iterationLog.push(`ball saved by ${STGoalie.name} possesion to ${secondTeam.name}`)
-      STGoalie.stats.saves++
-    }
-    matchDetails.endIteration = true
-  } else if (goalX) {
+  for(const team of [kickOffTeam,secondTeam]) {
+    const keeper=team.players.find(p=>p.position==='GK');
+    if(keeper && goalkeeper.trySave(matchDetails,keeper,team,ball.position,ball.position))return;
+  }
+  if (goalX) {
     if (ball.position[1] < 1) {
       if (half == 0) throw new Error('cannot set half as 0')
       else if (common.isOdd(half)) matchDetails = setPositions.setSecondTeamGoalScored(matchDetails)
@@ -279,7 +255,8 @@ function throughBall(matchDetails, team, player) {
   const power = common.calculatePower(player.skill.strength, pitchHeight)
   const maxDist = power
   const aTop = player.originPOS[1] > (pitchHeight / 2)
-  let teammates = getPlayersInDistance(team, player, pitchSize)
+  let opposition = (matchDetails.kickOffTeam.teamID === team.teamID) ? matchDetails.secondTeam : matchDetails.kickOffTeam
+  let teammates = getPlayersInDistance(team, player, pitchSize, opposition)
   if (!teammates || teammates.length === 0) return matchDetails
   let candidates = teammates.filter(p => {
     const forward = aTop ? ballPos[1] - p.position[1] : p.position[1] - ballPos[1]
@@ -288,7 +265,7 @@ function throughBall(matchDetails, team, player) {
     return d <= maxDist
   })
   const positionY = matchDetails.ball.position[1]
-  let attackingThird = aTop ? positionY < pitchHeight * 0.33 : positionY > pitchHeight * 0.66
+  let attackingThird = aTop ? positionY < pitchHeight * 0.33 : positionY > pitchHeight - pitchHeight * 0.33
   if (candidates.length === 0) {
     if (attackingThird && common.getRandomNumber(0, 100) < 50) return ballKicked(matchDetails, team, player)
     return ballPassed(matchDetails, team, player)
@@ -303,7 +280,7 @@ function throughBall(matchDetails, team, player) {
   const spread = maxDist * 0.20 * accuracyFactor
   finalTarget = [
     common.round(finalTarget[0] + common.getRandomNumber(-spread, spread), 0),
-    common.round(finalTarget[1] + common.getRandomNumber(-spread, spread), 0)
+    common.roundY(finalTarget[1] + common.getRandomNumberY(-spread, spread))
   ]
   matchDetails.ball.lastTouch.bodyPart = setAttackBodyPart([0, 0, 0], 100)
   return calcBallMovementOverTime(matchDetails, power, finalTarget, player, 'through')
@@ -320,7 +297,7 @@ function tballScoreOption(p, attackingTop, ballPos, maxDistance) {
 }
 
 
-function getPlayersInDistance(team, player, pitchSize) {
+function getPlayersInDistance(team, player, pitchSize, opposition) {
   const [pitchWidth, pitchHeight] = pitchSize
   let playersInDistance = []
   for (const teamPlayer of team.players) {
@@ -330,11 +307,28 @@ function getPlayersInDistance(team, player, pitchSize) {
       if (onPitchX && onPitchY) {
         let playerToPlayerX = player.currentPOS[0] - teamPlayer.currentPOS[0]
         let playerToPlayerY = player.currentPOS[1] - teamPlayer.currentPOS[1]
-        let proximityToBall = Math.abs(playerToPlayerX + playerToPlayerY)
+        let proximityToBall = Math.hypot(playerToPlayerX, playerToPlayerY)
+        let isMarked = false
+        if (opposition) {
+          for (const opp of opposition.players) {
+            if (opp.currentPOS[0] === 'NP') continue
+            let markingSkill = parseInt(opp.skill.marking || 30, 10)
+            let markRadius = 10 + (markingSkill / 5)
+            let dx = Math.abs(teamPlayer.currentPOS[0] - opp.currentPOS[0])
+            let dy = Math.abs(teamPlayer.currentPOS[1] - opp.currentPOS[1])
+            if (dx < markRadius && dy < markRadius) {
+              if (common.getRandomNumber(0, 100) < markingSkill) {
+                isMarked = true
+                break
+              }
+            }
+          }
+        }
         playersInDistance.push({
           'position': teamPlayer.currentPOS,
           'proximity': proximityToBall,
-          'name': teamPlayer.name
+          'name': teamPlayer.name,
+          'isMarked': isMarked
         })
       }
     }
@@ -355,13 +349,19 @@ function resolveBallMovement(player, matchDetails) {
   matchDetails.ball.ballOverIterations.shift()
   matchDetails.ball.lastTouch.iterations++
   const checkPos = [common.round(nextPos[0], 0), common.round(nextPos[1], 0), nextPos[2] || 0]
+  // Check both keepers on the swept flight segment, before choosing an outfield contact.
+  for (const team of [kickOffTeam,secondTeam]) {
+    const keeper=team.players.find(p=>p.position==='GK');
+    if(keeper && goalkeeper.trySave(matchDetails,keeper,team,ballPos,nextPos)) return matchDetails.ball.position;
+  }
   const playerInfo1 = setPositions.closestPlayerToPosition(player, kickOffTeam, checkPos)
   const playerInfo2 = setPositions.closestPlayerToPosition(player, secondTeam, checkPos)
-  const isTeam1Closer = playerInfo1.proxToBall <= playerInfo2.proxToBall
+  const isTeam1Closer = playerInfo1.proxToBall < playerInfo2.proxToBall || (playerInfo1.proxToBall === playerInfo2.proxToBall && (matchDetails.iteration || 0) % 2 === 1)
   const thisPlayer = isTeam1Closer ? playerInfo1.thePlayer : playerInfo2.thePlayer
   const thisTeam = isTeam1Closer ? kickOffTeam : secondTeam
 
   if (thisPlayer) thisPlayerIsInProximity(matchDetails, thisPlayer, ballPos, nextPos, ballPow, thisTeam)
+  if(matchDetails.ball.withPlayer || matchDetails.ball.ballOverIterations !== ballPath) return matchDetails.ball.position;
   matchDetails.ball.position = nextPos
   return [common.round(nextPos[0], 2), common.round(nextPos[1], 2), common.round(nextPos[2] || 0, 2)]
 }
@@ -372,6 +372,7 @@ function thisPlayerIsInProximity(matchDetails, thisPlayer, thisPOS, thisPos, pow
   if (lastTouchPlayer && ballRecentlyKicked) return thisPOS
   let checkPos = [common.round(thisPos[0], 0), common.round(thisPos[1], 0), common.round(thisPos[2], 0)]
   let isGoalie = (thisPlayer.position === 'GK')
+  if(isGoalie && goalkeeper.isGoalThreat(matchDetails,thisPlayer)) { goalkeeper.trySave(matchDetails,thisPlayer,thisTeam,thisPOS,thisPos); return matchDetails.ball.position; }
   let jumpHeight = 10
   //is this player close to the ball on x, y or z axis
   const xPosProx = common.isBetween(thisPlayer.currentPOS[0], thisPos[0] - 3, thisPos[0] + 3)
@@ -389,10 +390,10 @@ function thisPlayerIsInProximity(matchDetails, thisPlayer, thisPOS, thisPos, pow
       let saving = thisPlayer.skill.saving || ''
       if (saving && saving > common.getRandomNumber(0, power)) {
         setBallMovementMatchDetails(matchDetails, thisPlayer, thisPos, thisTeam)
-        matchDetails.iterationLog.push(`Ball saved`)
+        matchDetails.iterationLog.push(`Ball collected by ${thisPlayer.name}`)
         thisPlayer.hasBall = true
         matchDetails.ball.lastTouch.deflection = false
-        thisPlayer.stats.saves++
+        // Collecting a pass or loose ball is not a shot save.
         matchDetails.ball.position[2] = 0
         matchDetails.endIteration = true
         return thisPos
@@ -401,7 +402,7 @@ function thisPlayerIsInProximity(matchDetails, thisPlayer, thisPOS, thisPos, pow
   } else if (xPosProx && yPosProx && zPosProx) {
     if (matchDetails.ball.lastTouch.playerID !== thisPlayer.playerID) {
       let deflectPos = thisPlayer.currentPOS
-      let newPOS = resolveDeflection(power, thisPOS, deflectPos, thisPlayer, thisTeam.name, calcHeight, matchDetails)
+      let newPOS = resolveDeflection(power, thisPOS, deflectPos, thisPlayer, thisTeam, calcHeight, matchDetails)
       return [common.round(newPOS[0], 2), common.round(newPOS[1], 2)]
     }
   }
@@ -411,14 +412,15 @@ function resolveDeflection(power, thisPOS, defPosition, defPlayer, defTeam, calc
   let xMovement = (thisPOS[0] - defPosition[0]) ** 2
   let yMovement = (thisPOS[1] - defPosition[1]) ** 2
   let movementDistance = Math.sqrt(xMovement + yMovement)
-  let newPower = Math.max(0, power - movementDistance)
+  // A passive rebound loses energy; adjacent players must not bounce it forever.
+  let newPower = Math.max(0, power - movementDistance) * 0.55
   let tempPosition = [0, 0, 0]
   let { direction } = matchDetails.ball
   if (newPower < 75) {
-    if (checkForHandball(thisPOS, defPlayer, calcHeight)) {
+    if (checkForHandball(thisPOS, calcHeight)) {
       matchDetails.iterationLog.push(`Handball by ${defPlayer.name}`)
-      if (defTeam.name == matchDetails.kickOffTeam.name) setPositions.setSetpieceKickOffTeam(matchDetails)
-      else setPositions.setSetpieceSecondTeam(matchDetails)
+      if (defTeam.name == matchDetails.kickOffTeam.name) setPositions.setSetpieceSecondTeam(matchDetails)
+      else setPositions.setSetpieceKickOffTeam(matchDetails)
       return defPosition
     }
     if (checkIfBallControlled(defPlayer)) {
@@ -431,18 +433,26 @@ function resolveDeflection(power, thisPOS, defPosition, defPlayer, defTeam, calc
   matchDetails.ball.lastTouch.bodyPart = bodyPart
   matchDetails.ball.lastTouch.deflection = true
   matchDetails.iterationLog.push(`ball deflected by ${defPlayer.name} ${bodyPart}`)
+  if (bodyPart === 'head') {
+    let headSkill = parseInt(defPlayer.skill.head_game || 50, 10)
+    newPower = newPower * (0.5 + headSkill / 200)
+  }
   defPlayer.hasBall = false
   matchDetails.ball.Player = ''
   matchDetails.ball.withPlayer = false
   matchDetails.ball.withTeam = ''
   tempPosition = setDeflectionDirectionPos(direction, defPosition, newPower)
-  let lastTeam = matchDetails.ball.lastTouch.teamID
-  matchDetails = setPositions.keepInBoundaries(matchDetails, lastTeam.name, tempPosition)
-  let intended = matchDetails.ballIntended
-  let lastPOS = (intended) ? intended.map(x => x) : matchDetails.ball.position.map(x => x)
-  delete matchDetails.ballIntended
+  // A rebound has a flight; never teleport it across a goal line.
+  common.removeBallFromAllPlayers(matchDetails)
+  const ball = matchDetails.ball
+  ball.lastTouch = { playerID: defPlayer.playerID, playerName: defPlayer.name, teamID: defTeam.teamID, iterations: 0, deflection: true, bodyPart }
+  ball.position = [defPosition[0], defPosition[1], thisPOS[2] || 0]
+  ball.power = newPower
+  ball.kickType = 'deflection'
+  ball.saveAttempts = []
+  ball.ballOverIterations = common.getBallTrajectory(ball.position, tempPosition, newPower, 'deflection', matchDetails.pitchSize[1]).slice(1)
   matchDetails.endIteration = true
-  return lastPOS
+  return ball.position
 }
 
 function setBallMovementMatchDetails(matchDetails, thisPlayer, thisPos, thisTeam) {
@@ -460,9 +470,9 @@ function setBallMovementMatchDetails(matchDetails, thisPlayer, thisPos, thisTeam
 
 function checkForHandball(thisPOS, calcHeight) {
   const ratio = thisPOS[2] / calcHeight
-  if (ratio <= 0.5) return Math.random() < 0.08
-  else if (ratio <= 0.8) return Math.random() < 0.35
-  return Math.random() < 0.18
+  if (ratio <= 0.5) return common.chance(0.08)
+  else if (ratio <= 0.8) return common.chance(0.35)
+  return common.chance(0.18)
 }
 
 function setAttackBodyPart(thisPOS, calcHeight) {
@@ -486,10 +496,10 @@ function setDeflectBodyPart(thisPOS, calcHeight) {
 function setDeflectionDirectionPos(direction, defPosition, newPower) {
   let tempPosition = [0, 0, 0]
   if (direction === `east` || direction === `northeast` || direction === `southeast`) {
-    if (direction === `east`) tempPosition[1] = common.getRandomNumber(defPosition[1] - 3, defPosition[1] + 3)
+    if (direction === `east`) tempPosition[1] = defPosition[1] + common.getRandomNumberY(-3, 3)
     tempPosition[0] = defPosition[0] - (newPower / 2)
   } else if (direction === `west` || direction === `northwest` || direction === `southwest`) {
-    if (direction === `west`) tempPosition[1] = common.getRandomNumber(defPosition[1] - 3, defPosition[1] + 3)
+    if (direction === `west`) tempPosition[1] = defPosition[1] + common.getRandomNumberY(-3, 3)
     tempPosition[0] = defPosition[0] + (newPower / 2)
   }
   if (direction === `north` || direction === `northeast` || direction === `northwest`) {
@@ -500,13 +510,14 @@ function setDeflectionDirectionPos(direction, defPosition, newPower) {
     tempPosition[1] = defPosition[1] - (newPower / 2)
   }
   if (direction === `wait`) {
-    tempPosition[0] = common.getRandomNumber(-newPower / 2, newPower / 2)
-    tempPosition[1] = common.getRandomNumber(-newPower / 2, newPower / 2)
+    tempPosition[0] = defPosition[0] + common.getRandomNumber(-newPower / 2, newPower / 2)
+    tempPosition[1] = defPosition[1] + common.getRandomNumberY(-newPower / 2, newPower / 2)
   }
   return tempPosition
 }
 
 function setDeflectionPlayerHasBall(ballHeight, matchDetails, defPlayer, defTeam) {
+  common.removeBallFromAllPlayers(matchDetails)
   matchDetails.iterationLog.push(`${defPlayer.name} has the ball`)
   defPlayer.hasBall = true
   matchDetails.ball.lastTouch.playerName = defPlayer.name
@@ -570,7 +581,8 @@ function ballPassed(matchDetails, team, player) {
   const power = common.calculatePower(player.skill.strength, pitchHeight)
   const maxDist = power
 
-  let teammates = getPlayersInDistance(team, player, pitchSize)
+  let opposition = (matchDetails.kickOffTeam.teamID === team.teamID) ? matchDetails.secondTeam : matchDetails.kickOffTeam
+  let teammates = getPlayersInDistance(team, player, pitchSize, opposition)
   if (!teammates || teammates.length === 0) return matchDetails
 
   let reachable = teammates.filter(p => {
@@ -595,8 +607,8 @@ function ballPassed(matchDetails, team, player) {
   const spread = maxDist * 0.15 * accuracyFactor
 
   const targetX = targetPlayer.position[0] + common.getRandomNumber(-spread, spread)
-  const targetY = targetPlayer.position[1] + common.getRandomNumber(-spread, spread)
-  const finalTarget = [common.round(targetX, 0), common.round(targetY, 0)]
+  const targetY = targetPlayer.position[1] + common.getRandomNumberY(-spread, spread)
+  const finalTarget = [common.round(targetX, 0), common.roundY(targetY)]
   const calcHeight = parseInt(player.height, 10) + parseInt((player.skill.jumping || 0), 10)
   const bodyPart = setAttackBodyPart(matchDetails.ball.position, calcHeight)
   matchDetails.ball.lastTouch.bodyPart = bodyPart
@@ -664,10 +676,10 @@ function ballCrossed(matchDetails, team, player) {
   const aTop = player.originPOS[1] > (pitchHeight / 2)
   let lowerPitch = pitchHeight * 0.2
   let upperPitch = pitchHeight * 0.8
-  let targetY = aTop ? common.getRandomNumber(0, lowerPitch) : common.getRandomNumber(upperPitch, pitchHeight)
+  let targetY = aTop ? common.getRandomNumberY(0, lowerPitch) : common.getRandomNumberY(upperPitch, pitchHeight)
   let targetX
   if (player.currentPOS[0] < (pitchWidth / 2)) targetX = common.getRandomNumber(pitchWidth * 0.4, pitchWidth * 0.9)
-  targetX = common.getRandomNumber(pitchWidth * 0.1, pitchWidth * 0.6)
+  else targetX = common.getRandomNumber(pitchWidth * 0.1, pitchWidth * 0.6)
 
   const intended = [targetX, targetY]
   const d = common.distance(ballPos, intended)
@@ -685,7 +697,7 @@ function ballCrossed(matchDetails, team, player) {
   const spread = maxDistance * 0.25 * accuracyFactor
   finalTarget = [
     common.round(finalTarget[0] + common.getRandomNumber(-spread, spread), 0),
-    common.round(finalTarget[1] + common.getRandomNumber(-spread, spread), 0)
+    common.roundY(finalTarget[1] + common.getRandomNumberY(-spread, spread))
   ]
   const bodyPart = setAttackBodyPart([0, 0, 0], 100)
   matchDetails.ball.lastTouch.bodyPart = bodyPart
@@ -699,6 +711,10 @@ function calcBallMovementOverTime(matchDetails, power, nextPosition, player, typ
   const pitchHeight = pitchSize[1]
   const thisPOS = matchDetails.ball.position
   const trajectory = common.getBallTrajectory(thisPOS, nextPosition, power, type, pitchHeight)
+  matchDetails.ball.power = power
+  matchDetails.ball.kickType = type
+  matchDetails.ball.saveAttempts = []
+  delete matchDetails.ball.restart
   matchDetails.ball.ballOverIterations = trajectory
   matchDetails.iterationLog.push(`creating new ball movement`)
   common.removeBallFromAllPlayers(matchDetails)

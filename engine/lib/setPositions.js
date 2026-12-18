@@ -135,7 +135,7 @@ function setLeftKickOffTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = kickOffTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, kickOffTeam)
@@ -159,7 +159,7 @@ function setRightKickOffTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = kickOffTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, kickOffTeam)
@@ -183,7 +183,7 @@ function setLeftSecondTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = secondTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, secondTeam)
@@ -207,7 +207,7 @@ function setRightSecondTeamThrowIn(matchDetails, ballIntended) {
   let [, place] = ballIntended
   const [pitchWidth, pitchHeight] = matchDetails.pitchSize
   place = ((place - 30) < 0) ? 30 : place
-  place = ((place + 10) > (pitchHeight + 1)) ? (pitchHeight - 10) : place
+  place = (place > pitchHeight - 30) ? (pitchHeight - 30) : place
   let movement = secondTeam.players[3].originPOS[1] - place
   let oppMovement = 0 - movement
   ballThrowInPosition(matchDetails, secondTeam)
@@ -235,31 +235,35 @@ function ballThrowInPosition(matchDetails, attack) {
 }
 
 function attackLeftThrowInPlayerPosition(pitchHeight, attack, place) {
+  const k = (attack.players[0].originPOS[1] > pitchHeight / 2) ? 1 : -1
   attack.players[4].currentPOS = [15, place]
-  attack.players[3].currentPOS = [10, common.upToMax(place + 10, pitchHeight)]
-  attack.players[5].currentPOS = [10, common.upToMin(place - 10, 0)]
+  attack.players[3].currentPOS = [10, Math.min(pitchHeight, Math.max(0, place + 10 * k))]
+  attack.players[5].currentPOS = [10, Math.min(pitchHeight, Math.max(0, place - 10 * k))]
   attack.players[3].hasBall = true
 }
 
 function defenceLeftThrowInPlayerPosition(pitchHeight, defence, place) {
+  const k = (defence.players[0].originPOS[1] > pitchHeight / 2) ? -1 : 1
   defence.players[3].currentPOS = [20, place]
-  defence.players[4].currentPOS = [30, common.upToMax(place + 5, pitchHeight)]
-  defence.players[5].currentPOS = [25, common.upToMin(place - 15, 0)]
+  defence.players[4].currentPOS = [30, Math.min(pitchHeight, Math.max(0, place + 5 * k))]
+  defence.players[5].currentPOS = [25, Math.min(pitchHeight, Math.max(0, place - 15 * k))]
 }
 
 function attackRightThrowInPlayerPosition(pitchSize, attack, place) {
   const [pitchWidth, pitchHeight] = pitchSize
+  const k = (attack.players[0].originPOS[1] > pitchHeight / 2) ? 1 : -1
   attack.players[4].currentPOS = [pitchWidth - 15, place]
-  attack.players[3].currentPOS = [pitchWidth - 10, common.upToMax(place + 10, pitchHeight)]
-  attack.players[5].currentPOS = [pitchWidth - 10, common.upToMin(place - 10, 0)]
+  attack.players[3].currentPOS = [pitchWidth - 10, Math.min(pitchHeight, Math.max(0, place + 10 * k))]
+  attack.players[5].currentPOS = [pitchWidth - 10, Math.min(pitchHeight, Math.max(0, place - 10 * k))]
   attack.players[3].hasBall = true
 }
 
 function defenceRightThrowInPlayerPosition(pitchSize, defence, place) {
   const [pitchWidth, pitchHeight] = pitchSize
+  const k = (defence.players[0].originPOS[1] > pitchHeight / 2) ? -1 : 1
   defence.players[3].currentPOS = [pitchWidth - 20, place]
-  defence.players[4].currentPOS = [pitchWidth - 30, common.upToMax(place + 5, pitchHeight)]
-  defence.players[5].currentPOS = [pitchWidth - 25, common.upToMin(place - 15, 0)]
+  defence.players[4].currentPOS = [pitchWidth - 30, Math.min(pitchHeight, Math.max(0, place + 5 * k))]
+  defence.players[5].currentPOS = [pitchWidth - 25, Math.min(pitchHeight, Math.max(0, place - 15 * k))]
 }
 
 function setBottomGoalKick(matchDetails) {
@@ -331,38 +335,37 @@ function closestPlayerToPosition(player, team, position) {
 function setSetpieceKickOffTeam(matchDetails) {
   const [, pitchHeight] = matchDetails.pitchSize
   let ballPosition = matchDetails.ball.position.map(x => x)
-  let attackingTowardsTop = (matchDetails.kickOffTeam.players[0].currentPOS[1] > pitchHeight / 2)
-  if (attackingTowardsTop && common.inTopPenalty(matchDetails, ballPosition)) {
+  let attackingTowardsTop = (matchDetails.kickOffTeam.players[0].originPOS[1] > pitchHeight / 2)
+  // Only 20% of box fouls become penalties (rest are free kicks at box edge)
+  let isPenalty = common.getRandomNumber(1, 5) === 1
+  if (isPenalty && attackingTowardsTop && common.inTopPenalty(matchDetails, ballPosition)) {
     matchDetails.kickOffTeamStatistics.penalties++
     matchDetails.iterationLog.push(`penalty to: ${matchDetails.kickOffTeam.name}`)
-    matchDetails.iterationLog.push(`penalty awarded, ball moved to penalty spot`)
     return setTopPenalty(matchDetails)
-  } else if (attackingTowardsTop == false && common.inBottomPenalty(matchDetails, ballPosition)) {
+  } else if (isPenalty && attackingTowardsTop == false && common.inBottomPenalty(matchDetails, ballPosition)) {
     matchDetails.kickOffTeamStatistics.penalties++
     matchDetails.iterationLog.push(`penalty to: ${matchDetails.kickOffTeam.name}`)
-    matchDetails.iterationLog.push(`penalty awarded, ball moved to penalty spot`)
     return setBottomPenalty(matchDetails)
   } else if (attackingTowardsTop) {
     matchDetails.kickOffTeamStatistics.freekicks++
     matchDetails.iterationLog.push(`freekick to: ${matchDetails.kickOffTeam.name} [${matchDetails.ball.position}]`)
-    matchDetails.iterationLog.push(`freekick awarded`)
     return setFreekicks.setBottomFreekick(matchDetails, ballPosition)
   }
   matchDetails.kickOffTeamStatistics.freekicks++
   matchDetails.iterationLog.push(`freekick to: ${matchDetails.kickOffTeam.name} [${matchDetails.ball.position}]`)
-  matchDetails.iterationLog.push(`freekick awarded`)
   return setFreekicks.setTopFreekick(matchDetails, ballPosition)
 }
 
 function setSetpieceSecondTeam(matchDetails) {
   const [, pitchHeight] = matchDetails.pitchSize
   let ballPosition = matchDetails.ball.position.map(x => x)
-  let attackingTowardsTop = (matchDetails.secondTeam.players[0].currentPOS[1] > pitchHeight / 2)
-  if (attackingTowardsTop && common.inTopPenalty(matchDetails, ballPosition)) {
+  let attackingTowardsTop = (matchDetails.secondTeam.players[0].originPOS[1] > pitchHeight / 2)
+  let isPenalty = common.getRandomNumber(1, 5) === 1
+  if (isPenalty && attackingTowardsTop && common.inTopPenalty(matchDetails, ballPosition)) {
     matchDetails.secondTeamStatistics.penalties++
     matchDetails.iterationLog.push(`penalty to: ${matchDetails.secondTeam.name}`)
     return setTopPenalty(matchDetails)
-  } else if (attackingTowardsTop == false && common.inBottomPenalty(matchDetails, ballPosition)) {
+  } else if (isPenalty && attackingTowardsTop == false && common.inBottomPenalty(matchDetails, ballPosition)) {
     matchDetails.secondTeamStatistics.penalties++
     matchDetails.iterationLog.push(`penalty to: ${matchDetails.secondTeam.name}`)
     return setBottomPenalty(matchDetails)
@@ -377,7 +380,7 @@ function setSetpieceSecondTeam(matchDetails) {
 }
 
 function selectPenaltyTaker(team) {
-  const available = team.players.filter(p => p.currentPOS[0] !== 'NP')
+  const available = team.players.filter(p => p.currentPOS[0] !== 'NP' && p.position !== 'GK')
   available.sort((a, b) => b.skill.shooting - a.skill.shooting)
   return available[0]
 }
@@ -429,7 +432,6 @@ function setPlayerPenaltyPositions(tempArray, attack, defence, shootArray) {
       if (attack.players[num].currentPOS[0] != 'NP') {
         attack.players[num].currentPOS = tempArray.map(x => x)
         attack.players[num].currentPOS[0] += teamxpos
-        if (attack.players[num].currentPOS[1] > ballY) attack.players[num].currentPOS[1] = ballY
       }
     }
     if (defence.players[num].currentPOS[0] != 'NP') {
@@ -463,14 +465,7 @@ function setKickOffTeamGoalScored(matchDetails) {
   matchDetails.iterationLog.push(`Goal Scored by - ${scorer} - (${matchDetails.kickOffTeam.name})`)
   let thisIndex = matchDetails.kickOffTeam.players.findIndex(thisPlayer => thisPlayer.name == scorer)
   if (thisIndex > -1) matchDetails.kickOffTeam.players[thisIndex].stats.goals++
-  matchDetails.ball.lastTouch.playerName = ``
-  matchDetails.ball.lastTouch.playerID = ``
-  matchDetails.ball.lastTouch.teamID = ``
-  common.removeBallFromAllPlayers(matchDetails)
-  setVariables.resetPlayerPositions(matchDetails)
   setBallSpecificGoalScoreValue(matchDetails, matchDetails.secondTeam)
-  matchDetails.secondTeam.intent = `attack`
-  matchDetails.kickOffTeam.intent = `defend`
   matchDetails.kickOffTeamStatistics.goals++
   matchDetails.endIteration = true
   return matchDetails
@@ -481,36 +476,14 @@ function setSecondTeamGoalScored(matchDetails) {
   matchDetails.iterationLog.push(`Goal Scored by - ${scorer} - (${matchDetails.secondTeam.name})`)
   let thisIndex = matchDetails.secondTeam.players.findIndex(thisPlayer => thisPlayer.name == scorer)
   if (thisIndex > -1) matchDetails.secondTeam.players[thisIndex].stats.goals++
-  matchDetails.ball.lastTouch.playerName = ''
-  matchDetails.ball.lastTouch.playerID = ``
-  matchDetails.ball.lastTouch.teamID = ``
-  common.removeBallFromAllPlayers(matchDetails)
-  setVariables.resetPlayerPositions(matchDetails)
   setBallSpecificGoalScoreValue(matchDetails, matchDetails.kickOffTeam)
-  matchDetails.kickOffTeam.intent = `attack`
-  matchDetails.secondTeam.intent = `defend`
   matchDetails.secondTeamStatistics.goals++
   matchDetails.endIteration = true
   return matchDetails
 }
 
 function setBallSpecificGoalScoreValue(matchDetails, conceedingTeam) {
-  matchDetails.ball.position = [matchDetails.pitchSize[0] / 2, matchDetails.pitchSize[1] / 2, 0]
-  matchDetails.ball.ballOverIterations = []
-  matchDetails.ball.withPlayer = true
-  matchDetails.ball.withTeam = conceedingTeam.teamID
-  let playerWithBall = common.getRandomNumber(4, 5)
-  let waitingPlayer = (playerWithBall === 4) ? 5 : 4
-  conceedingTeam.players[playerWithBall].currentPOS = matchDetails.ball.position.map(x => x)
-  conceedingTeam.players[playerWithBall].currentPOS.pop()
-  conceedingTeam.players[playerWithBall].hasBall = true
-  matchDetails.ball.lastTouch.playerName = conceedingTeam.players[playerWithBall].name
-  matchDetails.ball.lastTouch.playerID = conceedingTeam.players[playerWithBall].playerID
-  matchDetails.ball.lastTouch.teamID = conceedingTeam.teamID
-  matchDetails.ball.lastTouch.deflection = false
-  matchDetails.ball.Player = conceedingTeam.players[playerWithBall].playerID
-  let tempPosition = [matchDetails.ball.position[0] + 20, matchDetails.ball.position[1]]
-  conceedingTeam.players[waitingPlayer].currentPOS = tempPosition.map(x => x)
+  return require('./restarts').kickOff(matchDetails, conceedingTeam)
 }
 
 function keepInBoundaries(matchDetails, kickteamID, ballIntended) {
@@ -617,11 +590,12 @@ function setIntentPosition(matchDetails, closestPlayer) {
   let secondTeamCheck = secondTeam.players.find(thisPlayer => thisPlayer.playerID == ball.Player)
   let kickTeam = (kickOffTeamCheck) ? kickOffTeam : (secondTeamCheck) ? secondTeam : 'none'
   let defendingTeam = (kickTeam == 'none') ? 'none' : (kickTeam.teamID == kickOffTeam.teamID) ? secondTeam : kickOffTeam
-  if (defendingTeam != 'none') setDefenceRelativePos(matchDetails, defendingTeam, closestPlayer)
+  const closest = team => closestPlayerToPosition({}, team, ball.position).thePlayer
+  if (defendingTeam != 'none') setDefenceRelativePos(matchDetails, defendingTeam, closest(defendingTeam))
   if (kickTeam != 'none') setAttackRelativePos(matchDetails, kickTeam)
   if (kickTeam == 'none' && defendingTeam == 'none') {
-    setLooseintentPOS(matchDetails, kickOffTeam, closestPlayer)
-    setLooseintentPOS(matchDetails, secondTeam, closestPlayer)
+    setLooseintentPOS(matchDetails, kickOffTeam, closest(kickOffTeam))
+    setLooseintentPOS(matchDetails, secondTeam, closest(secondTeam))
   }
 }
 

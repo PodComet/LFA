@@ -1,14 +1,44 @@
 {
   "name": "lfa",
-  "version": "1.1.0",
-  "description": "LFA - 6v6 Football League Simulator with 12 teams, substitutions, and customizable jerseys",
+  "version": "2.5.1",
+  "description": "Football league simulator with substitutions and customizable jerseys (configure league name, teams, and awards in data/config.json)",
   "main": "simulate.js",
   "scripts": {
     "start": "node simulate.js",
-    "match": "node simulate.js"
+    "match": "node simulate.js",
+    "manage": "node manage.js",
+    "generate-history": "node scripts/archive/generate-history.js",
+    "cards": "node cards.js",
+    "build": "node build-site.js",
+    "serve": "node serve-cards.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "dev": "node scripts/dev.js",
+    "lint": "eslint .",
+    "format": "prettier --write \"lib/*.js\" \"site-src/*\" build-site.js serve-cards.js",
+    "verify:engine": "node scripts/verify-engine.js 20",
+    "calibrate": "node scripts/calibrate-engine.js",
+    "calibrate:physics": "node scripts/calibrate-physics.js",
+    "calibrate:kickoff": "node scripts/calibrate-kickoff.js"
   },
-  "keywords": ["football", "soccer", "6v6", "simulator"],
+  "keywords": [
+    "football",
+    "soccer",
+    "6v6",
+    "simulator"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.123.0",
+    "@napi-rs/canvas": "^1.0.8",
+    "dotenv": "^17.3.1",
+    "kokoro-js": "^1.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.6"
+  }
 }

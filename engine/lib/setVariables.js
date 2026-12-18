@@ -25,6 +25,7 @@ function setGameVariables(team) {
     player.hasBall = false
     player.stats = {
       'goals': 0,
+      'assists': 0,
       'shots': {
         'total': 0,
         'on': 0,
@@ -50,28 +51,12 @@ function setGameVariables(team) {
   })
   team.intent = `none`
   team.teamID = common.getRandomNumber(1000000000000, 99999999999999999)
+  for (const player of team.players) player.teamID = team.teamID
   return team
 }
 
 function koDecider(team1, matchDetails) {
-  const playerWithBall = common.getRandomNumber(4, 5)
-  matchDetails.ball.withPlayer = true
-  matchDetails.ball.Player = team1.players[playerWithBall].playerID
-  matchDetails.ball.withTeam = team1.teamID
-  team1.intent = `attack`
-  team1.players[playerWithBall].currentPOS = matchDetails.ball.position.map(x => x)
-  team1.players[playerWithBall].intentPOS = matchDetails.ball.position.map(x => x)
-  team1.players[playerWithBall].currentPOS.pop()
-  team1.players[playerWithBall].intentPOS.pop()
-  team1.players[playerWithBall].hasBall = true
-  matchDetails.ball.lastTouch.playerName = team1.players[playerWithBall].name
-  matchDetails.ball.lastTouch.playerID = team1.players[playerWithBall].playerID
-  matchDetails.ball.lastTouch.teamID = team1.teamID
-  matchDetails.ball.lastTouch.deflection = false
-  matchDetails.ball.ballOverIterations = []
-  let waitingPlayer = playerWithBall == 4 ? 5 : 4
-  team1.players[waitingPlayer].currentPOS = [matchDetails.ball.position[0] + 20, matchDetails.ball.position[1]]
-  team1.players[waitingPlayer].intentPOS = [matchDetails.ball.position[0] + 20, matchDetails.ball.position[1]]
+  require('./restarts').kickOff(matchDetails, team1)
   return team1
 }
 

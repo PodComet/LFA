@@ -1,0 +1,451 @@
+{
+  "currentSeason": 15,
+  "seasons": [
+    {
+      "number": 14,
+      "champion": null,
+      "guyKilneTrophy": null,
+      "standings": [
+        {
+          "team": "Concinia Girr",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "L. B. Rann",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Labornis City",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Rell",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rell",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rann",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "A C Π Labornis City",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Torn",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Red Digg",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Kiel Torn",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        }
+      ],
+      "matchResults": [],
+      "playoffs": null,
+      "playerSeasonStats": [],
+      "coachSeasonStats": [
+        {
+          "team": "Concinia Girr",
+          "coach": "Jorn",
+          "style": "balanced",
+          "rating": "87",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rell",
+          "coach": "Baud",
+          "style": "balanced",
+          "rating": "83",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "A C Π Labornis City",
+          "coach": "Don",
+          "style": "balanced",
+          "rating": "91",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Kiel Torn",
+          "coach": "Yam",
+          "style": "balanced",
+          "rating": "62",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Labornis City",
+          "coach": "Philipe",
+          "style": "balanced",
+          "rating": "98",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Torn",
+          "coach": "Banner",
+          "style": "balanced",
+          "rating": "91",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "L. B. Rann",
+          "coach": "Doars",
+          "style": "balanced",
+          "rating": "74",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Red Digg",
+          "coach": "Bloshk",
+          "style": "balanced",
+          "rating": "66",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Rell",
+          "coach": "Rod",
+          "style": "balanced",
+          "rating": "80",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rann",
+          "coach": "Nojiur",
+          "style": "balanced",
+          "rating": "88",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        }
+      ],
+      "awards": null
+    },
+    {
+      "number": 15,
+      "champion": null,
+      "guyKilneTrophy": null,
+      "standings": [
+        {
+          "team": "O Torn",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Concinia Girr",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rann",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Girr",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Red Digg",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "A C Π Labornis City",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rell",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Rell",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        },
+        {
+          "team": "O Labornis City",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 0,
+          "ga": 0,
+          "points": 0
+        }
+      ],
+      "matchResults": [],
+      "playoffs": null,
+      "playerSeasonStats": [],
+      "coachSeasonStats": [
+        {
+          "team": "Concinia Girr",
+          "coach": "Jorn",
+          "style": "defensive",
+          "rating": "87",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rell",
+          "coach": "Baud",
+          "style": "possession",
+          "rating": "83",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Girr",
+          "coach": "",
+          "style": "balanced",
+          "rating": "50",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Torn",
+          "coach": "Banner",
+          "style": "attacking",
+          "rating": "91",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "A C Π Labornis City",
+          "coach": "Don",
+          "style": "defensive",
+          "rating": "91",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Labornis City",
+          "coach": "Philipe",
+          "style": "counter-attack",
+          "rating": "98",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Red Digg",
+          "coach": "Bloshk",
+          "style": "balanced",
+          "rating": "66",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "O Rell",
+          "coach": "Rod",
+          "style": "possession",
+          "rating": "80",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Puzi Rann",
+          "coach": "Nojiur",
+          "style": "counter-attack",
+          "rating": "88",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        },
+        {
+          "team": "Kvarianus Bogues",
+          "coach": "Lindgren",
+          "style": "counter-attack",
+          "rating": "78",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "points": 0
+        }
+      ],
+      "awards": null
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "source": "git show 083655f:data/league.json; verified all 100 players aged +2 at c3cd8c7. Match name AND ageS14 + 2 to reverse the duplicate year.",
+  "players": [
+    {
+      "name": "Input",
+      "team": "Concinia Girr",
+      "ageS14": 32
+    },
+    {
+      "name": "Melson",
+      "team": "Concinia Girr",
+      "ageS14": 30
+    },
+    {
+      "name": "Gregory",
+      "team": "Concinia Girr",
+      "ageS14": 32
+    },
+    {
+      "name": "Ape",
+      "team": "Concinia Girr",
+      "ageS14": 35
+    },
+    {
+      "name": "Tom",
+      "team": "Concinia Girr",
+      "ageS14": 32
+    },
+    {
+      "name": "Yert",
+      "team": "Concinia Girr",
+      "ageS14": 28
+    },
+    {
+      "name": "Threat",
+      "team": "Concinia Girr",
+      "ageS14": 24
+    },
+    {
+      "name": "Non",
+      "team": "Concinia Girr",
+      "ageS14": 33
+    },
+    {
+      "name": "Nigtem",
+      "team": "Concinia Girr",
+      "ageS14": 24
+    },
+    {
+      "name": "Bomer",
+      "team": "Concinia Girr",
+      "ageS14": 30
+    },
+    {
+      "name": "Stevens",
+      "team": "Puzi Rell",
+      "ageS14": 36
+    },
+    {
+      "name": "Gray",
+      "team": "Puzi Rell",
+      "ageS14": 36
+    },
+    {
+      "name": "Benj",
+      "team": "Puzi Rell",
+      "ageS14": 34
+    },
+    {
+      "name": "Glayst",
+      "team": "Puzi Rell",
+      "ageS14": 27
+    },
+    {
+      "name": "Biln",
+      "team": "Puzi Rell",
+      "ageS14": 36
+    },
+    {
+      "name": "Kamb",
+      "team": "Puzi Rell",
+      "ageS14": 30
+    },
+    {
+      "name": "Tamb",
+      "team": "Puzi Rell",
+      "ageS14": 30
+    },
+    {
+      "name": "Gamb",
+      "team": "Puzi Rell",
+      "ageS14": 30
+    },
+    {
+      "name": "Amb",
+      "team": "Puzi Rell",
+      "ageS14": 30
+    },
+    {
+      "name": "Hoop",
+      "team": "Puzi Rell",
+      "ageS14": 24
+    },
+    {
+      "name": "Noget",
+      "team": "Kiel Torn",
+      "ageS14": 30
+    },
+    {
+      "name": "Houser",
+      "team": "Kiel Torn",
+      "ageS14": 28
+    },
+    {
+      "name": "Sean",
+      "team": "Kiel Torn",
+      "ageS14": 32
+    },
+    {
+      "name": "Jomoren",
+      "team": "Kiel Torn",
+      "ageS14": 24
+    },
+    {
+      "name": "Gon",
+      "team": "Kiel Torn",
+      "ageS14": 27
+    },
+    {
+      "name": "La",
+      "team": "Kiel Torn",
+      "ageS14": 30
+    },
+    {
+      "name": "Jolm",
+      "team": "Kiel Torn",
+      "ageS14": 26
+    },
+    {
+      "name": "Geteb",
+      "team": "Kiel Torn",
+      "ageS14": 30
+    },
+    {
+      "name": "Mayfert",
+      "team": "Kiel Torn",
+      "ageS14": 24
+    },
+    {
+      "name": "Tesh",
+      "team": "Kiel Torn",
+      "ageS14": 30
+    },
+    {
+      "name": "Gling",
+      "team": "O Torn",
+      "ageS14": 37
+    },
+    {
+      "name": "Tree",
+      "team": "O Torn",
+      "ageS14": 34
+    },
+    {
+      "name": "Kalmanoider",
+      "team": "O Torn",
+      "ageS14": 36
+    },
+    {
+      "name": "Kreamelder",
+      "team": "O Torn",
+      "ageS14": 28
+    },
+    {
+      "name": "Dreed",
+      "team": "O Torn",
+      "ageS14": 31
+    },
+    {
+      "name": "Boop",
+      "team": "O Torn",
+      "ageS14": 32
+    },
+    {
+      "name": "Noot",
+      "team": "O Torn",
+      "ageS14": 30
+    },
+    {
+      "name": "Gotuman",
+      "team": "O Torn",
+      "ageS14": 26
+    },
+    {
+      "name": "Klayde",
+      "team": "O Torn",
+      "ageS14": 26
+    },
+    {
+      "name": "Loop",
+      "team": "O Torn",
+      "ageS14": 27
+    },
+    {
+      "name": "Geath",
+      "team": "A C Π Labornis City",
+      "ageS14": 33
+    },
+    {
+      "name": "Will",
+      "team": "A C Π Labornis City",
+      "ageS14": 32
+    },
+    {
+      "name": "Stan",
+      "team": "A C Π Labornis City",
+      "ageS14": 31
+    },
+    {
+      "name": "Loren",
+      "team": "A C Π Labornis City",
+      "ageS14": 30
+    },
+    {
+      "name": "Poob",
+      "team": "A C Π Labornis City",
+      "ageS14": 33
+    },
+    {
+      "name": "Crawler-Pipe",
+      "team": "A C Π Labornis City",
+      "ageS14": 34
+    },
+    {
+      "name": "Kob",
+      "team": "A C Π Labornis City",
+      "ageS14": 26
+    },
+    {
+      "name": "Hemril",
+      "team": "A C Π Labornis City",
+      "ageS14": 23
+    },
+    {
+      "name": "Bradsea",
+      "team": "A C Π Labornis City",
+      "ageS14": 25
+    },
+    {
+      "name": "Bipsio",
+      "team": "A C Π Labornis City",
+      "ageS14": 25
+    },
+    {
+      "name": "Gibb",
+      "team": "O Labornis City",
+      "ageS14": 32
+    },
+    {
+      "name": "Kirk",
+      "team": "O Labornis City",
+      "ageS14": 32
+    },
+    {
+      "name": "Miguel",
+      "team": "O Labornis City",
+      "ageS14": 29
+    },
+    {
+      "name": "Yope",
+      "team": "O Labornis City",
+      "ageS14": 27
+    },
+    {
+      "name": "Nico",
+      "team": "O Labornis City",
+      "ageS14": 33
+    },
+    {
+      "name": "Peppel",
+      "team": "O Labornis City",
+      "ageS14": 31
+    },
+    {
+      "name": "Deg",
+      "team": "O Labornis City",
+      "ageS14": 30
+    },
+    {
+      "name": "Beteb",
+      "team": "O Labornis City",
+      "ageS14": 26
+    },
+    {
+      "name": "Hogler",
+      "team": "O Labornis City",
+      "ageS14": 24
+    },
+    {
+      "name": "Shtom",
+      "team": "O Labornis City",
+      "ageS14": 29
+    },
+    {
+      "name": "Boot",
+      "team": "Red Digg",
+      "ageS14": 32
+    },
+    {
+      "name": "Bunch",
+      "team": "Red Digg",
+      "ageS14": 28
+    },
+    {
+      "name": "Hodero",
+      "team": "Red Digg",
+      "ageS14": 33
+    },
+    {
+      "name": "Birdlin",
+      "team": "Red Digg",
+      "ageS14": 32
+    },
+    {
+      "name": "Nelo",
+      "team": "Red Digg",
+      "ageS14": 31
+    },
+    {
+      "name": "Shleit",
+      "team": "Red Digg",
+      "ageS14": 30
+    },
+    {
+      "name": "Print",
+      "team": "Red Digg",
+      "ageS14": 39
+    },
+    {
+      "name": "Braiget",
+      "team": "Red Digg",
+      "ageS14": 24
+    },
+    {
+      "name": "Gavitt",
+      "team": "Red Digg",
+      "ageS14": 25
+    },
+    {
+      "name": "Polt",
+      "team": "Red Digg",
+      "ageS14": 37
+    },
+    {
+      "name": "Reso",
+      "team": "L. B. Rann",
+      "ageS14": 22
+    },
+    {
+      "name": "Biar",
+      "team": "L. B. Rann",
+      "ageS14": 32
+    },
+    {
+      "name": "Tayne",
+      "team": "L. B. Rann",
+      "ageS14": 34
+    },
+    {
+      "name": "Ilin",
+      "team": "L. B. Rann",
+      "ageS14": 32
+    },
+    {
+      "name": "Shaor",
+      "team": "L. B. Rann",
+      "ageS14": 27
+    },
+    {
+      "name": "Case",
+      "team": "L. B. Rann",
+      "ageS14": 34
+    },
+    {
+      "name": "Bersot",
+      "team": "L. B. Rann",
+      "ageS14": 38
+    },
+    {
+      "name": "Crown",
+      "team": "L. B. Rann",
+      "ageS14": 38
+    },
+    {
+      "name": "Barkor",
+      "team": "L. B. Rann",
+      "ageS14": 34
+    },
+    {
+      "name": "Belsak",
+      "team": "L. B. Rann",
+      "ageS14": 38
+    },
+    {
+      "name": "Goto",
+      "team": "O Rell",
+      "ageS14": 30
+    },
+    {
+      "name": "Term",
+      "team": "O Rell",
+      "ageS14": 31
+    },
+    {
+      "name": "Kloo",
+      "team": "O Rell",
+      "ageS14": 32
+    },
+    {
+      "name": "Agnez",
+      "team": "O Rell",
+      "ageS14": 31
+    },
+    {
+      "name": "Gui",
+      "team": "O Rell",
+      "ageS14": 27
+    },
+    {
+      "name": "Lagen",
+      "team": "O Rell",
+      "ageS14": 27
+    },
+    {
+      "name": "Paddik",
+      "team": "O Rell",
+      "ageS14": 36
+    },
+    {
+      "name": "Bloot",
+      "team": "O Rell",
+      "ageS14": 34
+    },
+    {
+      "name": "Tequi",
+      "team": "O Rell",
+      "ageS14": 28
+    },
+    {
+      "name": "Jelt",
+      "team": "O Rell",
+      "ageS14": 36
+    },
+    {
+      "name": "Hemkelly",
+      "team": "Puzi Rann",
+      "ageS14": 27
+    },
+    {
+      "name": "Tennesseer",
+      "team": "Puzi Rann",
+      "ageS14": 31
+    },
+    {
+      "name": "Blockshot",
+      "team": "Puzi Rann",
+      "ageS14": 32
+    },
+    {
+      "name": "Homni",
+      "team": "Puzi Rann",
+      "ageS14": 30
+    },
+    {
+      "name": "Kerpshville",
+      "team": "Puzi Rann",
+      "ageS14": 30
+    },
+    {
+      "name": "Likgill",
+      "team": "Puzi Rann",
+      "ageS14": 25
+    },
+    {
+      "name": "Wolwek",
+      "team": "Puzi Rann",
+      "ageS14": 38
+    },
+    {
+      "name": "Page",
+      "team": "Puzi Rann",
+      "ageS14": 32
+    },
+    {
+      "name": "Briden",
+      "team": "Puzi Rann",
+      "ageS14": 23
+    },
+    {
+      "name": "Sleg",
+      "team": "Puzi Rann",
+      "ageS14": 34
+    }
+  ]
+}

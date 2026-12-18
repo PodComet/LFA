@@ -1,0 +1,41 @@
+{
+  "league": {
+    "name": "Labornese Football Association",
+    "shortName": "LFA",
+    "format": "6v6",
+    "teamCount": 12,
+    "playersPerTeam": 10,
+    "startersPerTeam": 6
+  },
+  "trophy": {
+    "name": "Guy Kilne Trophy"
+  },
+  "awards": {
+    "mvp": "MVP",
+    "lfaPromise": "LFA Promise",
+    "goalkeeperOfSeason": "GK of the Season",
+    "fieldPlayerOfYear": "Field Player of the Year",
+    "coachOfYear": "Coach of the Year",
+    "fichichi": "Fichichi (Top Scorer)",
+    "assistKing": "Assist King"
+  },
+  "simulation": {
+    "method": "engine"
+  },
+  "gameplay": {
+    "homeAdvantage": 0.02,
+    "formMomentum": true,
+    "persistentFatigue": false
+  },
+  "aiPhotos": false,
+  "imagegen": {
+    "python": "C:\\Tools\\lfa-img\\Scripts\\python.exe",
+    "cacheDir": "C:\\Tools\\lfa-img\\models",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "backend": "local"
+  },
+  "video": {
+    "autoHighlights": true,
+    "ffmpeg": "C:\\Users\\talay\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe"
+  }
+}
